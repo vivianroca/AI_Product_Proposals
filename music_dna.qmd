@@ -1,0 +1,456 @@
+---
+title: "Music DNA"
+subtitle: "Your music. Your mood. Your algorithm."
+description: "Propuesta de producto, fundamento técnico y prototipo local de descubrimiento musical multimodal."
+product: "music"
+toc-depth: 3
+lang: es
+---
+
+::: {.product-hero .music-hero}
+<p class="eyebrow">MÚSICA · DESCUBRIMIENTO · CONTROL</p>
+
+# Music DNA
+
+Una capa de inteligencia musical externa a los servicios de reproducción: ayuda a explorar, entender y organizar música con controles explícitos sobre sonido, letra, contexto y diversidad. La persona elige dónde escuchar.
+:::
+
+## 1. Resumen ejecutivo
+
+**Music DNA — Your music. Your mood. Your algorithm.** es la propuesta de una aplicación web complementaria e independiente de las plataformas de streaming. Busca combinar señales acústicas, semántica lírica con autorización, metadatos permitidos y preferencias declaradas para recomendar canciones, explicar cada sugerencia y crear playlists exportables cuando los permisos de plataforma lo permitan.
+
+La propuesta separa dos señales de personalización: un **perfil histórico**, construido a partir de canciones que la persona selecciona, valora o autoriza incorporar, y un **perfil contextual** declarado para la sesión actual. El contexto modifica temporalmente el ranking sin sobrescribir el histórico. El sistema analiza canciones y feedback explícito; no intenta inferir ideología, diagnóstico, rasgos psicológicos sensibles ni una emoción real de la persona.
+
+La hipótesis de diferenciación es reunir en una sola interfaz el control de ponderaciones, la búsqueda por sonido y tema lírico, el contexto temporal, la diversidad entre géneros y la explicación por canción. No se afirma que estas capacidades sean inéditas: Spotify y YouTube Music ya publican experiencias de listas generadas por prompts o descubrimiento conversacional, y Cyanite ofrece etiquetado y búsqueda de catálogos por texto o similitud acústica [@spotifyAIPlaylist; @youtubeAskMusic; @cyaniteDocs].
+
+**Decisión de alcance:** para el MVP de siete días se recomienda un catálogo académico pequeño con licencia y metadatos revisados, extracción acústica local cuando el archivo y la licencia lo permitan, recomendaciones content-based reproducibles, sliders, contexto de sesión, explicaciones basadas en atributos disponibles y playlist exportable como archivo. La conexión con Spotify, letras comerciales, rankings actuales, reproducción real y voz se dejan condicionadas a permisos, cuentas y pruebas técnicas.
+
+::: {.callout-important}
+### Bloqueador crítico de datos Spotify
+
+La documentación vigente de Spotify indica que los nuevos casos de uso de Web API no pueden acceder a Recommendations, Audio Features ni Audio Analysis. Development Mode requiere Premium al propietario y limita a cinco usuarios autorizados; la regla de un Client ID por desarrollador aplica también a apps existentes. El recorte de endpoints está vigente para Client IDs nuevos; Spotify pospuso aplicar ese recorte a integraciones existentes. Extended Quota Mode se reserva a organizaciones que cumplan criterios exigentes y aprobación de Spotify [@spotifyChanges; @spotifyDevAccess; @spotifyQuotaMode]. Su Developer Policy también prohíbe analizar Spotify Content/Service para crear funcionalidades, métricas o perfiles, así como introducir ese contenido en modelos de IA/ML [@spotifyPolicy]. Por tanto, Music DNA no debe usar catálogo, historial, audio, letras ni metadatos Spotify como entrada del motor. La transferencia de metadata de playlists del usuario tiene una excepción en la política, pero no autoriza usos generales ni elimina scopes, términos y revisiones. Confirmar por escrito el caso concreto con Spotify antes de implementar.
+:::
+
+## 2. Problema y oportunidad
+
+Los sistemas de recomendación musical trabajan ante catálogos muy grandes y deben equilibrar relevancia, descubrimiento, diversidad, contexto, explicabilidad, secuenciación y cold start; la literatura identifica estas metas como retos persistentes del dominio [@schedlChallenges; @contentDrivenSurvey]. Esto no permite concluir que un servicio determinado falle en ellas: el comportamiento de cada sistema depende de sus objetivos, datos, interfaz y controles publicados.
+
+| Necesidad observada en la literatura y el producto | Oportunidad de Music DNA | Límite de la afirmación |
+|:--|:--|:--|
+| Personalizar a partir de interacciones ayuda a capturar preferencias, pero un perfil puramente implícito puede reflejar reproducciones ocasionales o compartidas. | Permitir semillas, valoraciones y feedback explícitos; dar opción de revisar y borrar el perfil. | No se asume que un historial específico esté disponible en plataformas externas ni se importa sin autorización. |
+| El descubrimiento puede favorecer cercanía con lo ya conocido; novedad y diversidad son objetivos de evaluación distintos de relevancia. | Control de exploración, géneros y artistas nuevos; re-ranking para reducir repetición. | “Burbuja de filtros” no se usa como hecho probado sobre Spotify/YouTube; se evaluará con catálogo y protocolo propios. |
+| La preferencia musical cambia con el contexto. La revisión de recomendadores contextuales musicales encuentra distintas formas de incorporar contexto en el ciclo de recomendación [@contextMusicReview]. | Mantener el estado “hoy / esta sesión” separado del perfil de largo plazo. | El estado declarado no equivale a detectar emociones mediante biometría ni diagnostica al usuario. |
+| El análisis de solo audio omite significado textual y el análisis de letras no describe timbre, ritmo o producción. El contenido puede aportar ambas familias de señales [@contentDrivenSurvey]. | Fusionar audio y letras únicamente cuando exista dataset y autorización apropiados; permitir peso cero y modalidad faltante. | Acceder técnicamente a texto no concede derechos para reproducirlo, almacenarlo, transformarlo o enviarlo a un LLM. |
+| Las explicaciones pueden mejorar comprensión y confianza, pero su calidad debe evaluarse aparte de la exactitud [@explainableMusic]. | Presentar atributos y contribuciones que realmente usó el ranking; dejar al usuario corregirlos. | Una explicación post hoc no demuestra causalidad ni garantiza que la persona guste de una canción. |
+
+La oportunidad se formula como una experiencia de **control de exploración**: conservar utilidad personal sin obligar a que una preferencia histórica determine cada escucha. La propuesta no sustituye reproductores o catálogos; resuelve la fase anterior a escuchar y deja la reproducción en el servicio elegido.
+
+## 3. Público objetivo y propuesta de valor
+
+**Hipótesis de público inicial:** oyentes curiosos que usan una o más plataformas, quieren encontrar música más allá de búsquedas por artista/género y agradecen ajustar cuánto pesan letra, sonido, energía y novedad. Se validará con entrevistas breves y evaluación de tareas; no es un segmento medido todavía.
+
+**Propuesta de valor:** “Dime qué quieres escuchar, ajusta por qué señales explorar y entiende por qué aparece cada canción; conserva el control de tu perfil y elige dónde reproducir”.
+
+## 4. Experiencia del usuario y funcionalidades
+
+### Music Chat
+
+Un chat interpreta la intención y deriva a una ruta explícita:
+
+| Tipo de solicitud | Ejemplos | Tratamiento propuesto |
+|:--|:--|:--|
+| Recomendación personalizada | “¿Qué tienen en común mis canciones favoritas?”; “música para acompañar un momento triste” | Consulta `get_music_profile`, contexto declarado y motor verificable. Responde que acompaña el estado declarado; no promete cambiarlo ni infiere salud. |
+| Búsqueda específica | “Techno reciente”; “letras sobre desigualdad social en cualquier idioma”; “complejidad rítmica parecida a Tool, pero de otro género” | Resolver filtros semánticos/temporales y atributos disponibles. Si no hay letra, idioma, fecha o métrica autorizados, mostrar esa limitación. |
+| Información actualizada | “Top 10 mundial de esta semana” | Consultar proveedor permitido con fecha, región y metodología; si no existe fuente verificable, informar que no está disponible. YouTube Data API `mostPopular` devuelve videos populares por región/categoría, no un ranking global de canciones semanal [@youtubeVideos]. |
+| Acción de playlist | “Crea una playlist con estas recomendaciones” | Vista previa editable; exportación solo con consentimiento OAuth, scopes y derechos necesarios. Sin autorización, ofrecer M3U/CSV con IDs y atribución permitidos o lista para copiar. |
+
+El LLM solo clasifica la intención, extrae restricciones y selecciona herramientas permitidas. No inventa canciones, datos, charts ni explicaciones: esos resultados deben provenir de catálogo, fuente citada o algoritmo reproducible.
+
+### Discovery Mixer
+
+El panel permite ajustar en cada sesión **letra, sonido, energía, complejidad rítmica, diversidad de géneros, artistas nuevos y recencia**. Los controles modifican pesos y filtros explícitamente; la interfaz debe mostrar cuándo el catálogo no tiene una modalidad para una canción.
+
+### Music DNA Profile
+
+- **Histórico:** vector de gustos derivado de semillas elegidas, valoraciones o feedback explícito y autorizado. No se importan historiales externos sin scopes, aprobación y base legal.
+- **Contextual:** filtros temporales declarados como “más energía hoy” o “letras introspectivas”. Se conserva solo durante la sesión, a menos que el usuario pida guardarlo.
+- **Privacidad por diseño:** controles visibles de edición/borrado; minimización y retención definida; no inferir salud mental, ideología ni características sensibles.
+
+### Smart Playlists
+
+Crear lista, reordenar/quitar pistas, justificar recomendaciones y registrar feedback separado: **me gusta el sonido**, **me interesa el tema/letra**, **ambos**, **ninguno**. Exportar a plataformas externas es función condicionada. Spotify permite crear playlists mediante OAuth con scopes públicos/privados y añadir URIs, pero disponibilidad del caso de uso, acceso a usuarios y restricciones de Developer Policy deben confirmarse [@spotifyCreatePlaylist; @spotifyPolicy].
+
+### Music Player
+
+La propuesta mantiene el reproductor oficial y las marcas del proveedor visibles. El YouTube IFrame Player API permite insertar/controlar un reproductor embebido, pero YouTube prohíbe separar audio/video, descargas y reproducción de fondo en sus políticas de API [@youtubeIframe; @youtubePolicy]. Spotify Web Playback SDK reproduce en el navegador con cuenta Spotify Premium; no es base viable para un MVP de reproducción universal [@spotifyPlayback]. Spotify Embeds es una alternativa de enlace/reproductor de Spotify, no acceso al audio ni licencia para analizarlo [@spotifyEmbed]. Ninguna integración debe mezclar streams o esconder el player.
+
+### Music DNA Voice — futuro
+
+Consultas por voz y manos libres requieren reconocimiento/síntesis de voz, evaluación de errores, consentimiento y revisión de seguridad móvil. La política de Spotify prohíbe una app de voz que controle Spotify mediante comandos de voz [@spotifyPolicy]; cualquier diseño futuro debe ser independiente de ese control y verificarse con políticas de proveedores, privacidad y requisitos de vehículos. No se incluye en el MVP.
+
+## 5. Prototipo interactivo
+
+**Demostración local, no modelo ejecutado.** Las tarjetas, títulos, atributos y respuestas siguientes son datos ficticios para mostrar la interacción. No hay llamadas a servicios, audio reproducido, letras, rankings reales ni inferencia psicológica. Los sliders ajustan una puntuación determinista sobre atributos de demostración.
+
+```{=html}
+<div class="music-lab" id="music-dna-demo" data-music-dna>
+  <div class="demo-header">
+    <div><p class="eyebrow">MUSIC DNA · INTERACTIVE CONCEPT</p><h3>Tu próxima escucha empieza aquí</h3></div>
+    <span class="demo-badge">SIMULACIÓN LOCAL · SIN API</span>
+  </div>
+
+  <div class="demo-layout">
+    <section class="demo-panel chat-panel" aria-labelledby="demo-chat-title">
+      <div class="panel-title"><div><p class="eyebrow">01 / MUSIC CHAT</p><h4 id="demo-chat-title">¿Qué quieres encontrar?</h4></div><span class="status-dot">● Listo</span></div>
+      <div class="prompt-chips" aria-label="Ejemplos de solicitudes">
+        <button type="button" class="prompt-chip" data-prompt="Hoy estoy triste. Recomiéndame música para acompañar este momento.">Acompañar un momento</button>
+        <button type="button" class="prompt-chip" data-prompt="Estoy cansado y necesito música que me dé energía.">Subir energía</button>
+        <button type="button" class="prompt-chip" data-prompt="Estoy enojado y quiero desahogarme.">Desahogarme</button>
+        <button type="button" class="prompt-chip" data-prompt="Quiero descubrir techno reciente.">Techno reciente</button>
+        <button type="button" class="prompt-chip" data-prompt="Canciones con letras sobre desigualdad social, sin importar el idioma.">Tema lírico</button>
+        <button type="button" class="prompt-chip" data-prompt="Quiero complejidad rítmica similar a Tool, pero de otro género.">Parecido por sonido</button>
+        <button type="button" class="prompt-chip" data-prompt="¿Qué tienen en común mis canciones favoritas?">Entender mi perfil</button>
+        <button type="button" class="prompt-chip" data-prompt="Dame el top 10 mundial de esta semana.">Chart semanal</button>
+        <button type="button" class="prompt-chip" data-prompt="Crea una playlist con estas recomendaciones.">Crear playlist</button>
+      </div>
+      <label class="visually-hidden" for="demo-chat-input">Escribe una solicitud musical</label>
+      <textarea id="demo-chat-input" rows="2" placeholder="Escribe qué te gustaría descubrir…"></textarea>
+      <div class="chat-actions"><span id="demo-intent" class="intent-label">Aún no hay consulta</span><button type="button" id="demo-send" class="music-action">Explorar →</button></div>
+      <p id="demo-chat-response" class="chat-response" aria-live="polite">Prueba uno de los ejemplos. El prototipo identifica una intención de demostración y actualiza filtros locales.</p>
+    </section>
+
+    <section class="demo-panel mixer-panel" aria-labelledby="demo-mixer-title">
+      <div class="panel-title"><div><p class="eyebrow">02 / DISCOVERY MIXER</p><h4 id="demo-mixer-title">Tú decides las señales</h4></div><button type="button" id="demo-reset" class="text-action">Restablecer</button></div>
+      <div class="mixer-grid">
+        <label class="mixer-control">Contenido lírico <output for="mix-lyrics">55%</output><input id="mix-lyrics" type="range" min="0" max="100" value="55" aria-label="Importancia del contenido lírico"></label>
+        <label class="mixer-control">Sonido <output for="mix-sound">75%</output><input id="mix-sound" type="range" min="0" max="100" value="75" aria-label="Importancia del sonido"></label>
+        <label class="mixer-control">Energía <output for="mix-energy">55%</output><input id="mix-energy" type="range" min="0" max="100" value="55" aria-label="Importancia de la energía musical"></label>
+        <label class="mixer-control">Complejidad rítmica <output for="mix-rhythm">45%</output><input id="mix-rhythm" type="range" min="0" max="100" value="45" aria-label="Importancia de la complejidad rítmica"></label>
+        <label class="mixer-control">Diversidad de géneros <output for="mix-diversity">60%</output><input id="mix-diversity" type="range" min="0" max="100" value="60" aria-label="Importancia de la diversidad de géneros"></label>
+        <label class="mixer-control">Artistas nuevos <output for="mix-new">65%</output><input id="mix-new" type="range" min="0" max="100" value="65" aria-label="Preferencia por artistas nuevos"></label>
+        <label class="mixer-control">Lanzamientos recientes <output for="mix-recent">35%</output><input id="mix-recent" type="range" min="0" max="100" value="35" aria-label="Preferencia por lanzamientos recientes"></label>
+      </div>
+      <p class="microcopy">Los pesos son preferencias de esta exploración; los atributos de las canciones son ficticios.</p>
+    </section>
+
+    <section class="demo-panel profile-panel" aria-labelledby="demo-profile-title">
+      <div class="panel-title"><div><p class="eyebrow">03 / MUSIC DNA PROFILE</p><h4 id="demo-profile-title">Dos perfiles, dos horizontes</h4></div></div>
+      <div class="profile-columns">
+        <div class="profile-card historical"><span class="profile-label">HISTÓRICO · DEMO</span><h5>Semillas elegidas</h5><p>Tool · Portishead · Rosalía</p><div class="profile-tags"><span>ritmos complejos</span><span>texturas</span><span>voces expresivas</span></div><p class="profile-note">Solo se actualizaría con selección o feedback autorizado.</p></div>
+        <div class="profile-card contextual"><span class="profile-label">CONTEXTO · SESIÓN</span><label for="demo-context">¿Qué buscas ahora?</label><select id="demo-context"><option value="none">Sin ajuste temporal</option><option value="calm">Acompañar un momento tranquilo</option><option value="energy">Más energía</option><option value="release">Desahogo y catarsis</option><option value="explore">Salir de mi zona habitual</option></select><p class="profile-note">Este ajuste no sobrescribe el perfil histórico.</p></div>
+      </div>
+    </section>
+
+    <section class="demo-panel recommendations-panel" aria-labelledby="demo-results-title">
+      <div class="panel-title"><div><p class="eyebrow">04 / RESULTADOS</p><h4 id="demo-results-title">Explora estas pistas</h4></div><span id="demo-result-count" class="result-count">5 opciones de demo</span></div>
+      <div id="demo-recommendations" class="recommendation-list" aria-live="polite">
+        <article class="track-card" data-track="track-a" data-lyrics="0.25" data-sound="0.94" data-energy="0.78" data-rhythm="0.92" data-genre="metal progresivo" data-new="0.88" data-recent="0.7" data-context="energy explore release" data-label="Senda de vidrio" data-artist="Las órbitas (artista ficticio)"><div class="track-art art-a">01</div><div class="track-info"><div class="track-title-row"><h5>Senda de vidrio</h5><span class="track-source">DEMO · catálogo inventado</span></div><p>Las órbitas (artista ficticio) <span>· metal progresivo</span></p><div class="track-why">Sonido textural y ritmo complejo; artista fuera de las semillas de ejemplo.</div></div><div class="track-score"><strong>0.89</strong><span>ajuste demo</span></div><button type="button" class="feedback-button" data-feedback="sound">Sonido ✓</button></article>
+        <article class="track-card" data-track="track-b" data-lyrics="0.91" data-sound="0.58" data-energy="0.42" data-rhythm="0.37" data-genre="folk" data-new="0.95" data-recent="0.83" data-context="calm release" data-label="Cartas al río" data-artist="Luna de papel (artista ficticia)"><div class="track-art art-b">02</div><div class="track-info"><div class="track-title-row"><h5>Cartas al río</h5><span class="track-source">DEMO · catálogo inventado</span></div><p>Luna de papel (artista ficticia) <span>· folk</span></p><div class="track-why">Tema lírico cercano a la consulta de ejemplo; sonido acústico y artista nuevo.</div></div><div class="track-score"><strong>0.82</strong><span>ajuste demo</span></div><button type="button" class="feedback-button" data-feedback="lyrics">Letra ✓</button></article>
+        <article class="track-card" data-track="track-c" data-lyrics="0.66" data-sound="0.81" data-energy="0.72" data-rhythm="0.67" data-genre="electrónica" data-new="0.72" data-recent="0.92" data-context="energy explore" data-label="Circuito lunar" data-artist="Nube estática (artista ficticio)"><div class="track-art art-c">03</div><div class="track-info"><div class="track-title-row"><h5>Circuito lunar</h5><span class="track-source">DEMO · catálogo inventado</span></div><p>Nube estática (artista ficticio) <span>· electrónica</span></p><div class="track-why">Producción electrónica reciente; combina energía con una textura menos familiar.</div></div><div class="track-score"><strong>0.78</strong><span>ajuste demo</span></div><button type="button" class="feedback-button" data-feedback="both">Ambos ✓</button></article>
+        <article class="track-card" data-track="track-d" data-lyrics="0.42" data-sound="0.87" data-energy="0.36" data-rhythm="0.86" data-genre="jazz" data-new="0.82" data-recent="0.25" data-context="calm explore" data-label="Nudos azules" data-artist="Cuarteto del faro (artista ficticio)"><div class="track-art art-d">04</div><div class="track-info"><div class="track-title-row"><h5>Nudos azules</h5><span class="track-source">DEMO · catálogo inventado</span></div><p>Cuarteto del faro (artista ficticio) <span>· jazz</span></p><div class="track-why">Ritmo elaborado desde otro género; una ruta de descubrimiento deliberadamente distinta.</div></div><div class="track-score"><strong>0.74</strong><span>ajuste demo</span></div><button type="button" class="feedback-button" data-feedback="sound">Sonido ✓</button></article>
+        <article class="track-card" data-track="track-e" data-lyrics="0.84" data-sound="0.52" data-energy="0.86" data-rhythm="0.48" data-genre="hip-hop" data-new="0.62" data-recent="0.55" data-context="energy release" data-label="Punto de fuga" data-artist="Sur de nadie (artista ficticio)"><div class="track-art art-e">05</div><div class="track-info"><div class="track-title-row"><h5>Punto de fuga</h5><span class="track-source">DEMO · catálogo inventado</span></div><p>Sur de nadie (artista ficticio) <span>· hip-hop</span></p><div class="track-why">Energía y tema introspectivo; la letra se muestra solo como etiqueta ficticia, no como texto.</div></div><div class="track-score"><strong>0.70</strong><span>ajuste demo</span></div><button type="button" class="feedback-button" data-feedback="lyrics">Letra ✓</button></article>
+      </div>
+      <div class="playlist-actions"><button type="button" id="demo-playlist" class="music-action">Crear playlist de demo</button><button type="button" class="export-sim" data-export="Spotify">Exportar a Spotify · simulación</button><button type="button" class="export-sim" data-export="YouTube Music">Exportar a YouTube · simulación</button></div>
+      <p id="demo-playlist-status" class="microcopy" aria-live="polite">La lista se genera solo en esta página; los botones externos no conectan con plataformas.</p>
+    </section>
+
+    <section class="demo-panel player-panel" aria-labelledby="demo-player-title">
+      <div class="panel-title"><div><p class="eyebrow">05 / DÓNDE ESCUCHAR</p><h4 id="demo-player-title">Elige tu reproductor</h4></div></div>
+      <div class="player-placeholder"><div class="play-disc" aria-hidden="true">▶</div><div><strong>Reproductor oficial · concepto</strong><p>En un producto futuro, esta zona abriría un embed o enlace permitido del proveedor elegido. Esta simulación no reproduce audio ni carga iframes.</p></div></div>
+      <div class="voice-roadmap"><span class="voice-icon" aria-hidden="true">◖</span><div><strong>Music DNA Voice · futuro</strong><p>Consultas manos libres, sujetas a políticas de plataforma, consentimiento y evaluación de seguridad.</p></div><span class="future-tag">ROADMAP</span></div>
+    </section>
+  </div>
+</div>
+```
+
+## 6. Estado del arte y productos existentes
+
+La comparación resume capacidades anunciadas en páginas oficiales consultadas el **1 de diciembre de 2026**. El alcance por país, plan y cuenta puede cambiar; validar el mercado objetivo antes de presentar disponibilidad como universal.
+
+| Producto / literatura | Capacidades verificadas | Relación y diferenciador hipotético de Music DNA |
+|:--|:--|:--|
+| Spotify AI Playlist | Función de Spotify presentada como listas creadas a partir de prompts; disponibilidad publicada por Spotify por mercados/planes en anuncios de rollout [@spotifyAIPlaylist]. | Competidor adyacente en playlist por prompt. Hipótesis: catálogo cruzado independiente y mixer de ponderaciones explícitas. La exportación no autoriza analizar Spotify Content. |
+| Spotify AI DJ | Experiencia de Spotify de escucha guiada/personalizada; consultar anuncio oficial y condiciones regionales antes de atribuir soporte a un país [@spotifyAIDJ]. | Music DNA se enfoca en descubrimiento configurable antes de delegar reproducción al proveedor. No sustituye radio/DJ. |
+| YouTube Music Ask Music | YouTube anunció Ask Music como experiencia conversacional que permite pedir radio o listas personalizadas, con despliegue sujeto a mercados/planes [@youtubeAskMusic]. | Confirma que conversación musical no es por sí sola diferenciador. La hipótesis es perfil separado histórico/contextual, ranking multi-señal y control fino del usuario. |
+| Cyanite | API de etiquetado musical (género, mood, instrumentos, BPM, key), búsqueda por prompt y similitud de catálogo. Documentación actual dice que la API REST es para clientes enterprise y el alta pública no está disponible [@cyaniteDocs]. | Referente de MIR y búsqueda de catálogo; dependencia comercial no asumible para MVP. |
+| Recomendación content-driven y explicable | Revisiones presentan diversidad, novedad, contexto, explicabilidad, secuencias y cold start como retos; el trabajo de XAI musical trata de forma separada explicación y accuracy [@contentDrivenSurvey; @explainableMusic]. | Fundamenta las preguntas de diseño, no demuestra ventaja competitiva. |
+| Sistemas context-aware | Revisión sistemática del dominio estudia métodos de incorporar contexto y describe combinaciones de contenido y embeddings; el conjunto de métodos no implica que una implementación los resuelva todos [@contextMusicReview]. | Motiva contexto temporal explícito y medible, sin inferir emoción. |
+
+**Conclusión competitiva:** no se identificó evidencia suficiente para declarar una solución inédita. La diferenciación debe probarse con una evaluación comparativa de tareas: control percibido, utilidad de recomendaciones inesperadas, calidad explicativa y facilidad de cambiar entre contexto actual e histórico.
+
+## 7. Innovación propuesta
+
+Hipótesis de diferenciación de producto —pendiente de validación—: **un mixer legible y controlado por la persona que combina señales con licencia, permite cambiar de forma reversible entre gusto histórico y necesidad contextual, y explica recomendaciones con atributos rastreables**. El valor no depende de que cada componente sea novedoso en investigación; depende de que el flujo integrado resulte útil, comprensible y legalmente viable.
+
+## 8. Fundamento científico y algoritmos
+
+### 8.1 Análisis acústico (MIR)
+
+Todas las características acústicas requieren audio legítimo o características precomputadas redistribuibles. Las descripciones estándar de librosa incluyen MFCC, RMS, centroid, chroma, spectral contrast y funciones de tempo [@librosaFeatures]. Resumen operacional:
+
+| Método | Entrada → salida | Uso potencial | Límites |
+|:--|:--|:--|:--|
+| MFCC | Frames/ventanas de audio → coeficientes cepstrales de escala Mel. | Resumen espectral/tímbrico de bajo nivel y comparación de textura. | No son una representación semántica universal; dependen de ventana, agregación y producción. |
+| BPM/tempo | Audio → estimación de pulsos/tempo (BPM) y confianza según herramienta. | Ajuste de energía/ritmo o filtros. | Half/double-time, rubato, polirritmia y cambios temporales causan errores; tempo no equivale a energía percibida. |
+| Spectral centroid | Magnitud espectral por frame → centroide en Hz. | Indicador aproximado de brillo espectral. | Brillo no es sinónimo de gusto, calidad o estado emocional. |
+| Chroma | Espectrograma → energía por clases de altura (12 bins en chroma común). | Similitud tonal, armonía aproximada. | Invariante parcial a octava; no representa forma o complejidad global por sí sola. |
+| RMS energy | Ventanas de waveform/espectrograma → energía cuadrática media por frame. | Perfil de dinámica/energía física. | Afectada por mastering/volumen; normalizar nivel antes de comparar. |
+| Spectral contrast | Picos y valles por bandas → contraste espectral. | Timbre/textura y separación entre bandas. | Sensible a arreglo, mastering y género; atributos calculados necesitan revisión musical. |
+| Embeddings CLAP / Essentia | Clip autorizado → vector de audio, o similitud texto-audio cuando el modelo soporta ambas modalidades. | Búsqueda semántica acústica; Essentia publica extractores y modelos preentrenados [@clapPaper; @essentiaModels]. | Dominio/idioma descriptivo y corpus de entrenamiento afectan resultados; pesos y restricciones del modelo/dataset deben comprobarse. CLAP general no garantiza buen rendimiento musical o cultural por prompt. |
+
+Para el MVP conviene comenzar con características agregadas de la fuente o una pequeña extracción librosa en audio Creative Commons que pase revisión de archivo y licencia. Embeddings profundos son fase de prueba de concepto; no se descargan audio ni rasgos derivados de Spotify/YouTube.
+
+### 8.2 Letras y semántica multilingüe
+
+El procedimiento sólo puede ejecutarse con letras licenciadas para el uso previsto o datasets cuyos términos cubran análisis académico y transformación. **Técnicamente accesible** no significa **legalmente reutilizable**: una API que devuelve texto no implica permiso para guardarlo, entrenar modelos, construir embeddings permanentes o enviar contenido a un proveedor LLM. No se retiene el texto completo por defecto; antes de computar vectores persistentes se revisan términos, derecho aplicable, retención/borrado y si embeddings son derivados sujetos a licencia.
+
+Propuesta técnica condicional: normalizar Unicode y puntuación, detectar o registrar idioma sólo si la fuente lo aporta/licencia el uso, dividir por secciones si está permitido, calcular embedding con modelo multilingüe (`multilingual-e5` o `BGE-M3`) y contrastar consultas traducidas y originales. E5 fue entrenado para recuperación multilingüe con pares y propone prefijos/tareas en sus variantes instruct; BGE-M3 ofrece recuperación densa, sparse y multi-vector multilingüe [@multilingualE5; @bgeM3]. Sentence Transformers proporciona un marco de uso/inferencia para modelos de embeddings, pero no es una licencia de datos [@sentenceTransformers].
+
+- **Similitud semántica:** coseno entre vector de consulta y vector de texto autorizado. La consulta puede ser multilingüe; verificar cross-lingual retrieval en los idiomas del dataset, porque soporte anunciado no asegura calidad equivalente en cada idioma o dialecto.
+- **Clasificación temática:** etiquetadores multi-label sobre corpus anotado para temas seleccionados; medir por idioma. Cero-shot puede proponer etiquetas/hipótesis, pero requiere validación humana y clases equilibradas.
+- **Zero-shot:** comparar embedding/texto contra descripciones de clase o NLI, con umbral calibrado y posibilidad “sin evidencia suficiente”. No usar para atribuir intención del artista ni orientación psicológica del oyente.
+- **Control de idioma:** un usuario puede pedir canciones sin importar el idioma; el sistema debe filtrar/ordenar sólo si metadatos fiables existen, no inferir idioma de la persona.
+
+JamendoLyrics y anotaciones relacionadas son recursos de investigación; cada texto/track requiere consultar licencia por obra y versión del dataset [@jamendoLyrics]. Musixmatch ofrece letras bajo API/licenciamiento y condiciones comerciales que se deben cotizar y revisar; el acceso de desarrollador no convierte el corpus en libre [@musixmatchApi]. LRCLIB documenta endpoints comunitarios y formatos, pero en la documentación revisada no se verificó una licencia de catálogo que conceda todos los derechos de copyright para análisis, almacenamiento o redistribución [@lrclibDocs]. Por ello no se adopta LRCLIB como fuente de producción del MVP.
+
+### 8.3 Motor de recomendación y fusión
+
+Para una consulta `q` y una pista `i`, cada modalidad produce una similitud normalizada `s_m(q,i)` entre cero y uno, sólo si existe y es válida. En el prototipo científico, calibrar cada score con un conjunto de validación autorizado (p. ej., percentiles/min-max por modalidad); no comparar cosenos sin calibración si sus distribuciones difieren.
+
+<div class="equation" role="math" aria-label="S de q e i es la suma ponderada de similitudes disponibles, dividida por la suma de sus pesos">
+S(q,i) = Σ<sub>m ∈ M<sub>i</sub></sub> w<sub>m</sub>(q) · s<sub>m</sub>(q,i) / Σ<sub>m ∈ M<sub>i</sub></sub> w<sub>m</sub>(q), &nbsp; w<sub>m</sub>(q) ≥ 0
+</div>
+
+Para mezclar letra/audio/contexto, `m` puede ser `lyric`, `audio`, `metadata` y `context`; el slider se transforma a pesos `w_m`, se normaliza a suma uno entre modalidades disponibles, y la interfaz anuncia qué señales faltan. Si todos los pesos disponibles suman cero, se devuelve un mensaje para seleccionar criterio en vez de dividir. **No** se sustituye una letra faltante por cero como si fuese una señal negativa; se excluye modalidad y se renormaliza. Se muestra badge “sin datos de letra/audio” y se permite exigir o excluir esa modalidad.
+
+Componente contextual: `s_ctx` compara rasgos de la sesión declarada con la intención del usuario (por ejemplo energía deseada vs. atributo acústico del catálogo), con peso limitado/visible. Contexto no persiste ni actualiza el vector histórico salvo acción expresa. Filtros duros (idioma solicitado, explícito, fecha) se aplican antes de rankear y sólo si datos/licencias los soportan.
+
+| Algoritmo | Entrada | Salida | Fase y limitación |
+|:--|:--|:--|:--|
+| Coseno | Vectores normalizados de canción y consulta/perfil. | Score angular de alineación. | **MVP** si vectores/features están disponibles; no es probabilidad de gusto. |
+| Distancia sobre features normalizadas | Tempo, centroid, RMS, cromas, etc.; z-score/robust scaling según split de train. | Distancia euclídea/Manhattan u otra elegida y transformada a score. | **MVP** sólo con features numéricas confiables; escala y correlación dominan si no se controla. |
+| Búsqueda vectorial | Índice de embeddings con IDs/términos/licencia y filtro. | Candidatos top-K. | **Fase posterior**: índice en memoria para pequeño catálogo; Qdrant si tamaño y filtros lo justifican. |
+| Content-based | Características de ítems y semillas/consulta explícita. | Ranking de canciones parecidas a rasgos objetivo. | **MVP.** Puede sobrerrecomendar similares y no aprende co-escucha. |
+| Híbrido | Score de audio + letra autorizada + metadatos + feedback. | Score multimodal renormalizado. | **Prueba de concepto**; condicionado a derechos y cobertura de letras. |
+| Context-aware | Contexto que usuario declara por sesión + perfil. | Ranking temporal o filtro contextual. | Contexto por post-filter/score en MVP, sin modificar histórico. Evaluar no crear efectos no deseados [@contextMusicReview]. |
+| Re-ranking de diversidad / MMR | Relevancia inicial, lista elegida y similitud entre ítems. | Lista top-N menos redundante. | Extensión MVP sólo si queda tiempo; MMR intercambia relevancia por diversidad y depende de λ [@carbonellMMR]. |
+
+Una formulación MMR para selección iterativa es:
+
+$$
+\operatorname*{arg\,max}_{i\in C\setminus R}\left[\lambda S(q,i)-(1-\lambda)\max_{j\in R}\operatorname{sim}(i,j)\right]
+$$
+
+donde `C` es el conjunto candidato y `R` lo ya elegido. Si `R` está vacío, se usa relevancia `S`. La diversidad puede penalizar repetición de artista/género, con techo configurable y explicación “incluida para ampliar diversidad” [@carbonellMMR].
+
+### 8.4 Perfil de gustos
+
+Perfil inicial interpretable = promedio normalizado de vectores de semillas con pesos de feedback, más distribución descriptiva por metadatos de catálogo. Cada señal se puede borrar y el usuario puede eliminar/reiniciar el perfil. Feedback diferenciado actualiza con regla controlada: `p_(t+1) = norm((1-eta) p_t + eta r_i x_i)`, con `r_i` explícito (positivo/negativo), tasa pequeña documentada y sin tratar skip como dislike automático. Perfiles históricos son preferencias musicales declaradas/observadas bajo permiso, no predicciones de personalidad.
+
+| Técnica | Uso apropiado | Decisión |
+|:--|:--|:--|
+| Clustering | Explorar grupos de canciones/rasgos o agrupar el catálogo para análisis, no afirmar que son “tipos de personas”. | No requerido en MVP. Sólo experimento exploratorio con silhouette/estabilidad e interpretación humana. |
+| PCA | Reducir dimensiones linealmente para inspección/compresión. | Útil para análisis visual exploratorio; las componentes no son necesariamente conceptos musicales. |
+| UMAP | Proyección no lineal para mapa interactivo de similitud local [@umapPaper]. | Futuro; las distancias globales pueden ser engañosas y cambian con hiperparámetros. No usar el mapa como score. |
+| K-means | Clusters compactos cuando (k) se fija y distancia/euclidianidad son razonables. | No necesario para un perfil por usuario; puede ser baseline offline del catálogo. |
+| HDBSCAN | Clusters densos y ruido sin fijar (k) [@sklearnHDBSCAN]. | Futuro con corpus suficiente; sensible a densidad y no devuelve gustos causales. |
+
+### 8.5 Agente conversacional
+
+LangChain ofrece abstracciones para agentes y herramientas; ReAct estudia alternar razonamiento y acciones que consultan sistemas externos [@langchainAgents; @reactPaper]. Para este producto, un patrón tool calling debe implementarse con **allowlist**, esquemas Pydantic, límites de iteraciones, validación de argumentos y salidas deterministas. El LLM no tiene acceso directo a credenciales ni puede elegir URLs arbitrarias. Para el MVP, un parser pequeño con reglas/categorías puede evitar una dependencia de agente no necesaria; añadir LLM sólo si mejora tareas evaluadas.
+
+Herramientas candidatas:
+
+| Herramienta | Contrato resumido | Fuente de verdad |
+|:--|:--|:--|
+| `search_music(query, filters)` | Devuelve IDs permitidos y metadatos con provenance. | Catálogo autorizado propio. |
+| `search_lyrics_by_theme(theme, languages)` | Busca semántica de letras bajo licencia revisada; rechaza si no está habilitada. | Corpus autorizado; no scraping. |
+| `find_similar_tracks(track_id, weights, context)` | Devuelve scores por modalidad y ausencias. | Features/modelos del catálogo. |
+| `get_music_profile()` | Devuelve perfil propio minimizado y editable. | Base de Music DNA, con consentimiento. |
+| `update_session_preferences(values)` | Modifica sólo memoria de sesión. | Estado de sesión; TTL corto. |
+| `get_music_charts(source, region, period)` | Retorna chart si endpoint/metodología/licencia corresponden. | Fuente oficial con timestamp. |
+| `create_playlist(track_ids, name)` | Crea borrador interno, no ejecuta export. | Ranking propio. |
+| `export_playlist(provider, ids, consent)` | OAuth/scope y confirmación antes de escribir. | API oficial del proveedor, sólo si el uso está permitido. |
+| `explain_recommendation(track_id)` | Devuelve contribuciones y señales ausentes. | Scores y metadata, no prosa alucinada. |
+
+## 9. Datos, APIs, licencias y restricciones
+
+Revisión documental realizada **1 de diciembre de 2026**. Los términos pueden cambiar; validar de nuevo antes de desplegar. La licencia de aplicación y la licencia de cada grabación, letra, arte y metadato son preguntas distintas.
+
+| Fuente | Datos disponibles | Método de acceso | Licencia / restricciones | Costos | Viabilidad MVP |
+|:--|:--|:--|:--|:--|:--|
+| Spotify Web API | Búsqueda/metadatos, biblioteca y playlists según endpoint/scope; no Recommendations/Audio Features/Audio Analysis para nuevos casos de uso tras cambio de 2024 [@spotifyWebApi; @spotifyChanges]. | OAuth 2.0; Premium del owner, máximo cinco usuarios en allowlist y un Client ID por desarrollador. Endpoint set reducido para Client IDs nuevos; el recorte a apps existentes fue pospuesto [@spotifyQuotaMode; @spotifyDevAccess]. | Policy restringe análisis de Spotify Content/Service, perfilado con datos de Spotify y uso como input de IA/ML. Un enlace/playlist transfer no da permiso general para el motor [@spotifyPolicy]. | No hay precio API público citado; no presupuestar como gratuita. | **No** como fuente del motor. Exportación sólo condicional a elegibilidad, aprobación, scopes y prueba real. |
+| Spotify Web Playback SDK / Embeds | Player integrado o embed/enlace oficial. | SDK y OAuth con usuario; Embed oficial. | SDK requiere Spotify Premium; política no comercial para streaming app y restricciones de uso/voz/mezcla [@spotifyPlayback; @spotifyPolicy]. | Suscripción Premium del usuario no es presupuesto de API; precio local depende de país/plan. | Player futuro; no MVP ni audio analizable. |
+| YouTube Data API v3 | Metadata de video y `videos.list chart=mostPopular` por región/categoría; **no garantiza** “top 10 mundial de canciones semanal” [@youtubeVideos]. Puede crear playlist y añadir videos con OAuth; cada inserción tiene un costo de cuota documentado de 50 unidades [@youtubePlaylistCreate; @youtubePlaylistAdd]. | API key para datos públicos; OAuth obligatorio para escritura y datos privados. Cuota diaria consultable en Cloud Console; `search.list` tiene bucket de 100 requests/día por proyecto en la página revisada [@youtubeQuota; @youtubeAuth]. | API Terms/Policies limitan almacenamiento de API Data, no descargar/extraer audio/video, no background player y no manipular player [@youtubeTerms; @youtubePolicy]. La API administra videos en playlists, no catálogo abstracto de canciones. | No se fija costo monetario; cuotas documentadas sujetas a cambios. | Exportación potencial a playlist de videos si el mapping está autorizado y el usuario consiente; no es reproductor universal ni base para audio features o chart musical global. |
+| YouTube IFrame Player API | Inserta un reproductor oficial controlable en iframe [@youtubeIframe]. | JavaScript API oficial. | Video debe estar disponible/embeddable; player visible y controles/reglas intactos; no extraer audio ni background playback [@youtubePolicy]. | Cuota de Data API no equivale a costo del player; sujeto a términos. | Futura opción de reproducción, con consent/privacidad; no se usa en demo. |
+| Spotify playlist endpoints | Crear playlist y añadir Spotify URIs por OAuth. | `POST /me/playlists`, `POST /playlists/{id}/items`; scopes `playlist-modify-public` o `playlist-modify-private` [@spotifyCreatePlaylist; @spotifyAddItems]. | Se requiere autorización explícita y política aplicable. Ver bloqueador arriba; “endpoint existe” no significa que el producto pueda usar cualquier Spotify Data para ranking. | Coste monetario no publicado aquí. | Condicional; alternativa de contingencia = playlist local exportable. |
+| Musixmatch | Catálogo de letras licenciadas, endpoints y metadata según contrato/API [@musixmatchApi]. | API key/partner o acuerdo comercial. | Términos/API plan determinan mostrar, guardar, analizar, derivar embeddings y uso de IA; solicitar alcance/licencia por escrito. No se verificó precio público vigente. | Presupuesto requiere cotización; no asumir gratuito. | No MVP hasta autorización y precio. |
+| LRCLIB | Letras simples/sincronizadas y búsqueda API documentada [@lrclibDocs]. | API comunitaria pública documentada. | La documentación consultada no concede licencia general de copyright sobre letra ni autoriza modelado/retención. Acceso técnico ≠ autorización. | No hay precio por uso declarado en docs consultadas; disponibilidad/operación no garantizada. | Sólo prueba aislada si legalidad/uso del dataset quedan despejados; no estrategia principal. |
+| JamendoLyrics | Letras y anotaciones asociadas a catálogo Jamendo, datasets académicos/benchmark. | Descargar dataset definido en repositorio/corpus [@jamendoLyrics]. | Revisar licencia por versión, fila/track y uso; no se toma corpus completo como libre para redistribuir/comercializar. | No se verificó fee para uso académico específico. | Alternativa experimental sólo con licencia por obra y scope académico documentado. |
+| MTG-Jamendo | >55k pistas, metadata y etiquetas de género/instrumento/mood; grabaciones bajo licencias CC individuales [@mtgJamendo]. | Dataset académico/repositorio; algunas rutas requieren descargar pistas con licencia. | Metadata CC BY-NC-SA 4.0; audio con licencia Creative Commons por pista; dataset para uso no comercial/investigación académica, otro uso requiere autorización previa [@mtgJamendo]. | No hay coste de licencia indicado para el uso académico cubierto; cómputo local depende del hardware. | **Estrategia académica principal**, tras revisar licencia de cada archivo/metadata y usar sólo finalidad académica. |
+| Million Song Dataset | Features y metadata de un millón de tracks; no contiene audio [@millionSong]. | Descarga de features y datasets asociados. | El sitio describe la colección; algunos complementos tienen términos aparte. API de origen/recursos vinculados pueden estar discontinuados; validar frescura y metadata. | Datos se ofrecen para investigación; cómputo/hosting variables. | Buena alternativa sin audio descargable para validar ranking con datos ya extraídos; examinar límites de redistribución/fuente. |
+| Free Music Archive (FMA) | Dataset y audio/metadata para investigación MIR [@fmaPaper; @fmaTerms]. | Descarga del dataset/FMA, luego filtrar license por pista. | Las obras están bajo varias licencias CC, dominio público o licencia custom; verificar canción y atribución antes de uso [@fmaTerms; @fmaGuide]. | No cotización común; coste computacional local. | Alternativa de audio autorizado a escala controlada, con inventario de licencias. |
+| Catálogo interno pequeño | Metadata aportada/creada por equipo, IDs, features derivados de audio bajo licencia. | CSV/SQLite local y manual de provenance. | Contratos/consentimiento/licencia por cada asset; evitar material comercial sin autorización. | Escenario base puede usar equipos disponibles y herramientas open-source; sin desembolso API planificado. | **Fallback robusto** si API comercial/letras no son viables: 50–200 tracks CC revisados; el número es objetivo de alcance, no dataset ya obtenido. |
+
+**Estrategia recomendada:** construir un catálogo reproducible sobre MTG-Jamendo o FMA con licencia por pista, o un subconjunto del Million Song Dataset para features/metadata si no se necesita procesar audio. Registrar URI/ID de fuente, título, artista, ISRC cuando esté disponible, licencia, URL/fecha de obtención y checksum. El ISRC sirve como clave de grabación cuando presente; de lo contrario, normalizar artista+título+álbum/año, conservar alias y marcar matching ambiguo para revisión manual. No asumir que metadatos o portadas se pueden redistribuir.
+
+**Contingencia:** si Spotify restringe uso/exportación o el proveedor de letras no concede análisis, el MVP conserva catálogo académico CC + características locales permitidas, trabaja sin letra o con un pequeño corpus académicamente licenciado, no integra autenticación comercial y exporta una lista local de IDs/títulos/atribución. Se anuncia explícitamente que chart global/reproducción externa no están cubiertos.
+
+## 10. Arquitectura tecnológica
+
+### Arquitectura general
+
+```{mermaid}
+flowchart LR
+  U[Persona usuaria] --> W[React web adaptable]
+  W --> API[FastAPI · API de producto]
+  API --> ORCH[Servicio de recomendación]
+  ORCH --> CAT[(PostgreSQL · catálogo y provenance)]
+  ORCH --> VEC[(Índice vectorial opcional)]
+  ORCH --> PROF[(Perfil y feedback propio)]
+  API --> LLM[OpenRouter · opcional, solo intención]
+  LLM --> TOOLS[Herramientas allowlist]
+  TOOLS --> ORCH
+  API --> OAUTH[Adaptadores OAuth aislados]
+  OAUTH --> EXT[APIs oficiales · solo funciones permitidas]
+  CAT --> BATCH[Job offline de features autorizadas]
+  BATCH --> CAT
+```
+
+**Elección para producto después del curso:** React para UI reutilizable web/móvil vía API, FastAPI para contratos tipados y módulos Python de MIR, PostgreSQL para catálogo/provenance/perfil y almacenamiento de vectores inicialmente con `pgvector` o NumPy. SQLite es suficiente para MVP local/single-user; PostgreSQL se elige si despliegue multiusuario forma parte del entregable. Qdrant sólo cuando tamaño/latencia/filtros del índice vectorial justifiquen una base separada. Dockerfile propio y Compose por requisito de curso. OpenRouter es proveedor opcional del LLM; nunca se envían letras protegidas o credenciales sin autorización y revisión del proveedor. LangChain es opcional, no un requisito del prototipo. Hugging Face sirve para cargar embeddings bajo licencia de pesos/modelo revisada. MLflow no aporta valor inicial sin comparar runs de modelos; añadirlo sólo en fase de experimentos repetibles.
+
+No se necesita Kubernetes, cloud-managed vector DB ni microservicios para el MVP. Mantener adaptadores externos detrás de interfaces para que una futura app móvil use la misma API de recomendación.
+
+### Flujo de recomendación
+
+```{mermaid}
+flowchart TD
+  Q[Consulta en lenguaje natural] --> INT[Clasificar intención y filtros]
+  INT --> AUTH{¿Fuente y uso autorizados?}
+  AUTH -- no --> LIMIT[Explicar limitación / pedir otra ruta]
+  AUTH -- sí --> CAND[Recuperar candidatos de catálogo]
+  CAND --> MOD[Obtener modalidades disponibles]
+  MOD --> NORM[Normalizar scores por modalidad]
+  NORM --> MIX[Aplicar pesos elegidos + contexto de sesión]
+  MIX --> DIV[Re-ranking de diversidad opcional]
+  DIV --> EXPL[Generar explicación desde contribuciones]
+  EXPL --> USER[Mostrar ranking editable]
+  USER --> FB[Feedback sonido / letra / ambos]
+  FB --> PROFILE[Actualizar perfil histórico solo por acción explícita]
+```
+
+### Integración externa
+
+```{mermaid}
+flowchart LR
+  M[Music DNA] -->|IDs de pista + consentimiento| GATE[Adaptador aislado]
+  GATE --> CHECK{Scope, política, uso y permiso vigentes?}
+  CHECK -- no --> LOCAL[Exportar lista local / abrir enlace]
+  CHECK -- sí --> OAUTH[OAuth oficial · scopes mínimos]
+  OAUTH --> SP[Spotify playlist API, sujeto a revisión]
+  M -. No analizar datos de Spotify .-> SP
+  M -. No descargar, separar ni almacenar audio .-> YT[YouTube]
+  M -->|Abrir player oficial visible| YT
+```
+
+### Histórico vs contexto de sesión
+
+```{mermaid}
+flowchart TB
+  SEEDS[Semillas y feedback explícito autorizado] --> HIST[Perfil histórico persistente y editable]
+  HIST --> RANK[Motor de ranking]
+  SESSION[Preferencia declarada ahora] --> TEMP[Estado de sesión con expiración]
+  TEMP --> RANK
+  RANK --> OUT[Recomendaciones explicables]
+  OUT -->|feedback explícito y guardar| HIST
+  OUT -->|fin de sesión / limpiar| END[Borrar contexto temporal]
+```
+
+## 11. Viabilidad, complejidad y costos
+
+Las estimaciones son para un equipo de **dos personas**, siete jornadas y un entregable académico, no una aplicación pública robusta. Complejidad relativa: baja/media/alta. El costo en efectivo no puede cotizarse sin país, proveedor, uso, límites, facturación y aprobación; no se inventan precios de APIs.
+
+| Funcionalidad | Complejidad | Dependencias/datos | Riesgo licencias | Tiempo del equipo (persona-días) | Costo y prioridad |
+|:--|:--|:--|:--|--:|:--|
+| Catálogo autorizado y metadata | Media | Dataset con license audit y matching | Medio; licencia por obra | 1–2 | Prioridad P0. Sin tarifa API si dataset académico cubre uso; almacenamiento local/equipo existente supuesto. |
+| Chat de recomendaciones (intent → ranking) | Media | Catálogo, reglas o LLM opcional | Bajo sin datos de plataforma; medio si se manda contenido a tercero | 1–2 | P0. Parser determinista evita costo LLM. Si OpenRouter se usa, costo depende de modelo/tokens; requiere presupuesto y secreto protegido. |
+| Similaridad y explicación | Media | Vector de features autorizado | Bajo/medio según fuente | 1–2 | P0. CPU local y open-source asumidos; rendimiento por medir. |
+| Discovery Mixer | Baja/media | Scores por modalidad | Bajo | 0.5–1 | P0; reproducible localmente. |
+| Perfil histórico + feedback y contexto | Media | Persistencia / consentimiento | Medio por datos personales | 1–2 | P0 acotado; no crear login ni importar historial. SQLite. |
+| Playlists locales | Baja | IDs/títulos de catálogo | Bajo | 0.5 | P1; archivo local, atribución y licencias. |
+| Playlist Spotify real | Media | OAuth, scopes, app aprobada, políticas actuales | Alto/condicionado | 1–3 adicional + espera de acceso | P2; no depender en cronograma. Precio monetario API no verificado; confirmar elegibilidad. |
+| Letras multilingües | Alta | Corpus/licencia, idioma, embeddings, evaluación | Alto | 2–5+ de PoC | Fuera de MVP; Musixmatch cotización y derechos no verificados; alternativa JamendoLyrics sujeta a términos por pista. |
+| Análisis audio profundo/CLAP | Alta | Audio licenciado, modelo/pesos, hardware | Medio/alto | 2–5+ de PoC | P2; CPU/GPU y tiempo dependen de volumen; no coste fijo sin benchmark. |
+| YouTube/Spotify player | Media/alta | Embeds/API, cuenta, políticas y UX | Alto/condicionado | 1–3 adicional | Futuro; Spotify SDK Premium y restricciones, YouTube player oficial visible. |
+| Voz / móvil / coche | Alta | STT/TTS, app, safety, permisos | Alto | Fuera del sprint | Roadmap; no estimar costo hasta proveedor/seguridad. |
+
+**Supuesto mínimo de costos del MVP:** equipo/hardware ya disponible; librerías open-source; dataset académico cubriendo uso no comercial; ejecución local; sin alojamiento, API comercial, LLM remoto o licencias comerciales. Bajo esos supuestos el gasto incremental planeado puede ser **cero**, pero no incluye electricidad, tiempo del equipo ni costos de licencias fuera del permiso académico. El escenario de despliegue no es presupuestable todavía: cotizar hosting, almacenamiento, proveedor LLM y licencias antes de solicitar inversión. No se garantiza que el acceso gratuito o cuota de API siga disponible.
+
+## 12. Riesgos y limitaciones
+
+| Riesgo | Impacto | Mitigación / gate |
+|:--|:--|:--|
+| Spotify bloquea el caso de uso de análisis/IA y endpoints de features/recommendations | Falta fuente comercial clave | No usar Spotify como corpus; documentar autorización escrita; fallback catálogo académico. |
+| Derechos de letras y embeddings derivados | Riesgo de infracción y retiro | Obtener licencia que cubra retrieval, análisis, almacenamiento/derivados y uso de proveedores; sin ella, modo lyric-off. |
+| Cobertura desigual por idioma/género/era | Ranking sesgado al catálogo disponible | Informar cobertura; mostrar ausencias; muestreo estratificado y evaluación humana. |
+| Embeddings simplifican significado de letras | Recomendaciones temáticas incorrectas | Umbral/abstención, revisión de ejemplos, explicación de evidencia; no mostrar extractos de letra. |
+| Características acústicas no equivalen a percepción humana | “Energía” o complejidad mal etiquetadas | Usar vocabulario aproximado, calibración por dataset y controles editables. |
+| Contexto tomado como estado psicológico | Daño de confianza y perfil sensible | Sólo entrada declarada, temporal, revocable; no inferir salud/ideología ni entrenar sobre emociones. |
+| Sesgo de popularidad y repetición | Descubrimiento estrecho | Medir diversidad, artistas nuevos y exposición; MMR configurable y revisión. |
+| Catálogo/fuzzy match incorrecto | Explicación de canción equivocada | ISRC cuando exista; normalización, score de matching, provenance y validación manual. |
+| Datos externos cambian o pierden cuota | Servicio inestable | Adaptadores, caché sólo permitida, fallback local; revisar cambios/terms y fecha de consulta. |
+| LLM alucina catálogo/causalidad | Respuesta engañosa | Herramientas con allowlist; validar IDs; generación basada en salidas estructuradas; respuesta “sin datos”. |
+
+## 13. MVP, cronograma y evaluación experimental
+
+### Plan de siete días para dos integrantes
+
+| Día | Integrante A · datos/modelo | Integrante B · producto/integración | Salida verificable |
+|--:|:--|:--|:--|
+| 1 | Seleccionar corpus académico y revisar licencia de metadata/audio; definir provenance y 50–200 pistas objetivo. | Delimitar usuarios/tareas, diseño de UI y API; configurar repo público/README y `.env.example` sin secretos. | Gate legal y CSV inventario; si falla, cambiar a features del MSD o catálogo sintético sólo para UI. |
+| 2 | Ingerir metadata autorizada; normalizar artistas/títulos/ISRC y medir cobertura. | FastAPI mínimo, React UI estática con chat/parser, sliders y perfiles separados. | Endpoint `GET /tracks`, esquema de datos, interfaz inicial. |
+| 3 | Extraer o adaptar features acústicas autorizadas; guardar vectores/metadata. | Conectar motor de búsqueda; ranking coseno/distancias y estado de sesión. | Búsqueda por semilla y consulta, prueba reproducible. |
+| 4 | Revisar score, ausencias y calibración sencilla; construir explicaciones de contribuciones. | Discovery Mixer, feedback diferenciado y UI de cards explicables. | Sliders cambian orden con fixtures/catálogo, explicación vinculada a features disponibles. |
+| 5 | Evaluar ejemplos por modalidad y preparar casos de prueba etiquetados por humanos. | Perfil histórico editable, contexto temporal, lista de playlist interna. | Contexto no persiste; feedback actualiza únicamente con acción explícita. |
+| 6 | Ejecutar evaluación offline/humana viable; redactar limitaciones. | Dockerfile propio, Docker Compose, variables env protegidas, README e instrucciones. Probar OAuth solo si permiso y tiempo. | App levanta de forma reproducible; export local de playlist funciona. |
+| 7 | Consolidar tabla de resultados reales, sin inventar valores; corregir sesgos evidentes. | Prueba end-to-end, capturas/demo, documentación, repo público y presentación. | Criterios aceptación revisados; demo funciona con fallback sin APIs comerciales. |
+
+**Requisitos del curso para el producto final:** repositorio público; README con setup/licencias/fuentes; FastAPI; Dockerfile propio; Docker Compose; secretos sólo en variables de entorno y `.env` ignorado; `.env.example` con nombres y placeholders, sin tokens. Estos requisitos se preparan para la fase de implementación, no se crean aquí.
+
+### Criterios de aceptación propuestos
+
+1. Catálogo con 50–200 ítems con ID estable y provenance; cada feature indica fuente, licencia y método.
+2. Una consulta en lenguaje natural produce intención, filtros y top-5 desde el catálogo; cada item tiene explicación trazable o “dato no disponible”.
+3. Mover un slider 0→100 modifica score/re-ranking o deja una indicación si la modalidad falta; no se muestra un resultado del LLM como algoritmo.
+4. Contexto de sesión modifica temporalmente el orden y, al limpiar/cerrar sesión, el perfil histórico queda byte a byte igual (prueba de estado).
+5. Feedback de sonido/letra/ambos se distingue y sólo cambia perfil persistente tras confirmación explícita.
+6. Crear playlist interna y exportar CSV/M3U con fuentes/atribuciones aplicables; Spotify/YouTube se marcan como condicionales si no se aprueba OAuth.
+7. Sitio/API levanta mediante Docker Compose y documenta configuración con `.env.example`; ningún secreto versionado.
+8. Sin permisos de proveedor, todos los flujos esenciales funcionan en modo local degradado.
+
+### Evaluación experimental
+
+Comparar con el **mismo split por canción/artista** (evitar fuga de misma pista/versión entre train/test), misma consulta y candidatos:
+
+| Variante | Señales |
+|:--|:--|
+| A · acústica | Features acústicas permitidas / audio embedding. |
+| B · semántica | Embedding y tema de letras sólo con licencia; si no se habilita, registrar “no ejecutable”. |
+| C · híbrida | Fusión acústica + letra + metadata con máscara de faltantes. |
+| D · híbrida contextual y controlada | Variante C + contexto declarado + pesos del usuario + re-ranking opcional. |
+
+Usar consultas y relevancia juzgada por personas (p. ej., 2–3 evaluadores con guía, escala 1–5 y acuerdo reportado) para NDCG@K y Precision@K. Recall@K requiere conjunto completo/juicios exhaustivos; sin él no reportarlo como comparable. Diversidad intra-lista, novedad (popularidad de referencia disponible), cobertura de artistas y ratio de artistas no semilla son medibles sólo con catálogo/metadata adecuados. Evaluar explicaciones mediante comprensión/utilidad percibida en tareas; no sustituir con NDCG. Registrar latencia local p50/p95, memoria/model size y llamadas/tokens/costo sólo si efectivamente se usa un proveedor. No publicar números hasta ejecutar protocolo, y sin denominador/corpus/fecha.
+
+## 14. Escalabilidad y roadmap
+
+1. **Fase A — concepto académico:** catálogo CC acotado, motor content-based, mixer, perfiles local/contexto y playlist local.
+2. **Fase B — evaluación:** ampliar idiomas, etiquetado humano, estabilidad de explicaciones, diversidad y test de cold start.
+3. **Fase C — catálogo licenciado:** negociar letras/música/metadata; construir ingestión con provenance, derechos de transformación y retención. Ampliación de catálogo sólo tras contrato.
+4. **Fase D — integraciones:** OAuth separado por proveedor, scopes mínimos, permisos revisados, play/export oficial y fallback siempre visible.
+5. **Fase E — personalización longitudinal:** consentimiento, editar/eliminar perfil, feedback por modalidad, controles de retención y medidas contra feedback accidental.
+6. **Fase F — voz y móvil:** app web instalable/móvil, voz opt-in y manos libres; revisión específica de políticas de plataforma, privacidad y seguridad vial. Nunca proponer control por voz de Spotify contra Developer Policy.
+7. **Fase G — viabilidad comercial:** validar disposición de pago y costo de catálogos, licencia de letras, inferencia, almacenamiento y soporte; producto independiente de acuerdos aún no concedidos.
+
+## 15. Referencias
+
+La fecha de consulta de documentación de API/plataformas de esta propuesta es **1 de diciembre de 2026**. La biblioteca bibliográfica del proyecto registra referencias científicas, documentación primaria, licencias de datasets y fuentes comerciales citadas.

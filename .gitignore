@@ -1,0 +1,17 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+!.env.example.*
+.quarto/
+*_cache/
+*_files/
+**/*.quarto_ipynb
+__pycache__/
+*.py[cod]
+*.pem
+*.key
+**/credentials.json
+**/secrets.json
+**/service-account*.json
+/validation/

@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Propuesta de inteligencia discursiva y análisis trazable de entrevistas.">
+
+<title>MindTrace – AI Product Lab</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-94674a63ab677326c135816a89d2433b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">AI Product Lab</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-propuestas" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Propuestas</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-propuestas">    
+        <li>
+    <a class="dropdown-item" href="./music_dna.html">
+ <span class="dropdown-text">Music DNA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./mindtrace.html">
+ <span class="dropdown-text">MindTrace</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tactical_iq.html">
+ <span class="dropdown-text">Tactical IQ</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./comparison.html"> 
+<span class="menu-text">Comparativa</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#resumen-ejecutivo" id="toc-resumen-ejecutivo" class="nav-link active" data-scroll-target="#resumen-ejecutivo">1. Resumen ejecutivo</a></li>
+  <li><a href="#problema-y-oportunidad" id="toc-problema-y-oportunidad" class="nav-link" data-scroll-target="#problema-y-oportunidad">2. Problema y oportunidad</a></li>
+  <li><a href="#público-objetivo-y-propuesta-de-valor" id="toc-público-objetivo-y-propuesta-de-valor" class="nav-link" data-scroll-target="#público-objetivo-y-propuesta-de-valor">3. Público objetivo y propuesta de valor</a></li>
+  <li><a href="#experiencia-del-usuario-y-funcionalidades" id="toc-experiencia-del-usuario-y-funcionalidades" class="nav-link" data-scroll-target="#experiencia-del-usuario-y-funcionalidades">4. Experiencia del usuario y funcionalidades</a>
+  <ul class="collapse">
+  <li><a href="#interview-explorer" id="toc-interview-explorer" class="nav-link" data-scroll-target="#interview-explorer">Interview Explorer</a></li>
+  <li><a href="#linguistic-dna" id="toc-linguistic-dna" class="nav-link" data-scroll-target="#linguistic-dna">Linguistic DNA</a></li>
+  <li><a href="#acoustic-analysis" id="toc-acoustic-analysis" class="nav-link" data-scroll-target="#acoustic-analysis">Acoustic Analysis</a></li>
+  <li><a href="#narrative-consistency" id="toc-narrative-consistency" class="nav-link" data-scroll-target="#narrative-consistency">Narrative Consistency</a></li>
+  <li><a href="#interviewer-analysis" id="toc-interviewer-analysis" class="nav-link" data-scroll-target="#interviewer-analysis">Interviewer Analysis</a></li>
+  <li><a href="#evidence-graph" id="toc-evidence-graph" class="nav-link" data-scroll-target="#evidence-graph">Evidence Graph</a></li>
+  <li><a href="#investigation-chat" id="toc-investigation-chat" class="nav-link" data-scroll-target="#investigation-chat">Investigation Chat</a></li>
+  </ul></li>
+  <li><a href="#prototipo-interactivo" id="toc-prototipo-interactivo" class="nav-link" data-scroll-target="#prototipo-interactivo">5. Prototipo interactivo</a>
+  <ul class="collapse">
+  <li><a href="#interacciones-de-la-demostración" id="toc-interacciones-de-la-demostración" class="nav-link" data-scroll-target="#interacciones-de-la-demostración">Interacciones de la demostración</a></li>
+  </ul></li>
+  <li><a href="#estado-del-arte-y-productos-existentes" id="toc-estado-del-arte-y-productos-existentes" class="nav-link" data-scroll-target="#estado-del-arte-y-productos-existentes">6. Estado del arte y productos existentes</a></li>
+  <li><a href="#innovación-propuesta" id="toc-innovación-propuesta" class="nav-link" data-scroll-target="#innovación-propuesta">7. Innovación propuesta</a></li>
+  <li><a href="#algoritmos-y-modelos-existentes" id="toc-algoritmos-y-modelos-existentes" class="nav-link" data-scroll-target="#algoritmos-y-modelos-existentes">8. Algoritmos y modelos existentes</a>
+  <ul class="collapse">
+  <li><a href="#procesamiento-audiovisual-y-diarización" id="toc-procesamiento-audiovisual-y-diarización" class="nav-link" data-scroll-target="#procesamiento-audiovisual-y-diarización">8.1 Procesamiento audiovisual y diarización</a></li>
+  <li><a href="#procesamiento-lingüístico" id="toc-procesamiento-lingüístico" class="nav-link" data-scroll-target="#procesamiento-lingüístico">8.2 Procesamiento lingüístico</a></li>
+  <li><a href="#análisis-semántico-y-posibles-contradicciones" id="toc-análisis-semántico-y-posibles-contradicciones" class="nav-link" data-scroll-target="#análisis-semántico-y-posibles-contradicciones">8.3 Análisis semántico y posibles contradicciones</a></li>
+  <li><a href="#análisis-temporal-grafo-y-cambios-discursivos" id="toc-análisis-temporal-grafo-y-cambios-discursivos" class="nav-link" data-scroll-target="#análisis-temporal-grafo-y-cambios-discursivos">8.4 Análisis temporal, grafo y cambios discursivos</a></li>
+  <li><a href="#agente-conversacional" id="toc-agente-conversacional" class="nav-link" data-scroll-target="#agente-conversacional">8.5 Agente conversacional</a></li>
+  </ul></li>
+  <li><a href="#fuentes-de-datos-licencias-y-permisos" id="toc-fuentes-de-datos-licencias-y-permisos" class="nav-link" data-scroll-target="#fuentes-de-datos-licencias-y-permisos">9. Fuentes de datos, licencias y permisos</a>
+  <ul class="collapse">
+  <li><a href="#videos-públicos-y-permisos" id="toc-videos-públicos-y-permisos" class="nav-link" data-scroll-target="#videos-públicos-y-permisos">Videos públicos y permisos</a></li>
+  </ul></li>
+  <li><a href="#arquitectura-tecnológica" id="toc-arquitectura-tecnológica" class="nav-link" data-scroll-target="#arquitectura-tecnológica">10. Arquitectura tecnológica</a>
+  <ul class="collapse">
+  <li><a href="#arquitectura-general" id="toc-arquitectura-general" class="nav-link" data-scroll-target="#arquitectura-general">Arquitectura general</a></li>
+  <li><a href="#procesamiento-de-audio-video-y-texto" id="toc-procesamiento-de-audio-video-y-texto" class="nav-link" data-scroll-target="#procesamiento-de-audio-video-y-texto">Procesamiento de audio, video y texto</a></li>
+  <li><a href="#grafo-de-evidencia" id="toc-grafo-de-evidencia" class="nav-link" data-scroll-target="#grafo-de-evidencia">Grafo de evidencia</a></li>
+  <li><a href="#asistente-de-investigación" id="toc-asistente-de-investigación" class="nav-link" data-scroll-target="#asistente-de-investigación">Asistente de investigación</a></li>
+  </ul></li>
+  <li><a href="#viabilidad-complejidad-y-costos" id="toc-viabilidad-complejidad-y-costos" class="nav-link" data-scroll-target="#viabilidad-complejidad-y-costos">11. Viabilidad, complejidad y costos</a></li>
+  <li><a href="#riesgos-y-consideraciones-éticas" id="toc-riesgos-y-consideraciones-éticas" class="nav-link" data-scroll-target="#riesgos-y-consideraciones-éticas">12. Riesgos y consideraciones éticas</a></li>
+  <li><a href="#mvp-cronograma-de-siete-días-y-evaluación" id="toc-mvp-cronograma-de-siete-días-y-evaluación" class="nav-link" data-scroll-target="#mvp-cronograma-de-siete-días-y-evaluación">13. MVP, cronograma de siete días y evaluación</a>
+  <ul class="collapse">
+  <li><a href="#plan-de-siete-días-para-dos-integrantes" id="toc-plan-de-siete-días-para-dos-integrantes" class="nav-link" data-scroll-target="#plan-de-siete-días-para-dos-integrantes">Plan de siete días para dos integrantes</a></li>
+  <li><a href="#criterios-de-aceptación" id="toc-criterios-de-aceptación" class="nav-link" data-scroll-target="#criterios-de-aceptación">Criterios de aceptación</a></li>
+  <li><a href="#evaluación-experimental" id="toc-evaluación-experimental" class="nav-link" data-scroll-target="#evaluación-experimental">Evaluación experimental</a></li>
+  </ul></li>
+  <li><a href="#escalabilidad-y-roadmap" id="toc-escalabilidad-y-roadmap" class="nav-link" data-scroll-target="#escalabilidad-y-roadmap">14. Escalabilidad y roadmap</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">15. Referencias</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">MindTrace</h1>
+<p class="subtitle lead">Interview Intelligence.</p>
+</div>
+
+<div>
+  <div class="description">
+    Propuesta de inteligencia discursiva y análisis trazable de entrevistas.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="product-hero mind-hero">
+<p class="eyebrow">
+ENTREVISTAS · DISCURSO · EVIDENCIA
+</p>
+<section id="mindtrace" class="level1">
+<h1>MindTrace</h1>
+<p><strong>MindTrace — Interview Intelligence</strong> organiza transcripciones y señales observables de entrevistas en una vista revisable: segmentos temporales, métricas lingüísticas, preguntas, afirmaciones, acontecimientos y relaciones que requieren atención humana.</p>
+</section>
+</div>
+<section id="resumen-ejecutivo" class="level2">
+<h2 class="anchored" data-anchor-id="resumen-ejecutivo">1. Resumen ejecutivo</h2>
+<p>MindTrace es una propuesta de plataforma para explorar entrevistas en texto, audio y video con trazabilidad entre cada observación y el fragmento original. Combina transcripción opcional, segmentación de turnos, métricas lingüísticas reproducibles, búsqueda semántica, extracción de afirmaciones y un grafo de evidencia. Un asistente conversacional consulta estas estructuras y cita interlocutor, documento y marca temporal.</p>
+<p>Los usuarios potenciales abarcan investigación cualitativa, periodismo, revisión metodológica y análisis investigativo. RRHH y criminalística se consideran contextos de riesgo elevado: la herramienta no evalúa candidatos, no determina culpabilidad ni honestidad, no diagnostica y no predice criminalidad. El resultado es un índice de navegación y contraste, no una decisión ni una prueba pericial autónoma.</p>
+<p>La hipótesis de diferenciación combina análisis de respuestas <strong>y preguntas del entrevistador</strong>, comparación entre declaraciones y procedencia verificable en una sola interfaz. Existen productos comerciales de análisis de entrevistas y corpus científicos con audio, video o transcripciones; no se afirma que esta combinación sea inédita. El valor debe probarse en tareas concretas y con especialistas.</p>
+<p><strong>Alcance recomendado para siete días:</strong> transcripciones simuladas o consentidas, análisis textual, métricas deterministas, etiquetado de preguntas basado en reglas, comparación de afirmaciones con revisión humana, grafo de evidencia local y chat de recuperación con citas. Audio, diarización, LLM remoto y datos judiciales reales quedan como pruebas futuras.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Límite de uso
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Una pausa, una respuesta breve, una palabra de incertidumbre o una etiqueta de contradicción no revelan por sí mismas engaño, emoción, intención, personalidad, capacidad, culpabilidad o riesgo. El producto presenta <strong>observaciones del material</strong>, hipótesis que requieren contraste y límites de datos por separado. La revisión humana y el acceso al fragmento original son obligatorios.</p>
+</div>
+</div>
+</section>
+<section id="problema-y-oportunidad" class="level2">
+<h2 class="anchored" data-anchor-id="problema-y-oportunidad">2. Problema y oportunidad</h2>
+<p>Revisar entrevistas grabadas o extensas requiere localizar manualmente eventos, alternancia de turnos, preguntas, respuestas, fechas, nombres y pasajes relevantes. Al comparar versiones, cada afirmación debe leerse dentro de su pregunta, el momento de la conversación, el nivel de detalle y la calidad de transcripción. Extraer frases sin esa estructura puede ocultar una aclaración, una corrección o el cambio de significado entre turnos.</p>
+<p>El proceso de entrevista también afecta lo que se registra: preguntas múltiples, sugestivas, con presuposiciones o que introducen detalles pueden orientar la respuesta. El College of Policing describe el modelo PEACE y el uso de invitaciones abiertas, aclaraciones y preguntas de seguimiento, dentro de una guía profesional para Inglaterra y Gales; es una referencia metodológica, no una regla universal para toda entrevista <span class="citation" data-cites="collegePolicingInterview">(<a href="#ref-collegePolicingInterview" role="doc-biblioref">College of Policing, s.&nbsp;f.</a>)</span>.</p>
+<p>La literatura no respalda convertir conducta visible o vocal en veredicto automatizado de mentira. Una meta-análisis de juicios humanos reunió 206 documentos y reportó 54% de aciertos en las condiciones estudiadas; una revisión de comunicación no verbal describe las señales de engaño observadas como débiles y poco fiables <span class="citation" data-cites="depauloDeception deceptionReview">(<a href="#ref-depauloDeception" role="doc-biblioref">Bond y DePaulo 2006</a>; <a href="#ref-deceptionReview" role="doc-biblioref">Vrij et&nbsp;al. 2019</a>)</span>. Estas cifras describen estudios y tareas concretos, no un rendimiento de MindTrace ni un benchmark universal. Estudios recientes sobre detección textual también encuentran límites de generalización entre idiomas y condiciones <span class="citation" data-cites="deceptionCrossLingual">(<a href="#ref-deceptionCrossLingual" role="doc-biblioref">Velutharambath et&nbsp;al. 2026</a>)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Necesidad de revisión</th>
+<th style="text-align: left;">Apoyo propuesto</th>
+<th style="text-align: left;">Cautela</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Encontrar un acontecimiento o una respuesta sin volver a escuchar toda la entrevista.</td>
+<td style="text-align: left;">Índice por turno, búsqueda textual/semántica y marcas de tiempo.</td>
+<td style="text-align: left;">Los segmentos y tiempos dependen del archivo y la transcripción; revisar el origen.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Comparar dos declaraciones sin perder pregunta, contexto ni temporalidad.</td>
+<td style="text-align: left;">Afirmaciones enlazadas a fuente, actor, tiempo y contexto conversacional.</td>
+<td style="text-align: left;">Diferencia semántica no equivale automáticamente a contradicción factual.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Revisar si una pregunta fue abierta, cerrada o introdujo contenido nuevo.</td>
+<td style="text-align: left;">Clasificación de forma interrogativa y detección de entidades/conceptos previos.</td>
+<td style="text-align: left;">El propósito y efecto de una pregunta requieren interpretación contextual humana.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Priorizar pasajes en grandes volúmenes.</td>
+<td style="text-align: left;">Filtros por tema, fecha, interlocutor y relaciones pendientes.</td>
+<td style="text-align: left;">No reemplaza lectura completa ni procedimientos institucionales.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Explicar cada hallazgo.</td>
+<td style="text-align: left;">Citas a fragmento, documento, turno y método usado.</td>
+<td style="text-align: left;">Un modelo generativo puede equivocarse; respuesta no citada se oculta o marca como no sustentada.</td>
+</tr>
+</tbody>
+</table>
+<p>La oportunidad es <strong>reducir fricción de revisión</strong> y mejorar la auditabilidad de las anotaciones. El sistema debe facilitar que una persona encuentre tanto evidencia que apoya como la que no apoya una hipótesis, y registrar qué fragmentos todavía requieren corroboración externa.</p>
+</section>
+<section id="público-objetivo-y-propuesta-de-valor" class="level2">
+<h2 class="anchored" data-anchor-id="público-objetivo-y-propuesta-de-valor">3. Público objetivo y propuesta de valor</h2>
+<p><strong>Usuarios iniciales hipotéticos:</strong> investigadores cualitativos que trabajan con entrevistas consentidas; equipos periodísticos que ordenan declaraciones; docentes que enseñan técnicas de entrevista; grupos académicos que revisan transcripciones. Cada grupo requiere permisos, vocabularios y criterios de evaluación diferentes.</p>
+<p><strong>Propuesta de valor:</strong> “Explora entrevistas por turnos y temas, compara afirmaciones con su contexto y sigue cada observación hasta el fragmento que la originó”. El producto ayuda a revisar material; no recomienda decisiones sobre personas.</p>
+<p><strong>Condiciones de uso:</strong> el usuario debe acreditar autorización para procesar el contenido, poder corregir la transcripción y etiquetas, conocer dónde se procesa y cómo se borra, y conservar el contexto completo. No debe desplegarse para selección laboral automatizada ni para determinar credibilidad o culpabilidad.</p>
+</section>
+<section id="experiencia-del-usuario-y-funcionalidades" class="level2">
+<h2 class="anchored" data-anchor-id="experiencia-del-usuario-y-funcionalidades">4. Experiencia del usuario y funcionalidades</h2>
+<section id="interview-explorer" class="level3">
+<h3 class="anchored" data-anchor-id="interview-explorer">Interview Explorer</h3>
+<p>Admite transcripciones ya existentes como ruta principal. Audio/video podrían transcribirse solo con autorización de las personas y derechos del archivo. El explorador alinea turnos a timestamps, muestra quién habla como etiqueta corregible, permite filtrar por pregunta/respuesta y abre el fragmento de evidencia. La atribución de interlocutor automática se presenta como hipótesis hasta revisión.</p>
+<p>Un enlace público a un video no constituye autorización para descargarlo, extraer audio o enviarlo a un proveedor multimodal. La API oficial de YouTube tiene términos propios sobre acceso, almacenamiento, descarga, contenido y uso; sus endpoints de captions se restringen a operaciones autorizadas sobre videos que el usuario puede editar. La disponibilidad pública no otorga por sí sola consentimiento, copyright ni permiso para procesamiento por un modelo <span class="citation" data-cites="youtubeTerms youtubePolicy">(<a href="#ref-youtubeTerms" role="doc-biblioref">Google for Developers, s.&nbsp;f.-b</a>, <a href="#ref-youtubePolicy" role="doc-biblioref">s.&nbsp;f.-a</a>)</span>. Para contenido audiovisual de terceros se propone pedir un archivo autorizado al responsable o trabajar con una transcripción licenciada.</p>
+</section>
+<section id="linguistic-dna" class="level3">
+<h3 class="anchored" data-anchor-id="linguistic-dna">Linguistic DNA</h3>
+<p>Resume variables observables por hablante y segmento: recuento y longitud de respuestas, longitud media/mediana, MATTR con ventana declarada, términos y n-gramas frecuentes, pronombres en primera persona, marcadores léxicos de incertidumbre predefinidos, densidad de entidades, temas y cambios relativos entre tramos comparables. Toda métrica incluye definición, denominador, idioma, tokens disponibles, cobertura y advertencias.</p>
+<p>La complejidad sintáctica se describe con indicadores de parser (p.&nbsp;ej., longitud de cláusula o profundidad estimada) solo si existe modelo adecuado para el idioma. La especificidad no se expresa como “calidad de la persona”: puede operacionalizarse como presencia de entidades, fechas, lugares y detalles observables, sin equipararla a verdad. Los marcadores de incertidumbre son expresiones literales de una lista validada por idioma; no son un índice de credibilidad.</p>
+</section>
+<section id="acoustic-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="acoustic-analysis">Acoustic Analysis</h3>
+<p>En una versión multimodal podría medir duración de turnos, proporción de habla por hablante, pausas (según umbral documentado), tasa de habla, interrupciones/superposición estimada y valores acústicos del segmento. Se muestran con unidad, calidad del audio y cobertura. No se atribuyen causas emocionales, cognitivas ni psicológicas a pitch, intensidad, silencio o velocidad.</p>
+</section>
+<section id="narrative-consistency" class="level3">
+<h3 class="anchored" data-anchor-id="narrative-consistency">Narrative Consistency</h3>
+<p>Relaciona afirmaciones mediante etiquetas prudentes: compatible, potencialmente incompatible, complementaria, diferencia temporal, falta dato, transcripción incierta o pendiente de corroborar. Una señal NLI de <code>contradiction</code> es un candidato para revisión, no una conclusión. La pantalla conserva las dos citas completas, pregunta antecedente, timestamps, entidades normalizadas, tiempo del acontecimiento y estado de revisión.</p>
+</section>
+<section id="interviewer-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="interviewer-analysis">Interviewer Analysis</h3>
+<p>Cada pregunta puede clasificarse como abierta, cerrada, aclaratoria, de seguimiento, compuesta/múltiple, sugestiva o de clasificación incierta. Las reglas observan forma lingüística (interrogativos, imperativos, coordinación, alternativa, presuposiciones detectables) y el historial de turnos para marcar contenido potencialmente introducido. La categoría requiere validación humana: por ejemplo, una pregunta cerrada puede ser necesaria para precisar un dato, y una formulación interrogativa no basta para determinar intención.</p>
+<p>La guía PEACE estructura la entrevista investigativa en planificación, acercamiento y explicación, obtención/aclaración del relato, cierre y evaluación; recomienda invitaciones abiertas para obtener un relato y preguntas de aclaración según el objetivo <span class="citation" data-cites="collegePolicingInterview">(<a href="#ref-collegePolicingInterview" role="doc-biblioref">College of Policing, s.&nbsp;f.</a>)</span>. MindTrace puede organizar una lista de control metodológica configurable, pero no califica automáticamente la legalidad o calidad profesional del entrevistador.</p>
+<p>Como procedimiento reproducible, comparar tokens y entidades de la pregunta con turnos previos y marcar conceptos que aparecen por primera vez en la intervención del entrevistador. Revisar también si esos conceptos reaparecen en la respuesta inmediata. La salida registra el tramo previo consultado, expresión coincidente y turno de respuesta. Esta detección léxica no prueba influencia causal ni permite concluir que una pregunta sea sugestiva por intención; validadores humanos asignan la categoría en contexto.</p>
+</section>
+<section id="evidence-graph" class="level3">
+<h3 class="anchored" data-anchor-id="evidence-graph">Evidence Graph</h3>
+<p>Grafo navegable con entidades, afirmaciones, acontecimientos, preguntas, respuestas, documentos, interlocutores y segmentos. Las aristas describen relaciones tipadas (<code>said_in</code>, <code>asked_in</code>, <code>before</code>, <code>same_entity_as</code>, <code>supports</code>, <code>potentially_conflicts_with</code>, <code>corroboration_needed</code>) y guardan procedencia. Para cada nodo de evidencia se persiste <code>document_id</code>, <code>segment_id</code>, hablante, tiempo inicial/final y método/versión de extracción. Una arista no corroborada se etiqueta como hipótesis.</p>
+</section>
+<section id="investigation-chat" class="level3">
+<h3 class="anchored" data-anchor-id="investigation-chat">Investigation Chat</h3>
+<p>El chat responde preguntas como “¿Qué acontecimientos se mencionan?”, “¿Qué diferencias aparecen entre estas dos versiones?”, “¿Qué preguntas introdujeron una entidad no mencionada antes?” y “¿Qué preguntas neutrales ayudarían a aclarar este punto?”. Cada respuesta incluye citas clicables. Se separan <strong>observación</strong>, <strong>relación hipotética</strong> y <strong>dato no disponible</strong>. Si no encuentra fragmento que sostenga la respuesta, debe indicarlo en vez de completar con conocimiento general.</p>
+</section>
+</section>
+<section id="prototipo-interactivo" class="level2">
+<h2 class="anchored" data-anchor-id="prototipo-interactivo">5. Prototipo interactivo</h2>
+<p>Esta interfaz contiene dos escenarios totalmente ficticios sobre una entrega de utilería en un estudio de filmación. Nombres, frases, tiempos, métricas, relaciones y etiquetas son datos de demostración inventados. No modela una investigación real ni se entrenó o ejecutó un modelo. El grafo, preguntas y clasificación funcionan con JavaScript local; no hay backend, clave ni solicitud externa.</p>
+<section class="mindtrace-lab" data-mindtrace="" aria-labelledby="mindtrace-demo-title">
+  <div class="mindtrace-demo-head">
+    <div><p class="eyebrow">PROTOTIPO LOCAL · ESCENARIO FICTICIO</p><h3 id="mindtrace-demo-title" class="anchored">Interview Explorer</h3>
+      <p>Explora turnos, afirmaciones y relaciones sugeridas. Cada señal se vincula a una evidencia simulada.</p></div>
+    <label class="mindtrace-select-label" for="mt-case">Entrevista
+      <select id="mt-case"><option value="studio">Entrega de utilería · entrevista A</option><option value="followup">Entrega de utilería · entrevista B</option></select>
+    </label>
+  </div>
+  <div class="mindtrace-demo-grid">
+    <section class="mind-panel mt-transcript" aria-labelledby="mt-transcript-title">
+      <div class="mind-panel-title"><div><span class="panel-kicker">INTERVIEW EXPLORER</span><h4 id="mt-transcript-title" class="anchored">Línea temporal</h4></div><span class="demo-pill">SIMULADO</span></div>
+      <div class="speaker-filters" role="group" aria-label="Filtrar turnos por hablante"><button type="button" class="speaker-filter is-active" data-speaker="all">Todos</button><button type="button" class="speaker-filter" data-speaker="interviewer">Entrevistadora</button><button type="button" class="speaker-filter" data-speaker="guest">Entrevistado</button></div>
+      <ol class="turn-timeline" id="mt-turns" aria-live="polite"></ol>
+      <div class="evidence-detail" id="mt-evidence-detail" aria-live="polite"><span class="panel-kicker">FRAGMENTO SELECCIONADO</span><p>Selecciona un turno para revisar su contenido y referencia temporal.</p></div>
+    </section>
+    <section class="mind-panel mt-insights" aria-labelledby="mt-insights-title">
+      <div class="mind-panel-title"><div><span class="panel-kicker">LINGUISTIC DNA</span><h4 id="mt-insights-title" class="anchored">Métricas observables</h4></div><span id="mt-speaker-tag" class="speaker-tag">Entrevistado</span></div>
+      <div class="metric-grid" id="mt-metrics"></div>
+      <div class="topic-block"><div class="subhead-row"><h5 class="anchored">Temas mencionados</h5><span>conteo de demo</span></div><div id="mt-topics" class="topic-bars"></div></div>
+      <div class="observation-note"><strong>Lectura descriptiva</strong><p>Los conteos y cambios describen este fragmento ficticio; no infieren estados ni rasgos de la persona.</p></div>
+    </section>
+    <section class="mind-panel mt-consistency" aria-labelledby="mt-consistency-title">
+      <div class="mind-panel-title"><div><span class="panel-kicker">NARRATIVE CONSISTENCY</span><h4 id="mt-consistency-title" class="anchored">Afirmaciones relacionadas</h4></div><span class="demo-pill">REVISIÓN HUMANA</span></div>
+      <div id="mt-claims" class="claim-list"></div>
+      <div class="question-audit"><div class="subhead-row"><h5 class="anchored">Pregunta del entrevistador</h5><span id="mt-question-kind" class="question-kind">Abierta</span></div><p id="mt-question-text"></p><p id="mt-question-note" class="muted-note"></p></div>
+    </section>
+    <section class="mind-panel mt-graph-panel" aria-labelledby="mt-graph-title">
+      <div class="mind-panel-title"><div><span class="panel-kicker">EVIDENCE GRAPH</span><h4 id="mt-graph-title" class="anchored">Grafo de evidencia</h4></div><span class="graph-legend">● afirmación&nbsp;&nbsp; ◆ evento&nbsp;&nbsp; ○ fuente</span></div>
+      <div class="evidence-graph" id="mt-graph" role="group" aria-label="Grafo ficticio de afirmaciones y referencias"></div>
+      <p id="mt-graph-detail" class="graph-detail" aria-live="polite">Selecciona un nodo para ver la relación y su fuente.</p>
+    </section>
+    <section class="mind-panel mt-chat-panel" aria-labelledby="mt-chat-title">
+      <div class="mind-panel-title"><div><span class="panel-kicker">INVESTIGATION CHAT</span><h4 id="mt-chat-title" class="anchored">Consulta evidencia</h4></div><span class="demo-pill">SIN LLM</span></div>
+      <div class="chat-suggestions" aria-label="Preguntas de ejemplo"><button type="button" data-mt-prompt="eventos">¿Qué acontecimientos se mencionan?</button><button type="button" data-mt-prompt="difference">¿Qué diferencia requiere aclaración?</button><button type="button" data-mt-prompt="neutral">Sugiere una pregunta neutral</button></div>
+      <div class="mind-chat-answer" id="mt-chat-answer" aria-live="polite">Selecciona una consulta. La respuesta demostrativa enlazará a turnos del escenario ficticio.</div>
+      <label for="mt-chat-input" class="sr-only">Pregunta sobre la entrevista</label><div class="mind-chat-compose"><input id="mt-chat-input" type="text" placeholder="Pregunta sobre el escenario…"><button type="button" id="mt-chat-send">Consultar</button></div>
+      <div id="mt-followup" class="followup-card"><span class="panel-kicker">POSIBLE SEGUIMIENTO NEUTRAL</span><p>“¿Qué recuerda que ocurrió después de dejar la caja?”</p><small>Plantilla de ejemplo; adaptar y revisar antes de usar.</small></div>
+    </section>
+  </div>
+  <div class="mindtrace-demo-foot"><span>Escenario, nombres, marcas temporales, métricas y relaciones inventados.</span><span>Los indicadores no son resultados experimentales ni conclusiones sobre personas.</span></div>
+</section>
+<section id="interacciones-de-la-demostración" class="level3">
+<h3 class="anchored" data-anchor-id="interacciones-de-la-demostración">Interacciones de la demostración</h3>
+<ul>
+<li>Cambiar entre dos entrevistas ficticias cambia turnos y afirmaciones.</li>
+<li>Los botones de interlocutor filtran la línea temporal; seleccionar turno muestra el fragmento y su fuente.</li>
+<li>Métricas y temas cambian según la entrevista seleccionada.</li>
+<li>Afirmaciones muestran una compatibilidad o posible diferencia con dos referencias.</li>
+<li>El grafo permite seleccionar nodos y mostrar procedencia.</li>
+<li>Las preguntas de ejemplo consultan la simulación y presentan citas clicables por turno.</li>
+<li>La etiqueta y anotación de pregunta muestran qué texto observó el clasificador de reglas.</li>
+</ul>
+</section>
+</section>
+<section id="estado-del-arte-y-productos-existentes" class="level2">
+<h2 class="anchored" data-anchor-id="estado-del-arte-y-productos-existentes">6. Estado del arte y productos existentes</h2>
+<p>La tabla separa descripciones declaradas por el proveedor de los campos funcionales propuestos para MindTrace. Una página comercial documenta la oferta, no constituye validación científica independiente.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Solución / línea</th>
+<th style="text-align: left;">Capacidad verificada en fuente</th>
+<th style="text-align: left;">Relación con MindTrace y diferenciador hipotético</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">HireVue</td>
+<td style="text-align: left;">Ofrece entrevista por video, evaluaciones y AI Interviewer; su página de ciencia dice que sus video assessments puntuadas por IA analizan el transcript respecto de competencias laborales y declaran no usar rostro, lenguaje corporal, apariencia, fondo o tono <span class="citation" data-cites="hirevueScience">(<a href="#ref-hirevueScience" role="doc-biblioref">HireVue, s.&nbsp;f.</a>)</span>.</td>
+<td style="text-align: left;">Caso comercial adyacente en HR. MindTrace evita puntuar candidatos y enfoca evidencia discursiva y análisis de preguntas. Lo descrito refleja la afirmación del proveedor, no una validación independiente de MindTrace.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Otter.ai</td>
+<td style="text-align: left;">Documenta transcripción, edición de speaker/time codes, etiquetas de hablantes, búsqueda, reproducción sincronizada, resúmenes y chat sobre conversaciones <span class="citation" data-cites="otterFeatures">(<a href="#ref-otterFeatures" role="doc-biblioref">Otter.ai, s.&nbsp;f.</a>)</span>.</td>
+<td style="text-align: left;">Producto adyacente de transcripción y búsqueda de reuniones. MindTrace hipotéticamente profundiza en comparación de afirmaciones entre entrevistas, análisis de preguntas y procedencia de un grafo.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Whisper / servicios de ASR</td>
+<td style="text-align: left;">Transcripción y traducción automática de audio; Whisper publica modelos multilingües y advierte sobre consentimientos, errores y clasificación subjetiva <span class="citation" data-cites="whisperModelCard">(<a href="#ref-whisperModelCard" role="doc-biblioref">OpenAI, s.&nbsp;f.</a>)</span>.</td>
+<td style="text-align: left;">Infraestructura posible, no producto de entrevista con trazabilidad completa.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pyannote.audio</td>
+<td style="text-align: left;">Componentes y pipelines para actividad de voz, cambios de hablante, solapamiento y embeddings de hablantes <span class="citation" data-cites="pyannote">(<a href="#ref-pyannote" role="doc-biblioref">Bredin y Laurent 2021</a>)</span>.</td>
+<td style="text-align: left;">Puede ayudar a segmentar; las etiquetas de hablante no acreditan identidad.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">spaCy</td>
+<td style="text-align: left;">Pipelines modulares con tokenización, POS, parser, NER y lematización según modelo y componentes instalados <span class="citation" data-cites="spacyPipelines">(<a href="#ref-spacyPipelines" role="doc-biblioref">Explosion AI, s.&nbsp;f.</a>)</span>.</td>
+<td style="text-align: left;">Base reproducible para métricas lingüísticas; no sustituye anotación ni interpretación contextual.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">XNLI y MNLI</td>
+<td style="text-align: left;">Benchmarks de inferencia textual con pares premisa/hipótesis y clases de entailment, neutral y contradiction; XNLI amplía evaluación cross-lingual a 15 idiomas <span class="citation" data-cites="mnli xnli">(<a href="#ref-mnli" role="doc-biblioref">Williams et&nbsp;al. 2018</a>; <a href="#ref-xnli" role="doc-biblioref">Conneau et&nbsp;al. 2018</a>)</span>.</td>
+<td style="text-align: left;">Componentes evaluables de NLI, pero noticias/premisas breves no replican el dominio de entrevista y contradicción fáctica.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C.R.I.M.E.</td>
+<td style="text-align: left;">Corpus público de transcripciones ASR y metadatos de más de 23 mil grabaciones de entrevistas investigativas, procedimientos judiciales y medios, sujeto a términos personalizados <span class="citation" data-cites="crimeDataset">(<a href="#ref-crimeDataset" role="doc-biblioref">Coats y Roemling 2025</a>)</span>.</td>
+<td style="text-align: left;">Recurso de investigación exploratorio, inglés, gran escala; no se asume derecho a descargar/usar cada medio ni a tratarlo como dato limpio.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MIT Interview Dataset</td>
+<td style="text-align: left;">138 entrevistas laborales simuladas con video, ratings y features; se solicita acceso académico y el investigador mantiene términos de uso y no redistribución <span class="citation" data-cites="mitInterviewDataset naimInterview">(<a href="#ref-mitInterviewDataset" role="doc-biblioref">ROC HCI, University of Rochester, s.&nbsp;f.</a>; <a href="#ref-naimInterview" role="doc-biblioref">Naim et&nbsp;al. 2018</a>)</span>.</td>
+<td style="text-align: left;">Cercano al formato de entrevista, pero enfocado en desempeño laboral y no es necesario ni recomendado para el MVP por sus usos sensibles.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">AVI-Personality</td>
+<td style="text-align: left;">Preprint/dataset 2026 con videos de entrevistas asincrónicas, transcripciones y ratings psicométricos/de competencias; acceso académico no comercial sujeto a acuerdo institucional <span class="citation" data-cites="aviPersonality">(<a href="#ref-aviPersonality" role="doc-biblioref">Zhang et&nbsp;al. 2026</a>)</span>.</td>
+<td style="text-align: left;">Documenta existencia; contiene etiquetas de personalidad y competencia incompatibles con la finalidad propuesta. No usar para crear perfiles ni hacer depender el MVP del acceso.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PAN / CLEF</td>
+<td style="text-align: left;">Colecciones y tareas de autoría, estilometría, perfilamiento y verificación de autor; modalidad y acceso varían por corpus <span class="citation" data-cites="panData">(<a href="#ref-panData" role="doc-biblioref">PAN at CLEF, s.&nbsp;f.</a>)</span>.</td>
+<td style="text-align: left;">Sirve para ideas y benchmarks de estilo escrito, pero no equivale a entrevistas orales ni valida inferencias de personalidad.</td>
+</tr>
+</tbody>
+</table>
+<p>La literatura de autoría y estilometría analiza regularidades de lenguaje para tareas específicas, con supuestos sobre cantidad de texto, variación de estilo, género y dominio. Cambiar autoría o patrón textual a perfil psicológico/social de un hablante excede las métricas observables y exige validación que este producto no propone <span class="citation" data-cites="depauloDeception mattr">(<a href="#ref-depauloDeception" role="doc-biblioref">Bond y DePaulo 2006</a>; <a href="#ref-mattr" role="doc-biblioref">Covington y McFall 2010</a>)</span>.</p>
+</section>
+<section id="innovación-propuesta" class="level2">
+<h2 class="anchored" data-anchor-id="innovación-propuesta">7. Innovación propuesta</h2>
+<p>La <strong>hipótesis de diferenciación</strong> es hacer que las relaciones entre afirmaciones y las preguntas que las elicitan sean navegables junto con evidencia temporal, dentro de una herramienta de revisión humana. Elementos a validar con usuarios:</p>
+<ol type="1">
+<li>Vista sincronizada de entrevistador y entrevistado.</li>
+<li>Comparación entre afirmaciones con estado “posible”, no veredicto.</li>
+<li>Relaciones del grafo que conservan fuente, timestamp y método.</li>
+<li>Chat de recuperación que devuelve citas y declara ausencia de soporte.</li>
+<li>Métricas descritas con fórmula, cobertura, idioma y limitaciones.</li>
+<li>Preguntas de seguimiento neutrales que invitan a aclarar, no sugieren respuestas.</li>
+</ol>
+<p>La innovación es una propuesta de integración y flujo, no una primicia científica ni una promesa de mejor exactitud que los productos citados.</p>
+</section>
+<section id="algoritmos-y-modelos-existentes" class="level2">
+<h2 class="anchored" data-anchor-id="algoritmos-y-modelos-existentes">8. Algoritmos y modelos existentes</h2>
+<section id="procesamiento-audiovisual-y-diarización" class="level3">
+<h3 class="anchored" data-anchor-id="procesamiento-audiovisual-y-diarización">8.1 Procesamiento audiovisual y diarización</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Método</th>
+<th style="text-align: left;">Entrada → salida</th>
+<th style="text-align: left;">Ventaja</th>
+<th style="text-align: left;">Limitación / fase</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Whisper (local)</td>
+<td style="text-align: left;">Archivo de audio → texto, idioma probable y marcas por segmento.</td>
+<td style="text-align: left;">Código y pesos publicados MIT; reconocimiento multilingüe y ejecución local <span class="citation" data-cites="whisper whisperModelCard">(<a href="#ref-whisper" role="doc-biblioref">Radford et&nbsp;al. 2022</a>; <a href="#ref-whisperModelCard" role="doc-biblioref">OpenAI, s.&nbsp;f.</a>)</span>.</td>
+<td style="text-align: left;">Coste de cómputo/tiempo, WER varía por idioma, acento, ruido y dominio; alucinaciones; no identifica hablantes por sí mismo ni debe clasificar atributos humanos. <strong>Fase posterior</strong>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ASR alojado (OpenRouter u otro proveedor)</td>
+<td style="text-align: left;">Audio y prompt → transcripción/respuesta del modelo disponible.</td>
+<td style="text-align: left;">Puede simplificar la prueba de concepto si el modelo elegido admite audio.</td>
+<td style="text-align: left;">Contenido sale del entorno local, se transmite a proveedor y subproveedor, con retención/entrenamiento por modelo. OpenRouter describe tratamiento de inputs multimedia y señala que las políticas del proveedor seleccionado también aplican <span class="citation" data-cites="openrouterPrivacy">(<a href="#ref-openrouterPrivacy" role="doc-biblioref">OpenRouter, s.&nbsp;f.</a>)</span>. <strong>No usar con entrevistas identificables sin acuerdos, consentimiento y evaluación</strong>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pyannote.audio</td>
+<td style="text-align: left;">Audio → regiones de habla, turnos, cambios y posible solapamiento.</td>
+<td style="text-align: left;">Toolkit configurable para diarización y componentes de voz <span class="citation" data-cites="pyannote">(<a href="#ref-pyannote" role="doc-biblioref">Bredin y Laurent 2021</a>)</span>.</td>
+<td style="text-align: left;">Requiere cómputo y modelos con condiciones propias; error en turnos simultáneos, voces similares y micrófono desigual. La diarización no asigna identidad civil. <strong>PoC</strong>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Voice Activity Detection</td>
+<td style="text-align: left;">Señal → intervalos probables de voz/no voz.</td>
+<td style="text-align: left;">Útil para segmentar habla, silencios y pausas conforme a umbral.</td>
+<td style="text-align: left;">Música, ruido, respiración, pausas expresivas y voces solapadas afectan detección; pausa definida por parámetro. <strong>PoC</strong>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">librosa / openSMILE</td>
+<td style="text-align: left;">Segmentos de audio → atributos como duración, energía, pitch estimado, intensidad, MFCC/prosodia, eGeMAPS según configuración.</td>
+<td style="text-align: left;">Herramientas de extracción acústica reproducibles si se registra versión y configuración.</td>
+<td style="text-align: left;">Calidad/micrófono afecta medida; openSMILE tiene licencia no comercial por defecto para ciertos usos. Revisar licencia y suitability comercial antes de adoptar. No interpretación psicológica. <strong>Fase posterior</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>Para el MVP se suministran transcripciones ficticias o con permiso, con interlocutor y timestamp preanotados. Se evita transcribir archivos al principio para no bloquear el plan por dependencias de modelos, GPU y permisos.</p>
+</section>
+<section id="procesamiento-lingüístico" class="level3">
+<h3 class="anchored" data-anchor-id="procesamiento-lingüístico">8.2 Procesamiento lingüístico</h3>
+<ul>
+<li><strong>Tokenización:</strong> divide texto en unidades según reglas del idioma. <strong>Lematización</strong> mapea formas flexionadas a lema; <strong>POS</strong> etiqueta categoría; parser aproxima estructura; <strong>NER</strong> propone entidades. En spaCy la salida depende de los componentes y el modelo instalados, no solo de la biblioteca <span class="citation" data-cites="spacyPipelines">(<a href="#ref-spacyPipelines" role="doc-biblioref">Explosion AI, s.&nbsp;f.</a>)</span>.</li>
+<li><strong>TF-IDF y n-gramas:</strong> ponderan términos por documento y capturan frases frecuentes. Son transparentes y baratos para buscar y describir corpus; no representan equivalencia semántica ni distinguen por sí mismos cita, negación o sentido contextual.</li>
+<li><strong>Métricas reproducibles:</strong> cantidad de tokens/palabras, mediana y distribución de longitud de respuesta, longitud de oración, frecuencia normalizada por 1,000 tokens, tasa de pronombres de primera persona (autorreferencias) y marcadores léxicos de incertidumbre definidos por idioma, densidad de entidades, temas y cambios relativos entre tramos comparables. Reportar denominador, cobertura y segmentos excluidos.</li>
+<li><strong>Diversidad léxica:</strong> TTR = tipos/tokens cambia con la longitud del texto; no comparar respuestas de tamaños muy distintos sin control. MATTR calcula TTR en ventanas de tamaño fijo y promedia, reportando el tamaño de ventana y cobertura <span class="citation" data-cites="mattr">(<a href="#ref-mattr" role="doc-biblioref">Covington y McFall 2010</a>)</span>. Ninguna métrica se interpreta como riqueza intelectual, honestidad o personalidad.</li>
+<li><strong>Complejidad sintáctica:</strong> longitud de cláusula o dependencias por oración estimadas por parser. Su calidad depende del idioma, transcripción y variedad dialectal; se informa como descriptor del texto procesado, no del hablante.</li>
+<li><strong>Términos de incertidumbre:</strong> diccionario versionado (p.&nbsp;ej. “quizá”, “creo”, “no recuerdo”) por idioma y función discursiva. Homónimos, negación, ironía y muletillas requieren contexto; el conteo es señal local y revisable.</li>
+</ul>
+<p>Al comparar textos de distinta longitud, normalizar frecuencias, usar unidades comparables (p.&nbsp;ej., respuestas a la misma pregunta), presentar intervalos/distribuciones y evitar conclusiones con muestras pequeñas. En idiomas distintos no comparar directamente lemas, POS o MATTR con idénticos umbrales: separar idioma, validar tokenizador y ampliar con anotación humana.</p>
+</section>
+<section id="análisis-semántico-y-posibles-contradicciones" class="level3">
+<h3 class="anchored" data-anchor-id="análisis-semántico-y-posibles-contradicciones">8.3 Análisis semántico y posibles contradicciones</h3>
+<p>Sentence Transformers con embeddings multilingües (por ejemplo multilingual-E5 o BGE-M3) convierte segmentos en vectores; la similitud coseno recupera candidatos semánticamente cercanos. Un embedding recupera pasajes relacionados, pero no decide compatibilidad factual. El sistema registra modelo, versión, idioma y texto fuente usados.</p>
+<p><strong>Natural Language Inference (NLI)</strong> evalúa una premisa <code>p</code> y una hipótesis <code>h</code> y suele producir probabilidades para:</p>
+<ul>
+<li><strong>Entailment:</strong> p apoya que h se deriva de lo afirmado.</li>
+<li><strong>Contradiction:</strong> p y h parecen incompatibles bajo la lectura del modelo.</li>
+<li><strong>Neutral:</strong> la premisa no basta para apoyar ni contradecir la hipótesis.</li>
+</ul>
+<p>MNLI y XNLI son datasets/benchmarks de inferencia en pares de texto, no corpus específicos para declaraciones investigativas <span class="citation" data-cites="mnli xnli">(<a href="#ref-mnli" role="doc-biblioref">Williams et&nbsp;al. 2018</a>; <a href="#ref-xnli" role="doc-biblioref">Conneau et&nbsp;al. 2018</a>)</span>. Un modelo mDeBERTa afinado en NLI puede clasificar un par, y zero-shot permite comparar una afirmación con etiquetas candidatas; ambas dependen de traducción, idioma, cobertura y distribución de entrenamiento. Contradicción puede ser falsa si cambian fecha, alcance, punto de vista, unidad, referente, certeza o contexto de pregunta. NLI no reconcilia automáticamente correferencias ni resuelve evidencia externa.</p>
+<p>Propuesta de procedimiento auditable:</p>
+<ol type="1">
+<li>Extraer segmentos candidatos por similitud y entidades/fechas.</li>
+<li>Normalizar actor, evento y relación temporal conservando formas originales.</li>
+<li>Crear pares de afirmaciones que comparten evento/entidad; ejecutar NLI solo como ranking de revisión.</li>
+<li>Mostrar cita íntegra anterior/posterior, turnos de pregunta y calidad de ASR.</li>
+<li>Revisor clasifica compatible, complementaria, potencialmente incompatible, ambigua o pendiente; registra justificación y no borra predicción original.</li>
+</ol>
+<p>La extracción estructurada (actor, acción, objeto, tiempo, lugar, modalidad/negación) puede usar reglas, parser o LLM con esquema JSON y validación. Cada campo tiene offset de origen; si no se puede ubicar en el texto, se descarta. Un LLM no inventa hechos ni marca verdad.</p>
+</section>
+<section id="análisis-temporal-grafo-y-cambios-discursivos" class="level3">
+<h3 class="anchored" data-anchor-id="análisis-temporal-grafo-y-cambios-discursivos">8.4 Análisis temporal, grafo y cambios discursivos</h3>
+<p>Una entrevista se indexa en ventanas por turnos o por intervalos configurables, preservando preguntas-respuestas. Para distribución de temas o términos comparar segmentos de tamaño similar, calcular frecuencias normalizadas y visualizar denominadores. Un cambio estadístico puede indicar cambio de tema, interlocutor, longitud o método de transcripción; no inferir cambio emocional ni ocultamiento.</p>
+<p>La cronología distingue <strong>tiempo de la conversación</strong> (timestamp del audio/video) de <strong>tiempo del acontecimiento relatado</strong> (fecha/orden que declara el hablante). La extracción temporal se acompaña de rango/ambigüedad y cita. Ediciones o timestamps inexactos se muestran como incidencia de fuente. La literatura presenta extracción de eventos como identificación de activadores y argumentos bajo una ontología, incluso su representación como grafo; la adaptación a declaraciones requiere revisar ontología, spans y calidad en el dominio propio <span class="citation" data-cites="eventGraph">(<a href="#ref-eventGraph" role="doc-biblioref">You et&nbsp;al. 2022</a>)</span>.</p>
+<p>NetworkX basta para crear y explorar un grafo pequeño en memoria: nodos tipados + aristas con etiqueta, fuente y grado de confianza metodológica; medidas de centralidad solo si una tarea concreta las necesita <span class="citation" data-cites="networkxCentrality">(<a href="#ref-networkxCentrality" role="doc-biblioref">NetworkX Developers, s.&nbsp;f.</a>)</span>. Centralidad significa posición estructural, no importancia probatoria. Comunidades pueden agrupar coocurrencias pero no demuestran grupos reales. <strong>Neo4j</strong> se evalúa si hay consultas persistentes, colaboración y gran escala que excedan SQLite/NetworkX; no se incorpora al MVP.</p>
+</section>
+<section id="agente-conversacional" class="level3">
+<h3 class="anchored" data-anchor-id="agente-conversacional">8.5 Agente conversacional</h3>
+<p>Se puede usar LangChain para organizar herramientas o implementar tool calling directo; ReAct es una referencia para alternar razonamiento y acciones, no obliga a exponer una cadena interna de pensamiento <span class="citation" data-cites="reactPaper langchainAgents">(<a href="#ref-reactPaper" role="doc-biblioref">Yao et&nbsp;al. 2022</a>; <a href="#ref-langchainAgents" role="doc-biblioref">LangChain, s.&nbsp;f.</a>)</span>. El agente recibe únicamente funciones de lectura controlada:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Herramienta</th>
+<th style="text-align: left;">Entrada acotada</th>
+<th style="text-align: left;">Salida exigida</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>search_interview</code></td>
+<td style="text-align: left;">Consulta, ID de entrevista, filtro temporal/hablante.</td>
+<td style="text-align: left;">IDs de segmentos y citas con offsets.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>get_transcript_segment</code></td>
+<td style="text-align: left;">Segment ID.</td>
+<td style="text-align: left;">Texto, fuente, tiempo, speaker label y estado de transcripción.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>get_linguistic_metrics</code></td>
+<td style="text-align: left;">Entrevista/segmento/métrica.</td>
+<td style="text-align: left;">Valor, fórmula, denominador, idioma y versión.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>compare_statements</code></td>
+<td style="text-align: left;">Dos IDs de afirmación.</td>
+<td style="text-align: left;">Comparación limitada, etiquetas tentativas y fuentes.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>find_potential_contradictions</code></td>
+<td style="text-align: left;">Entrevistas/evento.</td>
+<td style="text-align: left;">Pares candidatos, score del modelo y explicación de cautela.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>get_event_timeline</code></td>
+<td style="text-align: left;">Consulta/entrevista.</td>
+<td style="text-align: left;">Acontecimientos extraídos con tiempo de relato y cita.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>analyze_interviewer_questions</code></td>
+<td style="text-align: left;">Entrevista o rango.</td>
+<td style="text-align: left;">Preguntas, categorías tentativas y evidencia previa relacionada.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>get_evidence_graph</code></td>
+<td style="text-align: left;">IDs/filtros.</td>
+<td style="text-align: left;">Subgrafo serializable con procedencia.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>suggest_followup_questions</code></td>
+<td style="text-align: left;">Afirmación y hueco seleccionado.</td>
+<td style="text-align: left;">Preguntas abiertas neutrales; cita del motivo y revisión necesaria.</td>
+</tr>
+</tbody>
+</table>
+<p>El prompt exige citar IDs retornados por herramientas; no tiene acceso de escritura/decisión, no busca web sobre la persona y no completa datos ausentes. La salida se valida contra schema y referencias existentes antes de mostrarse. Para MVP, funciones Python deterministas y recuperación local son suficientes; LangChain/OpenRouter son <strong>opcionales</strong>. Entrevistas identificables no se envían a proveedores externos sin autorización informada, contrato y verificación de retención/proveedor <span class="citation" data-cites="openrouterPrivacy">(<a href="#ref-openrouterPrivacy" role="doc-biblioref">OpenRouter, s.&nbsp;f.</a>)</span>.</p>
+</section>
+</section>
+<section id="fuentes-de-datos-licencias-y-permisos" class="level2">
+<h2 class="anchored" data-anchor-id="fuentes-de-datos-licencias-y-permisos">9. Fuentes de datos, licencias y permisos</h2>
+<p><strong>Regla de ingestión:</strong> registrar titular/fuente, versión, licencia o acuerdo, consentimiento, propósito permitido, idioma, modalidad, límite de retención, redistribución y si se puede usar con IA. URL pública no equivale a permiso; un dataset con “acceso público” puede tener términos, copyright, privacidad y derechos de imagen/voz que limitan tareas y reutilización.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Fuente</th>
+<th style="text-align: left;">Modalidad / idioma</th>
+<th style="text-align: left;">Datos disponibles</th>
+<th style="text-align: left;">Licencia y acceso</th>
+<th style="text-align: left;">Restricciones relevantes</th>
+<th style="text-align: left;">Viabilidad MVP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Escenarios ficticios redactados por el equipo</td>
+<td style="text-align: left;">Texto, español</td>
+<td style="text-align: left;">Turnos, timestamps, preguntas, acontecimientos y relaciones inventadas.</td>
+<td style="text-align: left;">Creación propia; sin personas reales.</td>
+<td style="text-align: left;">Marcar ficticio; no describir como dato validado.</td>
+<td style="text-align: left;"><strong>Principal</strong>, datos de interfaz y pruebas funcionales.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Entrevistas simuladas nuevas con consentimiento</td>
+<td style="text-align: left;">Texto y opcional audio, idioma acordado.</td>
+<td style="text-align: left;">Conversación diseñada, transcripción y anotación de turnos/eventos.</td>
+<td style="text-align: left;">Consentimiento específico firmado; acordar grabación, análisis, acceso, borrado y demostración/repositorio.</td>
+<td style="text-align: left;">No poner voz/video identificable en repo público; retirar cuando se solicite conforme al protocolo. La autorización académica no implica publicación abierta.</td>
+<td style="text-align: left;"><strong>Principal para evaluación pequeña</strong>, si hay tiempo y aprobación institucional.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">MIT Interview Dataset</td>
+<td style="text-align: left;">Video/audio/texto anotado, inglés.</td>
+<td style="text-align: left;">138 entrevistas simuladas, ratings humanos y features derivados; 69 participantes en liberación reportada.</td>
+<td style="text-align: left;">Acceso por solicitud académica y aceptación de condiciones; no redistribución y restricciones sobre conservación de videos según release consultado <span class="citation" data-cites="mitInterviewDataset naimInterview">(<a href="#ref-mitInterviewDataset" role="doc-biblioref">ROC HCI, University of Rochester, s.&nbsp;f.</a>; <a href="#ref-naimInterview" role="doc-biblioref">Naim et&nbsp;al. 2018</a>)</span>.</td>
+<td style="text-align: left;">Dominio laboral y ratings de performance; evitar uso predictivo o reidentificación. Términos exactos vigentes deben obtenerse del formulario antes de usar.</td>
+<td style="text-align: left;">Baja; contingencia no debe depender de acceso.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C.R.I.M.E. / Harvard Dataverse</td>
+<td style="text-align: left;">Metadatos y transcripciones, principalmente inglés; dataset incluye URLs y campos de transcript/audio/timing en formato publicado.</td>
+<td style="text-align: left;">Versión estática con 23,270 grabaciones y CSV aproximado de 2.3 GB, acceso de archivo público <span class="citation" data-cites="crimeDataset">(<a href="#ref-crimeDataset" role="doc-biblioref">Coats y Roemling 2025</a>)</span>.</td>
+<td style="text-align: left;">Terms personalizados: copyright protegido, uso permitido según excepción/jurisdicción, no uso comercial ni redistribución/republicación sin permiso separado.</td>
+<td style="text-align: left;">Muchos registros derivan de YouTube y transcripción ASR; no significa licencia para descargar/analizar video, acceder a los originales o enviar a LLM. El equipo debe verificar ley aplicable y autoridad.</td>
+<td style="text-align: left;">Solo para estudio de metadatos/corpus si asesor autoriza; no fuente MVP.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">AVI-Personality</td>
+<td style="text-align: left;">Video entrevista asincrónica, audio/transcripción, inglés (dataset reciente).</td>
+<td style="text-align: left;">Entrevistas simuladas, autoinforme HEXACO, ratings observacionales, competencias, rendimiento y cognición.</td>
+<td style="text-align: left;">Acceso académico no comercial, acuerdo firmado por investigador con cargo permanente; estudiantes pueden figurar como colaboradores <span class="citation" data-cites="aviPersonality">(<a href="#ref-aviPersonality" role="doc-biblioref">Zhang et&nbsp;al. 2026</a>)</span>.</td>
+<td style="text-align: left;">Preprint de 2026; acceso y versión deben confirmarse. Incluye variables psicométricas/competencias incompatibles con producto; no usar para inferir perfiles.</td>
+<td style="text-align: left;">No elegible para MVP; queda documentado como conjunto existente solicitado por el usuario.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hugging Face Hub</td>
+<td style="text-align: left;">Variable por dataset y modalidad/idioma.</td>
+<td style="text-align: left;">Repositorio, no una licencia uniforme.</td>
+<td style="text-align: left;">Revisar model/data card, licencia por versión, titular y consentimiento.</td>
+<td style="text-align: left;"><code>gated</code> o público describe acceso técnico, no permiso legal general. Inspeccionar por separado.</td>
+<td style="text-align: left;">Exploración caso por caso; no asumir uso.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PAN/CLEF Authorship tasks</td>
+<td style="text-align: left;">Texto escrito, varios idiomas según año/tarea.</td>
+<td style="text-align: left;">Problemas y datasets de perfil/autoria/estilo, descargables por tarea con términos propios <span class="citation" data-cites="panData">(<a href="#ref-panData" role="doc-biblioref">PAN at CLEF, s.&nbsp;f.</a>)</span>.</td>
+<td style="text-align: left;">Comprobar cada release y licencia/atribución.</td>
+<td style="text-align: left;">Redes sociales y textos escritos no equivalen a entrevista hablada; no extrapolar rasgos humanos.</td>
+<td style="text-align: left;">Benchmark indirecto para ideas de métricas, no núcleo del MVP.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MNLI / XNLI</td>
+<td style="text-align: left;">Texto, inglés / evaluación multilingüe de 15 idiomas.</td>
+<td style="text-align: left;">Premisa-hipótesis con etiquetas de inferencia <span class="citation" data-cites="mnli xnli">(<a href="#ref-mnli" role="doc-biblioref">Williams et&nbsp;al. 2018</a>; <a href="#ref-xnli" role="doc-biblioref">Conneau et&nbsp;al. 2018</a>)</span>.</td>
+<td style="text-align: left;">Dataset académico con términos indicados por la publicación/repositorio; revisar release antes de redistribuir.</td>
+<td style="text-align: left;">No representa contradicciones temporales de declaraciones investigativas. No usar como prueba directa de desempeño del producto.</td>
+<td style="text-align: left;">Útil para probar interfaz de clasificación y método si licencia/computación compatible; set ficticio aparte.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>MIT Interview Dataset:</strong> sí existe; no confundir autoría institucional del material con permiso abierto. El equipo de ROC HCI describe solicitud por formulario y acuerdo de uso; las condiciones detalladas deben solicitarse/leer antes de descargar. <strong>AVI-Personality:</strong> se verificó página de proyecto, preprint y procedimiento de acceso; por ser reciente y condicionado no se presenta como recurso descargable libre ni se incorpora al diseño funcional. <strong>C.R.I.M.E.:</strong> se verificó DOI, archivo/tamaño, metadata y términos personalizados; el derecho de acceso no es una licencia comercial general <span class="citation" data-cites="mitInterviewDataset aviPersonality crimeDataset">(<a href="#ref-mitInterviewDataset" role="doc-biblioref">ROC HCI, University of Rochester, s.&nbsp;f.</a>; <a href="#ref-aviPersonality" role="doc-biblioref">Zhang et&nbsp;al. 2026</a>; <a href="#ref-crimeDataset" role="doc-biblioref">Coats y Roemling 2025</a>)</span>.</p>
+<section id="videos-públicos-y-permisos" class="level3">
+<h3 class="anchored" data-anchor-id="videos-públicos-y-permisos">Videos públicos y permisos</h3>
+<p>El equipo no debe descargar videos con <code>yt-dlp</code>, extraer pistas de audio ni enviar video público a un modelo porque la URL abra en navegador. Para uso de YouTube se siguen endpoints y términos oficiales; para audio/video se usa archivo con permiso directo de su titular/participante y permiso de procesamiento por modelos. Si no puede validarse, usar transcripción autorizada o escenario simulado. Un LLM multimodal alojado es una transferencia de datos: revisión de proveedor, región, retención, entrenamiento, DPA, acceso y eliminación deben ser requisitos previos.</p>
+</section>
+</section>
+<section id="arquitectura-tecnológica" class="level2">
+<h2 class="anchored" data-anchor-id="arquitectura-tecnológica">10. Arquitectura tecnológica</h2>
+<section id="arquitectura-general" class="level3">
+<h3 class="anchored" data-anchor-id="arquitectura-general">Arquitectura general</h3>
+<p>El MVP debe conservar el dominio de análisis desacoplado de UI para que una app móvil futura consuma la misma API. En desarrollo de siete días, SQLite guarda entidades y anotaciones; archivos autorizados viven en almacenamiento local temporal, ignorado por Git, con borrado documentado. El cliente web muestra un mapa y usa fetch a FastAPI. En esta fase se ofrece únicamente simulación HTML/JS sin servidor.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  U[Revisor humano] --&gt; UI[React web / futura app móvil]
+  UI --&gt; API[FastAPI · API de dominio]
+  API --&gt; AUTH[Consentimiento y control de acceso]
+  API --&gt; ING[Ingesta autorizada]
+  ING --&gt; TXT[Transcripción existente]
+  ING -. archivo con permiso .-&gt; ASR[Whisper local · futuro]
+  TXT --&gt; NLP[spaCy · métricas y extracción]
+  NLP --&gt; SEM[Embeddings / NLI opcional]
+  SEM --&gt; GRAPH[NetworkX · grafo evidencia]
+  NLP --&gt; DB[(SQLite MVP / PostgreSQL después)]
+  SEM --&gt; DB
+  GRAPH --&gt; DB
+  API --&gt; RET[Recuperación de citas + tools controladas]
+  RET --&gt; LLM[LLM externo opcional · solo datos autorizados]
+  RET --&gt; UI
+  API --&gt; AUD[Registro de versiones, revisiones y borrado]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="procesamiento-de-audio-video-y-texto" class="level3">
+<h3 class="anchored" data-anchor-id="procesamiento-de-audio-video-y-texto">Procesamiento de audio, video y texto</h3>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TD
+  A[Archivo / transcripción autorizada] --&gt; B{¿Hay transcripción revisada?}
+  B --&gt;|Sí| C[Validar origen, idioma, permiso y segmentos]
+  B --&gt;|No| D{Permiso explícito para ASR local?}
+  D --&gt;|No| X[Detener y pedir fuente autorizada]
+  D --&gt;|Sí| E[VAD opcional]
+  E --&gt; F[Whisper local: texto + tiempos aproximados]
+  F --&gt; G[pyannote opcional: turnos probables]
+  C --&gt; H[Corrección humana de texto y speakers]
+  G --&gt; H
+  H --&gt; I[spaCy: tokens, POS, lemas, entidades]
+  I --&gt; J[Métricas por respuesta y ventanas comparables]
+  J --&gt; K[Afirmaciones y eventos con offsets]
+  K --&gt; L[Persistir fuente y versión de cada transformación]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="grafo-de-evidencia" class="level3">
+<h3 class="anchored" data-anchor-id="grafo-de-evidencia">Grafo de evidencia</h3>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  D[Documento + licencia] --&gt; S[Segmento con timestamp]
+  P[Pregunta] --&gt; S
+  H[Interlocutor etiquetado] --&gt; S
+  S --&gt; C[Afirmación extraída]
+  C --&gt; E[Acontecimiento relatado]
+  C --&gt; R{Relación candidata}
+  R --&gt;|compatibilidad| C2[Otra afirmación]
+  R --&gt;|posible incompatibilidad| C2
+  V[Estado de revisión humana] --&gt; R
+  R --&gt; SRC[Modelo / regla / versión / fecha]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="asistente-de-investigación" class="level3">
+<h3 class="anchored" data-anchor-id="asistente-de-investigación">Asistente de investigación</h3>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">sequenceDiagram
+  actor R as Revisor
+  participant UI as React
+  participant API as FastAPI
+  participant DB as Índice local
+  participant T as Tools de solo lectura
+  participant L as LLM opcional
+  R-&gt;&gt;UI: pregunta sobre entrevista
+  UI-&gt;&gt;API: consulta + filtros
+  API-&gt;&gt;DB: recuperar segmentos y afirmaciones
+  DB--&gt;&gt;API: IDs, textos, timestamps, estado
+  API-&gt;&gt;T: ejecutar herramienta permitida
+  T--&gt;&gt;API: citas + métricas versionadas
+  opt datos identificables con permiso y proveedor aprobado
+    API-&gt;&gt;L: pregunta y contexto mínimo autorizado
+    L--&gt;&gt;API: borrador con IDs de cita
+  end
+  API-&gt;&gt;API: validar IDs, schema y soporte
+  API--&gt;&gt;UI: respuesta etiquetada + referencias
+  UI--&gt;&gt;R: abrir fragmentos fuente
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><strong>Selección técnica:</strong> React permite interfaz reusable, FastAPI desacopla las funciones de dominio y exporta OpenAPI <span class="citation" data-cites="fastapiDocs">(<a href="#ref-fastapiDocs" role="doc-biblioref">FastAPI, s.&nbsp;f.</a>)</span>. SQLite/SQLModel o SQLite con SQLAlchemy bastan para una entrevista pequeña; PostgreSQL cuando haya colaboración y despliegue. NetworkX facilita grafo pequeño en Python. Qdrant se reserva para cuando la búsqueda semántica, filtros o volumen justifiquen servidor vectorial; un índice local/simple alcanza al inicio. Docker Compose empaqueta API y UI si se realiza el entregable de curso. MLflow solo agrega valor si el equipo guarda datasets de evaluación autorizados, parámetros y resultados; no es requerido en siete días <span class="citation" data-cites="mlflowTracking">(<a href="#ref-mlflowTracking" role="doc-biblioref">MLflow, s.&nbsp;f.</a>)</span>. LangChain y OpenRouter quedan opcionales por coste, superficie de privacidad y tiempo de integración.</p>
+</section>
+</section>
+<section id="viabilidad-complejidad-y-costos" class="level2">
+<h2 class="anchored" data-anchor-id="viabilidad-complejidad-y-costos">11. Viabilidad, complejidad y costos</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 25%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Funcionalidad</th>
+<th style="text-align: left;">Complejidad / dependencias</th>
+<th style="text-align: left;">Datos y riesgo principal</th>
+<th style="text-align: center;">Esfuerzo estimado equipo 2</th>
+<th style="text-align: left;">Prioridad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ingesta de transcripción</td>
+<td style="text-align: left;">Baja; formato JSON/TXT y revisión.</td>
+<td style="text-align: left;">Consentimiento, retención, formato uniforme.</td>
+<td style="text-align: center;">0.5–1 día</td>
+<td style="text-align: left;"><strong>MVP</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Métricas descriptivas</td>
+<td style="text-align: left;">Baja-media; tokenizador/modelo español + definiciones.</td>
+<td style="text-align: left;">Métricas dependen de idioma y longitud.</td>
+<td style="text-align: center;">1 día</td>
+<td style="text-align: left;"><strong>MVP</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Segmentos, timeline y filtros</td>
+<td style="text-align: left;">Baja; IDs y timestamps.</td>
+<td style="text-align: left;">Tiempos preanotados/consistentes.</td>
+<td style="text-align: center;">0.5–1 día</td>
+<td style="text-align: left;"><strong>MVP</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Preguntas entrevistador</td>
+<td style="text-align: left;">Media; reglas y conjunto de prueba anotado.</td>
+<td style="text-align: left;">Alta ambigüedad y dependencia del contexto.</td>
+<td style="text-align: center;">0.5–1 día</td>
+<td style="text-align: left;"><strong>MVP básico</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Afirmaciones/NLI</td>
+<td style="text-align: left;">Media-alta; modelo multilingüe + validación humana.</td>
+<td style="text-align: left;">Falsas alarmas; contradicción no factual.</td>
+<td style="text-align: center;">1–2 días para demostración controlada</td>
+<td style="text-align: left;"><strong>Prototipo limitado</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Grafo con trazabilidad</td>
+<td style="text-align: left;">Media; schema de nodos/aristas y UI.</td>
+<td style="text-align: left;">Procedencia debe sobrevivir transformaciones.</td>
+<td style="text-align: center;">1 día</td>
+<td style="text-align: left;"><strong>MVP</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Chat RAG con citas</td>
+<td style="text-align: left;">Media; recuperación local, schema y validación.</td>
+<td style="text-align: left;">Alucinación, privacidad, citas incorrectas.</td>
+<td style="text-align: center;">1 día si solo datos demo/locales</td>
+<td style="text-align: left;"><strong>MVP básico</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Whisper + diarización</td>
+<td style="text-align: left;">Alta; peso de modelo, audio, CPU/GPU, dependencias.</td>
+<td style="text-align: left;">Consentimiento, WER/DER y speakers errados.</td>
+<td style="text-align: center;">1–3 días PoC adicionales</td>
+<td style="text-align: left;">Futuro / contingencia</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LLM alojado/multimodal</td>
+<td style="text-align: left;">Alta; cuenta, cuota, selección modelo, OAuth/API key y revisión de términos.</td>
+<td style="text-align: left;">Filtración, retención, coste variable por tokens/audio.</td>
+<td style="text-align: center;">Fuera del MVP</td>
+<td style="text-align: left;">Condicionado</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Colaboración/Neo4j/Qdrant</td>
+<td style="text-align: left;">Media-alta; operación, seguridad y despliegue.</td>
+<td style="text-align: left;">Datos sensibles y mantenimiento.</td>
+<td style="text-align: center;">Semanas, no días</td>
+<td style="text-align: left;">Roadmap</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Supuestos de coste:</strong> las pruebas del MVP pueden hacerse con cómputo personal disponible, transcripción simulada y modelos locales pequeños; el coste marginal de infraestructura puede ser cero si ya existe equipo adecuado, pero esto no valora horas, energía, almacenamiento ni GPU. Whisper/transformers pueden requerir memoria/GPU; medir rendimiento en hardware real. Servicios de inferencia, almacenamiento y cómputo cobran según proveedor, modelo, modalidad, región, tokens/minutos y configuración; no se inventa una tarifa ni se promete nivel gratuito. Para estimar gasto, fijar límite de requests, tamaño de muestra, tokens, audio en minutos y proveedor tras una prueba. No enviar datos identificables durante el curso sin aprobación y condiciones acordadas.</p>
+<p><strong>Estado de capacidades:</strong> el software y protocolos citados están documentados; su desempeño en español centroamericano, audio del equipo o entrevistas investigativas no está validado. NLI, categorías de pregunta, diarización y extracción de eventos requieren prueba con anotación local. Integrar contenido audiovisual real, voces o proveedores cloud requiere permisos explícitos.</p>
+</section>
+<section id="riesgos-y-consideraciones-éticas" class="level2">
+<h2 class="anchored" data-anchor-id="riesgos-y-consideraciones-éticas">12. Riesgos y consideraciones éticas</h2>
+<ol type="1">
+<li><strong>Privacidad y consentimiento:</strong> voz, rostro, relatos y nombres identifican; informar finalidad, quién accede, procesamiento local/remoto, retención, eliminación y límites de compartir. Minimizar y seudonimizar antes de un modelo; cifrar y controlar acceso en un producto real. Datos demo no contienen identidades reales.</li>
+<li><strong>Sesgos lingüísticos y culturales:</strong> ASR, tokenizadores, NER, embedders y NLI varían por idioma, acento, dialecto, edad, discapacidad, ruido y cambio de código. Evaluar estratos cuando exista muestra autorizada; conservar transcripción corregible y exponer cobertura.</li>
+<li><strong>Errores ASR/diarización:</strong> negación, nombres, cifras y tiempos pueden cambiar sentido. Todas las alertas deben vincularse a audio autorizado y distinguir texto ASR de texto revisado. Si el audio no se puede revisar, rebajar estado de hallazgo.</li>
+<li><strong>Falsos positivos de contradicción:</strong> cambios de precisión, cronología, vocabulario, pregunta o memoria pueden crear diferencias aparentes. Presentar ambos pasajes y pedir revisión de referente, tiempo y contexto; incluir categoría neutral/ambigua.</li>
+<li><strong>Acústica y sobreinterpretación:</strong> pausa, tono, volumen y ritmo varían por micrófono, guion, discapacidad, idioma y situación. Mostrar la medida y parámetros únicamente; no etiquetar nerviosismo, mentira, culpabilidad o idoneidad.</li>
+<li><strong>Sesgo del entrevistador y contaminación de relato:</strong> preguntas sugestivas o con información previa pueden influir en respuestas. Analizar la forma y contenido de pregunta como contexto; la herramienta no decide intencionalidad o coerción.</li>
+<li><strong>Automation bias y función de alto impacto:</strong> una interfaz puede parecer objetiva. No usar para decidir contratación, credibilidad, sanción, vigilancia, riesgo criminal o culpabilidad. Para investigación cualitativa/periódica, el analista documenta método, limitaciones y alternativa humana.</li>
+<li><strong>Reproducibilidad y auditoría:</strong> guardar versión de modelo, regla, idioma, fecha, offsets, revisión y cambio de estado sin retener audio más allá del plazo acordado. Registrar quién modificó una anotación. Si el usuario corrige, preservar el historial de cambios con acceso adecuado.</li>
+</ol>
+</section>
+<section id="mvp-cronograma-de-siete-días-y-evaluación" class="level2">
+<h2 class="anchored" data-anchor-id="mvp-cronograma-de-siete-días-y-evaluación">13. MVP, cronograma de siete días y evaluación</h2>
+<section id="plan-de-siete-días-para-dos-integrantes" class="level3">
+<h3 class="anchored" data-anchor-id="plan-de-siete-días-para-dos-integrantes">Plan de siete días para dos integrantes</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Día</th>
+<th style="text-align: left;">Integrante A — datos/analítica</th>
+<th style="text-align: left;">Integrante B — aplicación/experiencia</th>
+<th style="text-align: left;">Entregable verificable</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Definir esquema, transcripción ficticia/consentida y guía de anotación.</td>
+<td style="text-align: left;">Repositorio, React shell y endpoints FastAPI.</td>
+<td style="text-align: left;">Dataset pequeño de 2 entrevistas ficticias, esquema de segmentos, README, <code>.env.example</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Métricas deterministas, tokens, MATTR, frecuencias, timestamps.</td>
+<td style="text-align: left;">CRUD/consulta de segmentos y vista de timeline.</td>
+<td style="text-align: left;">Métricas repetibles y navegación de cita a turno.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Reglas de preguntas y extracción de entidades/eventos; documentar incertidumbre.</td>
+<td style="text-align: left;">Vista de entrevista, filtros por hablante/tema y formulario de corrección.</td>
+<td style="text-align: left;">Preguntas y segmentos etiquetados con evidencia origen.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Similitud candidatos / NLI con modelos locales si entorno lo permite; set pequeño revisado manualmente.</td>
+<td style="text-align: left;">Comparador de afirmaciones con etiquetas prudentes.</td>
+<td style="text-align: left;">Contradicciones potenciales con cita doble y estado “requiere revisión”.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">Schema de nodos/aristas y procedencia.</td>
+<td style="text-align: left;">Grafo NetworkX/API y visualización navegable.</td>
+<td style="text-align: left;">Cada arista conduce a documento, turnos y timestamps.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Casos de evaluación, recuentos y error analysis.</td>
+<td style="text-align: left;">Chat de recuperación sobre datos locales y referencias clicables.</td>
+<td style="text-align: left;">Respuestas solo con evidencia recuperada; manejo explícito de “no encontrado”.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">Evaluar métricas, sesgos/errores, registro de límites.</td>
+<td style="text-align: left;">Dockerfile propio, Docker Compose, pulido README y demo.</td>
+<td style="text-align: left;">Repositorio público solo con autorización del curso y datos ficticios; servicio reproducible.</td>
+</tr>
+</tbody>
+</table>
+<p>Si equipo/equipo local no permite modelos, usar afirmaciones y relaciones etiquetadas manualmente en set ficticio; no simular NLI como corrida de modelo. Si no se obtiene permiso de entrevista, la presentación conserva escenarios generados por el equipo y limita evaluación a reglas de interfaz/consistencia del código. Si el tiempo es insuficiente, se elimina ASR, embeddings, NLI real y LLM, en ese orden; se conservan timeline, métricas básicas, grafo trazable y recuperación determinista.</p>
+</section>
+<section id="criterios-de-aceptación" class="level3">
+<h3 class="anchored" data-anchor-id="criterios-de-aceptación">Criterios de aceptación</h3>
+<ul>
+<li>2 escenarios ficticios navegables, 100% con etiqueta demo y sin nombres reales.</li>
+<li>Cada respuesta del chat con evidencia retorna al menos un <code>segment_id</code> existente; si no hay soporte, responde “sin evidencia recuperada”.</li>
+<li>100% de nodos/aristas del grafo visibles con fuente, speaker, timestamp y tipo de transformación.</li>
+<li>Las métricas deterministas se reproducen idénticamente en 3 corridas y muestran fórmula/denominador.</li>
+<li>Filtro por hablante muestra solo los turnos de la etiqueta elegida y restablece Todos.</li>
+<li>Las etiquetas de contradicción se denominan “posible diferencia” y nunca “mentira”/“inconsistente” sin matiz; muestran ambas citas.</li>
+<li>10 preguntas de chat predefinidas comprobadas en casos ficticios: cada respuesta incluye cita, abstención o etiqueta de búsqueda sin resultado.</li>
+<li>Proyecto ejecutable por instrucciones README con API en Docker Compose y <code>.env.example</code>; <code>.env</code> ignorado por Git y sin secretos en repo.</li>
+<li>No hay carga de audio/video no autorizado ni envío externo de entrevistas por defecto.</li>
+</ul>
+</section>
+<section id="evaluación-experimental" class="level3">
+<h3 class="anchored" data-anchor-id="evaluación-experimental">Evaluación experimental</h3>
+<p>Comparar en pares de afirmaciones anotados independientemente por dos revisores y resolver desacuerdos antes de medir:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Condición</th>
+<th style="text-align: left;">Método</th>
+<th style="text-align: left;">Pregunta experimental</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A. LLM sin herramientas</td>
+<td style="text-align: left;">Prompt sobre afirmaciones proporcionadas, sin recuperación/citas de corpus.</td>
+<td style="text-align: left;">¿Responde con sustento o completa hechos no presentes? Baseline controlado solo con datos simulados/no sensibles.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B. LLM con evidencia recuperada</td>
+<td style="text-align: left;">Mismo modelo/prompt + top-k segmentos recuperados.</td>
+<td style="text-align: left;">¿Aumenta fidelidad de citas y baja respuestas sin soporte?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C. NLI especializado</td>
+<td style="text-align: left;">Modelo MNLI/XNLI compara pares, sin generación.</td>
+<td style="text-align: left;">¿Qué recall/precision de pares potenciales obtiene en anotación propia?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D. Híbrido</td>
+<td style="text-align: left;">Filtros por entidad/tiempo + NLI + recuperación/citas; decisión humana final.</td>
+<td style="text-align: left;">¿Mejora ranking útil y trazabilidad frente a A–C?</td>
+</tr>
+</tbody>
+</table>
+<p>Medir <strong>precision, recall y F1</strong> a nivel de etiqueta solo si existe gold annotation; matriz de confusión y acuerdo interanotador (p.&nbsp;ej. Cohen κ si dos anotadores etiquetan categorías nominales y supuestos aplican). Para extracción de eventos: F1 de span/slots y criterio de coincidencia explícito. Fidelidad: porcentaje de frases factuales con referencia que efectivamente las respalda, auditado manualmente; cobertura/abstención por separado. Preguntas de seguimiento: evaluación humana ciega de neutralidad, claridad, apoyo en cita y utilidad. WER necesita transcripción de referencia autorizada; DER requiere diarización humana de referencia y convención de solapamiento. Reportar latencia y coste por entrevista con la misma configuración, sin extrapolar si el conjunto es pequeño.</p>
+<p>En siete días es factible evaluar funciones deterministas y un pequeño conjunto artificial; los resultados sobre set ficticio no generalizan a casos, idiomas, instituciones o personas reales. No reportar métricas hasta ejecutar el experimento.</p>
+</section>
+</section>
+<section id="escalabilidad-y-roadmap" class="level2">
+<h2 class="anchored" data-anchor-id="escalabilidad-y-roadmap">14. Escalabilidad y roadmap</h2>
+<ol type="1">
+<li><strong>Futuro 1 — validación controlada:</strong> validar interfaz, etiquetas, métricas y citas con corpus simulado; después entrevistas nuevas con consentimiento y protocolo aprobado.</li>
+<li><strong>Futuro 2 — texto multilingüe:</strong> incorporar modelos por idioma y evaluación estratificada, exportación interoperable y corrección humana de ASR/transcripción.</li>
+<li><strong>Futuro 3 — audio autorizado:</strong> PoC Whisper local, VAD/diarización, alineación, DER/WER y borrado; revisión de capacidad de hardware y tratamiento de voz.</li>
+<li><strong>Futuro 4 — colaboración investigativa:</strong> control de acceso, anotaciones compartidas, auditoría, versionado de fuentes y exportación de informes reproducibles.</li>
+<li><strong>Futuro 5 — corpus/grafos de mayor escala:</strong> evaluar PostgreSQL, Qdrant y Neo4j con cargas medibles, no por anticipación.</li>
+<li><strong>Futuro 6 — evaluación externa:</strong> especialistas de lingüística, metodología, protección de datos y entrevista revisan el producto y sus usos permitidos.</li>
+</ol>
+<p>No se prioriza decisión automatizada en RRHH o criminalística; ninguna fase convierte el sistema en detector de mentiras.</p>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">15. Referencias</h2>
+<p>Las referencias de producto/documentación y políticas web fueron consultadas el 1 de diciembre de 2026 cuando el registro bibliográfico incluye <code>urldate</code>. Para modelos académicos y datasets se incluyen DOI, publicación o identificador persistente verificado. AVI-Personality es una publicación de 2026 en estado de preprint al momento de la consulta; su acceso y revisión editorial no se asumen. Los términos de C.R.I.M.E., MIT Interview, PAN y cualquier dataset del Hub deben revisarse en su versión específica antes de usarlo.</p>
+
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Referencias</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-depauloDeception" class="csl-entry" role="listitem">
+Bond, Charles F., y Bella M. DePaulo. 2006. <span>«Accuracy of Deception Judgments»</span>. <em>Personality and Social Psychology Review</em> 10 (3): 214-34. <a href="https://doi.org/10.1207/s15327957pspr1003_2">https://doi.org/10.1207/s15327957pspr1003_2</a>.
+</div>
+<div id="ref-pyannote" class="csl-entry" role="listitem">
+Bredin, Hervé, y Antoine Laurent. 2021. <em>pyannote.audio: neural building blocks for speaker diarization</em>. <a href="https://arxiv.org/abs/1911.01255">https://arxiv.org/abs/1911.01255</a>.
+</div>
+<div id="ref-crimeDataset" class="csl-entry" role="listitem">
+Coats, Steven, y Dana Roemling. 2025. <span>«C.R.I.M.E.: Corpus of Recorded Investigative, Media, and Evidence-based Proceedings, static version 0.1»</span>. Harvard Dataverse. <a href="https://doi.org/10.7910/DVN/MLMB6E">https://doi.org/10.7910/DVN/MLMB6E</a>.
+</div>
+<div id="ref-collegePolicingInterview" class="csl-entry" role="listitem">
+College of Policing. s.&nbsp;f. <span>«Investigative Interviewing»</span>. Accedido 1 de diciembre de 2026. <a href="https://www.college.police.uk/app/investigation/investigative-interviewing/investigative-interviewing">https://www.college.police.uk/app/investigation/investigative-interviewing/investigative-interviewing</a>.
+</div>
+<div id="ref-xnli" class="csl-entry" role="listitem">
+Conneau, Alexis, Ruty Rinott, Guillaume Lample, et&nbsp;al. 2018. <span>«XNLI: Evaluating Cross-lingual Sentence Representations»</span>. <em>Proceedings of EMNLP</em>. <a href="https://doi.org/10.18653/v1/D18-1269">https://doi.org/10.18653/v1/D18-1269</a>.
+</div>
+<div id="ref-mattr" class="csl-entry" role="listitem">
+Covington, Michael A., y Joe D. McFall. 2010. <span>«Cutting the Gordian Knot: The Moving-Average Type-Token Ratio (MATTR)»</span>. <em>Journal of Quantitative Linguistics</em> 17 (2): 94-100. <a href="https://doi.org/10.1080/09296171003643098">https://doi.org/10.1080/09296171003643098</a>.
+</div>
+<div id="ref-spacyPipelines" class="csl-entry" role="listitem">
+Explosion AI. s.&nbsp;f. <span>«Language Processing Pipelines»</span>. Accedido 1 de diciembre de 2026. <a href="https://spacy.io/usage/processing-pipelines">https://spacy.io/usage/processing-pipelines</a>.
+</div>
+<div id="ref-fastapiDocs" class="csl-entry" role="listitem">
+FastAPI. s.&nbsp;f. <span>«FastAPI Documentation»</span>. Accedido 1 de diciembre de 2026. <a href="https://fastapi.tiangolo.com/">https://fastapi.tiangolo.com/</a>.
+</div>
+<div id="ref-youtubePolicy" class="csl-entry" role="listitem">
+Google for Developers. s.&nbsp;f.-a. <span>«YouTube API Services Developer Policies»</span>. Accedido 1 de diciembre de 2026. <a href="https://developers.google.com/youtube/terms/developer-policies">https://developers.google.com/youtube/terms/developer-policies</a>.
+</div>
+<div id="ref-youtubeTerms" class="csl-entry" role="listitem">
+Google for Developers. s.&nbsp;f.-b. <span>«YouTube API Services Terms of Service»</span>. Accedido 1 de diciembre de 2026. <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service">https://developers.google.com/youtube/terms/api-services-terms-of-service</a>.
+</div>
+<div id="ref-hirevueScience" class="csl-entry" role="listitem">
+HireVue. s.&nbsp;f. <span>«Our Science»</span>. Accedido 1 de diciembre de 2026. <a href="https://www.hirevue.com/platform/our-science">https://www.hirevue.com/platform/our-science</a>.
+</div>
+<div id="ref-langchainAgents" class="csl-entry" role="listitem">
+LangChain. s.&nbsp;f. <span>«Agents Documentation»</span>. Accedido 1 de diciembre de 2026. <a href="https://docs.langchain.com/oss/python/langchain/agents">https://docs.langchain.com/oss/python/langchain/agents</a>.
+</div>
+<div id="ref-mlflowTracking" class="csl-entry" role="listitem">
+MLflow. s.&nbsp;f. <span>«MLflow Tracking»</span>. Accedido 1 de diciembre de 2026. <a href="https://mlflow.org/docs/latest/ml/tracking/">https://mlflow.org/docs/latest/ml/tracking/</a>.
+</div>
+<div id="ref-naimInterview" class="csl-entry" role="listitem">
+Naim, Iftekhar, Iftekhar Tanveer, Daniel Gildea, y Mohammed E. Hoque. 2018. <span>«Automated Analysis and Prediction of Job Interview Performance»</span>. <em>IEEE Transactions on Affective Computing</em> 9 (2): 191-204. <a href="https://doi.org/10.1109/TAFFC.2016.2614299">https://doi.org/10.1109/TAFFC.2016.2614299</a>.
+</div>
+<div id="ref-networkxCentrality" class="csl-entry" role="listitem">
+NetworkX Developers. s.&nbsp;f. <span>«Centrality Algorithms»</span>. Accedido 1 de diciembre de 2026. <a href="https://networkx.org/documentation/stable/reference/algorithms/centrality.html">https://networkx.org/documentation/stable/reference/algorithms/centrality.html</a>.
+</div>
+<div id="ref-whisperModelCard" class="csl-entry" role="listitem">
+OpenAI. s.&nbsp;f. <span>«Whisper Model Card»</span>. Accedido 1 de diciembre de 2026. <a href="https://github.com/openai/whisper/blob/main/model-card.md">https://github.com/openai/whisper/blob/main/model-card.md</a>.
+</div>
+<div id="ref-openrouterPrivacy" class="csl-entry" role="listitem">
+OpenRouter. s.&nbsp;f. <span>«Privacy Policy»</span>. Accedido 1 de diciembre de 2026. <a href="https://openrouter.ai/privacy">https://openrouter.ai/privacy</a>.
+</div>
+<div id="ref-otterFeatures" class="csl-entry" role="listitem">
+Otter.ai. s.&nbsp;f. <span>«Otter Voice Meeting and Real-time Transcription Features»</span>. Accedido 1 de diciembre de 2026. <a href="https://otter.ai/features">https://otter.ai/features</a>.
+</div>
+<div id="ref-panData" class="csl-entry" role="listitem">
+PAN at CLEF. s.&nbsp;f. <span>«PAN Data: Authorship Analysis Corpora»</span>. Accedido 1 de diciembre de 2026. <a href="https://pan.webis.de/data.html">https://pan.webis.de/data.html</a>.
+</div>
+<div id="ref-whisper" class="csl-entry" role="listitem">
+Radford, Alec, Jong Wook Kim, Tao Xu, Greg Brockman, Christine McLeavey, y Ilya Sutskever. 2022. <em>Robust Speech Recognition via Large-Scale Weak Supervision</em>. <a href="https://arxiv.org/abs/2212.04356">https://arxiv.org/abs/2212.04356</a>.
+</div>
+<div id="ref-mitInterviewDataset" class="csl-entry" role="listitem">
+ROC HCI, University of Rochester. s.&nbsp;f. <span>«Automated Prediction of Job Interview Performance: MIT Interview Dataset»</span>. Accedido 1 de diciembre de 2026. <a href="https://roc-hci.com/past-projects/automated-prediction-of-job-interview-performances/">https://roc-hci.com/past-projects/automated-prediction-of-job-interview-performances/</a>.
+</div>
+<div id="ref-deceptionCrossLingual" class="csl-entry" role="listitem">
+Velutharambath, Aswathy, Kai Sassenberg, y Roman Klinger. 2026. <span>«What if Deception Cannot Be Detected? A Cross-Linguistic Study on the Limits of Deception Detection from Text»</span>. <em>Computational Linguistics</em>, advance online publication. <a href="https://doi.org/10.1162/COLI.a.614">https://doi.org/10.1162/COLI.a.614</a>.
+</div>
+<div id="ref-deceptionReview" class="csl-entry" role="listitem">
+Vrij, Aldert, Maria Hartwig, y Pär Anders Granhag. 2019. <span>«Reading Lies: Nonverbal Communication and Deception»</span>. <em>Annual Review of Psychology</em> 70: 295-317. <a href="https://doi.org/10.1146/annurev-psych-010418-103135">https://doi.org/10.1146/annurev-psych-010418-103135</a>.
+</div>
+<div id="ref-mnli" class="csl-entry" role="listitem">
+Williams, Adina, Nikita Nangia, y Samuel Bowman. 2018. <span>«A Broad-Coverage Challenge Corpus for Sentence Understanding through Inference»</span>. <em>Proceedings of NAACL-HLT</em>. <a href="https://aclanthology.org/N18-1101/">https://aclanthology.org/N18-1101/</a>.
+</div>
+<div id="ref-reactPaper" class="csl-entry" role="listitem">
+Yao, Shunyu, Jeffrey Zhao, Dian Yu, et&nbsp;al. 2022. <em>ReAct: Synergizing Reasoning and Acting in Language Models</em>. <a href="https://arxiv.org/abs/2210.03629">https://arxiv.org/abs/2210.03629</a>.
+</div>
+<div id="ref-eventGraph" class="csl-entry" role="listitem">
+You, Huiling, David Samuel, Samia Touileb, y Lilja Øvrelid. 2022. <em>EventGraph: Event Extraction as Semantic Graph Parsing</em>. <a href="https://arxiv.org/abs/2210.08646">https://arxiv.org/abs/2210.08646</a>.
+</div>
+<div id="ref-aviPersonality" class="csl-entry" role="listitem">
+Zhang, Tianyi, Jinwenxi Shang, Antonis Koutsoumpis, et&nbsp;al. 2026. <span>«AVI-Personality: A Trait-Activated Multimodal Dataset for Personality and Competency Assessment in Asynchronous Video Interviews»</span>. <a href="https://arxiv.org/abs/2608.25316">https://arxiv.org/abs/2608.25316</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script src="assets/js/prototypes.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>AI Product Lab · Propuestas académicas</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Sitio estático creado con Quarto</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,46 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - assets/js/prototypes.js
+
+lang: es
+
+website:
+  title: "AI Product Lab"
+  description: "Tres propuestas de productos de inteligencia artificial aplicada."
+  navbar:
+    background: "#110E1B"
+    foreground: "#F3EFFA"
+    left:
+      - text: "Inicio"
+        href: index.qmd
+      - text: "Propuestas"
+        menu:
+          - text: "Music DNA"
+            href: music_dna.qmd
+          - text: "MindTrace"
+            href: mindtrace.qmd
+          - text: "Tactical IQ"
+            href: tactical_iq.qmd
+      - text: "Comparativa"
+        href: comparison.qmd
+  page-footer:
+    left: "AI Product Lab · Propuestas académicas"
+    right: "Sitio estático creado con Quarto"
+
+format:
+  html:
+    theme: default
+    html-math-method: plain
+    css: assets/css/styles.css
+    include-after-body: assets/js/prototypes.html
+    toc: true
+    toc-location: right
+    smooth-scroll: true
+    anchor-sections: true
+    link-external-newwindow: true
+    code-copy: true
+
+bibliography: references.bib
+link-citations: true

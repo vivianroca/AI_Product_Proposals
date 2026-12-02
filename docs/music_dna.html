@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Propuesta de producto, fundamento técnico y prototipo local de descubrimiento musical multimodal.">
+
+<title>Music DNA – AI Product Lab</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-94674a63ab677326c135816a89d2433b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">AI Product Lab</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-propuestas" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Propuestas</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-propuestas">    
+        <li>
+    <a class="dropdown-item" href="./music_dna.html">
+ <span class="dropdown-text">Music DNA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./mindtrace.html">
+ <span class="dropdown-text">MindTrace</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tactical_iq.html">
+ <span class="dropdown-text">Tactical IQ</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./comparison.html"> 
+<span class="menu-text">Comparativa</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#resumen-ejecutivo" id="toc-resumen-ejecutivo" class="nav-link active" data-scroll-target="#resumen-ejecutivo">1. Resumen ejecutivo</a></li>
+  <li><a href="#problema-y-oportunidad" id="toc-problema-y-oportunidad" class="nav-link" data-scroll-target="#problema-y-oportunidad">2. Problema y oportunidad</a></li>
+  <li><a href="#público-objetivo-y-propuesta-de-valor" id="toc-público-objetivo-y-propuesta-de-valor" class="nav-link" data-scroll-target="#público-objetivo-y-propuesta-de-valor">3. Público objetivo y propuesta de valor</a></li>
+  <li><a href="#experiencia-del-usuario-y-funcionalidades" id="toc-experiencia-del-usuario-y-funcionalidades" class="nav-link" data-scroll-target="#experiencia-del-usuario-y-funcionalidades">4. Experiencia del usuario y funcionalidades</a>
+  <ul class="collapse">
+  <li><a href="#music-chat" id="toc-music-chat" class="nav-link" data-scroll-target="#music-chat">Music Chat</a></li>
+  <li><a href="#discovery-mixer" id="toc-discovery-mixer" class="nav-link" data-scroll-target="#discovery-mixer">Discovery Mixer</a></li>
+  <li><a href="#music-dna-profile" id="toc-music-dna-profile" class="nav-link" data-scroll-target="#music-dna-profile">Music DNA Profile</a></li>
+  <li><a href="#smart-playlists" id="toc-smart-playlists" class="nav-link" data-scroll-target="#smart-playlists">Smart Playlists</a></li>
+  <li><a href="#music-player" id="toc-music-player" class="nav-link" data-scroll-target="#music-player">Music Player</a></li>
+  <li><a href="#music-dna-voice-futuro" id="toc-music-dna-voice-futuro" class="nav-link" data-scroll-target="#music-dna-voice-futuro">Music DNA Voice — futuro</a></li>
+  </ul></li>
+  <li><a href="#prototipo-interactivo" id="toc-prototipo-interactivo" class="nav-link" data-scroll-target="#prototipo-interactivo">5. Prototipo interactivo</a></li>
+  <li><a href="#estado-del-arte-y-productos-existentes" id="toc-estado-del-arte-y-productos-existentes" class="nav-link" data-scroll-target="#estado-del-arte-y-productos-existentes">6. Estado del arte y productos existentes</a></li>
+  <li><a href="#innovación-propuesta" id="toc-innovación-propuesta" class="nav-link" data-scroll-target="#innovación-propuesta">7. Innovación propuesta</a></li>
+  <li><a href="#fundamento-científico-y-algoritmos" id="toc-fundamento-científico-y-algoritmos" class="nav-link" data-scroll-target="#fundamento-científico-y-algoritmos">8. Fundamento científico y algoritmos</a>
+  <ul class="collapse">
+  <li><a href="#análisis-acústico-mir" id="toc-análisis-acústico-mir" class="nav-link" data-scroll-target="#análisis-acústico-mir">8.1 Análisis acústico (MIR)</a></li>
+  <li><a href="#letras-y-semántica-multilingüe" id="toc-letras-y-semántica-multilingüe" class="nav-link" data-scroll-target="#letras-y-semántica-multilingüe">8.2 Letras y semántica multilingüe</a></li>
+  <li><a href="#motor-de-recomendación-y-fusión" id="toc-motor-de-recomendación-y-fusión" class="nav-link" data-scroll-target="#motor-de-recomendación-y-fusión">8.3 Motor de recomendación y fusión</a></li>
+  <li><a href="#perfil-de-gustos" id="toc-perfil-de-gustos" class="nav-link" data-scroll-target="#perfil-de-gustos">8.4 Perfil de gustos</a></li>
+  <li><a href="#agente-conversacional" id="toc-agente-conversacional" class="nav-link" data-scroll-target="#agente-conversacional">8.5 Agente conversacional</a></li>
+  </ul></li>
+  <li><a href="#datos-apis-licencias-y-restricciones" id="toc-datos-apis-licencias-y-restricciones" class="nav-link" data-scroll-target="#datos-apis-licencias-y-restricciones">9. Datos, APIs, licencias y restricciones</a></li>
+  <li><a href="#arquitectura-tecnológica" id="toc-arquitectura-tecnológica" class="nav-link" data-scroll-target="#arquitectura-tecnológica">10. Arquitectura tecnológica</a>
+  <ul class="collapse">
+  <li><a href="#arquitectura-general" id="toc-arquitectura-general" class="nav-link" data-scroll-target="#arquitectura-general">Arquitectura general</a></li>
+  <li><a href="#flujo-de-recomendación" id="toc-flujo-de-recomendación" class="nav-link" data-scroll-target="#flujo-de-recomendación">Flujo de recomendación</a></li>
+  <li><a href="#integración-externa" id="toc-integración-externa" class="nav-link" data-scroll-target="#integración-externa">Integración externa</a></li>
+  <li><a href="#histórico-vs-contexto-de-sesión" id="toc-histórico-vs-contexto-de-sesión" class="nav-link" data-scroll-target="#histórico-vs-contexto-de-sesión">Histórico vs contexto de sesión</a></li>
+  </ul></li>
+  <li><a href="#viabilidad-complejidad-y-costos" id="toc-viabilidad-complejidad-y-costos" class="nav-link" data-scroll-target="#viabilidad-complejidad-y-costos">11. Viabilidad, complejidad y costos</a></li>
+  <li><a href="#riesgos-y-limitaciones" id="toc-riesgos-y-limitaciones" class="nav-link" data-scroll-target="#riesgos-y-limitaciones">12. Riesgos y limitaciones</a></li>
+  <li><a href="#mvp-cronograma-y-evaluación-experimental" id="toc-mvp-cronograma-y-evaluación-experimental" class="nav-link" data-scroll-target="#mvp-cronograma-y-evaluación-experimental">13. MVP, cronograma y evaluación experimental</a>
+  <ul class="collapse">
+  <li><a href="#plan-de-siete-días-para-dos-integrantes" id="toc-plan-de-siete-días-para-dos-integrantes" class="nav-link" data-scroll-target="#plan-de-siete-días-para-dos-integrantes">Plan de siete días para dos integrantes</a></li>
+  <li><a href="#criterios-de-aceptación-propuestos" id="toc-criterios-de-aceptación-propuestos" class="nav-link" data-scroll-target="#criterios-de-aceptación-propuestos">Criterios de aceptación propuestos</a></li>
+  <li><a href="#evaluación-experimental" id="toc-evaluación-experimental" class="nav-link" data-scroll-target="#evaluación-experimental">Evaluación experimental</a></li>
+  </ul></li>
+  <li><a href="#escalabilidad-y-roadmap" id="toc-escalabilidad-y-roadmap" class="nav-link" data-scroll-target="#escalabilidad-y-roadmap">14. Escalabilidad y roadmap</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">15. Referencias</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Music DNA</h1>
+<p class="subtitle lead">Your music. Your mood. Your algorithm.</p>
+</div>
+
+<div>
+  <div class="description">
+    Propuesta de producto, fundamento técnico y prototipo local de descubrimiento musical multimodal.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="product-hero music-hero">
+<p class="eyebrow">
+MÚSICA · DESCUBRIMIENTO · CONTROL
+</p>
+<section id="music-dna" class="level1">
+<h1>Music DNA</h1>
+<p>Una capa de inteligencia musical externa a los servicios de reproducción: ayuda a explorar, entender y organizar música con controles explícitos sobre sonido, letra, contexto y diversidad. La persona elige dónde escuchar.</p>
+</section>
+</div>
+<section id="resumen-ejecutivo" class="level2">
+<h2 class="anchored" data-anchor-id="resumen-ejecutivo">1. Resumen ejecutivo</h2>
+<p><strong>Music DNA — Your music. Your mood. Your algorithm.</strong> es la propuesta de una aplicación web complementaria e independiente de las plataformas de streaming. Busca combinar señales acústicas, semántica lírica con autorización, metadatos permitidos y preferencias declaradas para recomendar canciones, explicar cada sugerencia y crear playlists exportables cuando los permisos de plataforma lo permitan.</p>
+<p>La propuesta separa dos señales de personalización: un <strong>perfil histórico</strong>, construido a partir de canciones que la persona selecciona, valora o autoriza incorporar, y un <strong>perfil contextual</strong> declarado para la sesión actual. El contexto modifica temporalmente el ranking sin sobrescribir el histórico. El sistema analiza canciones y feedback explícito; no intenta inferir ideología, diagnóstico, rasgos psicológicos sensibles ni una emoción real de la persona.</p>
+<p>La hipótesis de diferenciación es reunir en una sola interfaz el control de ponderaciones, la búsqueda por sonido y tema lírico, el contexto temporal, la diversidad entre géneros y la explicación por canción. No se afirma que estas capacidades sean inéditas: Spotify y YouTube Music ya publican experiencias de listas generadas por prompts o descubrimiento conversacional, y Cyanite ofrece etiquetado y búsqueda de catálogos por texto o similitud acústica <span class="citation" data-cites="spotifyAIPlaylist youtubeAskMusic cyaniteDocs">(<a href="#ref-spotifyAIPlaylist" role="doc-biblioref">Spotify 2024</a>; <a href="#ref-youtubeAskMusic" role="doc-biblioref">YouTube 2026</a>; <a href="#ref-cyaniteDocs" role="doc-biblioref">Cyanite, s.&nbsp;f.</a>)</span>.</p>
+<p><strong>Decisión de alcance:</strong> para el MVP de siete días se recomienda un catálogo académico pequeño con licencia y metadatos revisados, extracción acústica local cuando el archivo y la licencia lo permitan, recomendaciones content-based reproducibles, sliders, contexto de sesión, explicaciones basadas en atributos disponibles y playlist exportable como archivo. La conexión con Spotify, letras comerciales, rankings actuales, reproducción real y voz se dejan condicionadas a permisos, cuentas y pruebas técnicas.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Bloqueador crítico de datos Spotify
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La documentación vigente de Spotify indica que los nuevos casos de uso de Web API no pueden acceder a Recommendations, Audio Features ni Audio Analysis. Development Mode requiere Premium al propietario y limita a cinco usuarios autorizados; la regla de un Client ID por desarrollador aplica también a apps existentes. El recorte de endpoints está vigente para Client IDs nuevos; Spotify pospuso aplicar ese recorte a integraciones existentes. Extended Quota Mode se reserva a organizaciones que cumplan criterios exigentes y aprobación de Spotify <span class="citation" data-cites="spotifyChanges spotifyDevAccess spotifyQuotaMode">(<a href="#ref-spotifyChanges" role="doc-biblioref">Spotify for Developers 2024</a>, <a href="#ref-spotifyDevAccess" role="doc-biblioref">2026</a>, <a href="#ref-spotifyQuotaMode" role="doc-biblioref">s.&nbsp;f.-e</a>)</span>. Su Developer Policy también prohíbe analizar Spotify Content/Service para crear funcionalidades, métricas o perfiles, así como introducir ese contenido en modelos de IA/ML <span class="citation" data-cites="spotifyPolicy">(<a href="#ref-spotifyPolicy" role="doc-biblioref">Spotify for Developers, s.&nbsp;f.-f</a>)</span>. Por tanto, Music DNA no debe usar catálogo, historial, audio, letras ni metadatos Spotify como entrada del motor. La transferencia de metadata de playlists del usuario tiene una excepción en la política, pero no autoriza usos generales ni elimina scopes, términos y revisiones. Confirmar por escrito el caso concreto con Spotify antes de implementar.</p>
+</div>
+</div>
+</section>
+<section id="problema-y-oportunidad" class="level2">
+<h2 class="anchored" data-anchor-id="problema-y-oportunidad">2. Problema y oportunidad</h2>
+<p>Los sistemas de recomendación musical trabajan ante catálogos muy grandes y deben equilibrar relevancia, descubrimiento, diversidad, contexto, explicabilidad, secuenciación y cold start; la literatura identifica estas metas como retos persistentes del dominio <span class="citation" data-cites="schedlChallenges contentDrivenSurvey">(<a href="#ref-schedlChallenges" role="doc-biblioref">Schedl et&nbsp;al. 2018</a>; <a href="#ref-contentDrivenSurvey" role="doc-biblioref">Deldjoo et&nbsp;al. 2021</a>)</span>. Esto no permite concluir que un servicio determinado falle en ellas: el comportamiento de cada sistema depende de sus objetivos, datos, interfaz y controles publicados.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Necesidad observada en la literatura y el producto</th>
+<th style="text-align: left;">Oportunidad de Music DNA</th>
+<th style="text-align: left;">Límite de la afirmación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Personalizar a partir de interacciones ayuda a capturar preferencias, pero un perfil puramente implícito puede reflejar reproducciones ocasionales o compartidas.</td>
+<td style="text-align: left;">Permitir semillas, valoraciones y feedback explícitos; dar opción de revisar y borrar el perfil.</td>
+<td style="text-align: left;">No se asume que un historial específico esté disponible en plataformas externas ni se importa sin autorización.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">El descubrimiento puede favorecer cercanía con lo ya conocido; novedad y diversidad son objetivos de evaluación distintos de relevancia.</td>
+<td style="text-align: left;">Control de exploración, géneros y artistas nuevos; re-ranking para reducir repetición.</td>
+<td style="text-align: left;">“Burbuja de filtros” no se usa como hecho probado sobre Spotify/YouTube; se evaluará con catálogo y protocolo propios.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">La preferencia musical cambia con el contexto. La revisión de recomendadores contextuales musicales encuentra distintas formas de incorporar contexto en el ciclo de recomendación <span class="citation" data-cites="contextMusicReview">(<a href="#ref-contextMusicReview" role="doc-biblioref">Lozano Murciego et&nbsp;al. 2021</a>)</span>.</td>
+<td style="text-align: left;">Mantener el estado “hoy / esta sesión” separado del perfil de largo plazo.</td>
+<td style="text-align: left;">El estado declarado no equivale a detectar emociones mediante biometría ni diagnostica al usuario.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">El análisis de solo audio omite significado textual y el análisis de letras no describe timbre, ritmo o producción. El contenido puede aportar ambas familias de señales <span class="citation" data-cites="contentDrivenSurvey">(<a href="#ref-contentDrivenSurvey" role="doc-biblioref">Deldjoo et&nbsp;al. 2021</a>)</span>.</td>
+<td style="text-align: left;">Fusionar audio y letras únicamente cuando exista dataset y autorización apropiados; permitir peso cero y modalidad faltante.</td>
+<td style="text-align: left;">Acceder técnicamente a texto no concede derechos para reproducirlo, almacenarlo, transformarlo o enviarlo a un LLM.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Las explicaciones pueden mejorar comprensión y confianza, pero su calidad debe evaluarse aparte de la exactitud <span class="citation" data-cites="explainableMusic">(<a href="#ref-explainableMusic" role="doc-biblioref">Afchar et&nbsp;al. 2022</a>)</span>.</td>
+<td style="text-align: left;">Presentar atributos y contribuciones que realmente usó el ranking; dejar al usuario corregirlos.</td>
+<td style="text-align: left;">Una explicación post hoc no demuestra causalidad ni garantiza que la persona guste de una canción.</td>
+</tr>
+</tbody>
+</table>
+<p>La oportunidad se formula como una experiencia de <strong>control de exploración</strong>: conservar utilidad personal sin obligar a que una preferencia histórica determine cada escucha. La propuesta no sustituye reproductores o catálogos; resuelve la fase anterior a escuchar y deja la reproducción en el servicio elegido.</p>
+</section>
+<section id="público-objetivo-y-propuesta-de-valor" class="level2">
+<h2 class="anchored" data-anchor-id="público-objetivo-y-propuesta-de-valor">3. Público objetivo y propuesta de valor</h2>
+<p><strong>Hipótesis de público inicial:</strong> oyentes curiosos que usan una o más plataformas, quieren encontrar música más allá de búsquedas por artista/género y agradecen ajustar cuánto pesan letra, sonido, energía y novedad. Se validará con entrevistas breves y evaluación de tareas; no es un segmento medido todavía.</p>
+<p><strong>Propuesta de valor:</strong> “Dime qué quieres escuchar, ajusta por qué señales explorar y entiende por qué aparece cada canción; conserva el control de tu perfil y elige dónde reproducir”.</p>
+</section>
+<section id="experiencia-del-usuario-y-funcionalidades" class="level2">
+<h2 class="anchored" data-anchor-id="experiencia-del-usuario-y-funcionalidades">4. Experiencia del usuario y funcionalidades</h2>
+<section id="music-chat" class="level3">
+<h3 class="anchored" data-anchor-id="music-chat">Music Chat</h3>
+<p>Un chat interpreta la intención y deriva a una ruta explícita:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tipo de solicitud</th>
+<th style="text-align: left;">Ejemplos</th>
+<th style="text-align: left;">Tratamiento propuesto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Recomendación personalizada</td>
+<td style="text-align: left;">“¿Qué tienen en común mis canciones favoritas?”; “música para acompañar un momento triste”</td>
+<td style="text-align: left;">Consulta <code>get_music_profile</code>, contexto declarado y motor verificable. Responde que acompaña el estado declarado; no promete cambiarlo ni infiere salud.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Búsqueda específica</td>
+<td style="text-align: left;">“Techno reciente”; “letras sobre desigualdad social en cualquier idioma”; “complejidad rítmica parecida a Tool, pero de otro género”</td>
+<td style="text-align: left;">Resolver filtros semánticos/temporales y atributos disponibles. Si no hay letra, idioma, fecha o métrica autorizados, mostrar esa limitación.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Información actualizada</td>
+<td style="text-align: left;">“Top 10 mundial de esta semana”</td>
+<td style="text-align: left;">Consultar proveedor permitido con fecha, región y metodología; si no existe fuente verificable, informar que no está disponible. YouTube Data API <code>mostPopular</code> devuelve videos populares por región/categoría, no un ranking global de canciones semanal <span class="citation" data-cites="youtubeVideos">(<a href="#ref-youtubeVideos" role="doc-biblioref">Google for Developers, s.&nbsp;f.-d</a>)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Acción de playlist</td>
+<td style="text-align: left;">“Crea una playlist con estas recomendaciones”</td>
+<td style="text-align: left;">Vista previa editable; exportación solo con consentimiento OAuth, scopes y derechos necesarios. Sin autorización, ofrecer M3U/CSV con IDs y atribución permitidos o lista para copiar.</td>
+</tr>
+</tbody>
+</table>
+<p>El LLM solo clasifica la intención, extrae restricciones y selecciona herramientas permitidas. No inventa canciones, datos, charts ni explicaciones: esos resultados deben provenir de catálogo, fuente citada o algoritmo reproducible.</p>
+</section>
+<section id="discovery-mixer" class="level3">
+<h3 class="anchored" data-anchor-id="discovery-mixer">Discovery Mixer</h3>
+<p>El panel permite ajustar en cada sesión <strong>letra, sonido, energía, complejidad rítmica, diversidad de géneros, artistas nuevos y recencia</strong>. Los controles modifican pesos y filtros explícitamente; la interfaz debe mostrar cuándo el catálogo no tiene una modalidad para una canción.</p>
+</section>
+<section id="music-dna-profile" class="level3">
+<h3 class="anchored" data-anchor-id="music-dna-profile">Music DNA Profile</h3>
+<ul>
+<li><strong>Histórico:</strong> vector de gustos derivado de semillas elegidas, valoraciones o feedback explícito y autorizado. No se importan historiales externos sin scopes, aprobación y base legal.</li>
+<li><strong>Contextual:</strong> filtros temporales declarados como “más energía hoy” o “letras introspectivas”. Se conserva solo durante la sesión, a menos que el usuario pida guardarlo.</li>
+<li><strong>Privacidad por diseño:</strong> controles visibles de edición/borrado; minimización y retención definida; no inferir salud mental, ideología ni características sensibles.</li>
+</ul>
+</section>
+<section id="smart-playlists" class="level3">
+<h3 class="anchored" data-anchor-id="smart-playlists">Smart Playlists</h3>
+<p>Crear lista, reordenar/quitar pistas, justificar recomendaciones y registrar feedback separado: <strong>me gusta el sonido</strong>, <strong>me interesa el tema/letra</strong>, <strong>ambos</strong>, <strong>ninguno</strong>. Exportar a plataformas externas es función condicionada. Spotify permite crear playlists mediante OAuth con scopes públicos/privados y añadir URIs, pero disponibilidad del caso de uso, acceso a usuarios y restricciones de Developer Policy deben confirmarse <span class="citation" data-cites="spotifyCreatePlaylist spotifyPolicy">(<a href="#ref-spotifyCreatePlaylist" role="doc-biblioref">Spotify for Developers, s.&nbsp;f.-c</a>, <a href="#ref-spotifyPolicy" role="doc-biblioref">s.&nbsp;f.-f</a>)</span>.</p>
+</section>
+<section id="music-player" class="level3">
+<h3 class="anchored" data-anchor-id="music-player">Music Player</h3>
+<p>La propuesta mantiene el reproductor oficial y las marcas del proveedor visibles. El YouTube IFrame Player API permite insertar/controlar un reproductor embebido, pero YouTube prohíbe separar audio/video, descargas y reproducción de fondo en sus políticas de API <span class="citation" data-cites="youtubeIframe youtubePolicy">(<a href="#ref-youtubeIframe" role="doc-biblioref">Google for Developers, s.&nbsp;f.-h</a>, <a href="#ref-youtubePolicy" role="doc-biblioref">s.&nbsp;f.-e</a>)</span>. Spotify Web Playback SDK reproduce en el navegador con cuenta Spotify Premium; no es base viable para un MVP de reproducción universal <span class="citation" data-cites="spotifyPlayback">(<a href="#ref-spotifyPlayback" role="doc-biblioref">Spotify for Developers, s.&nbsp;f.-b</a>)</span>. Spotify Embeds es una alternativa de enlace/reproductor de Spotify, no acceso al audio ni licencia para analizarlo <span class="citation" data-cites="spotifyEmbed">(<a href="#ref-spotifyEmbed" role="doc-biblioref">Spotify for Developers, s.&nbsp;f.-d</a>)</span>. Ninguna integración debe mezclar streams o esconder el player.</p>
+</section>
+<section id="music-dna-voice-futuro" class="level3">
+<h3 class="anchored" data-anchor-id="music-dna-voice-futuro">Music DNA Voice — futuro</h3>
+<p>Consultas por voz y manos libres requieren reconocimiento/síntesis de voz, evaluación de errores, consentimiento y revisión de seguridad móvil. La política de Spotify prohíbe una app de voz que controle Spotify mediante comandos de voz <span class="citation" data-cites="spotifyPolicy">(<a href="#ref-spotifyPolicy" role="doc-biblioref">Spotify for Developers, s.&nbsp;f.-f</a>)</span>; cualquier diseño futuro debe ser independiente de ese control y verificarse con políticas de proveedores, privacidad y requisitos de vehículos. No se incluye en el MVP.</p>
+</section>
+</section>
+<section id="prototipo-interactivo" class="level2">
+<h2 class="anchored" data-anchor-id="prototipo-interactivo">5. Prototipo interactivo</h2>
+<p><strong>Demostración local, no modelo ejecutado.</strong> Las tarjetas, títulos, atributos y respuestas siguientes son datos ficticios para mostrar la interacción. No hay llamadas a servicios, audio reproducido, letras, rankings reales ni inferencia psicológica. Los sliders ajustan una puntuación determinista sobre atributos de demostración.</p>
+<div class="music-lab" id="music-dna-demo" data-music-dna="">
+  <div class="demo-header">
+    <div><p class="eyebrow">MUSIC DNA · INTERACTIVE CONCEPT</p><h3 class="anchored">Tu próxima escucha empieza aquí</h3></div>
+    <span class="demo-badge">SIMULACIÓN LOCAL · SIN API</span>
+  </div>
+
+  <div class="demo-layout">
+    <section class="demo-panel chat-panel" aria-labelledby="demo-chat-title">
+      <div class="panel-title"><div><p class="eyebrow">01 / MUSIC CHAT</p><h4 id="demo-chat-title" class="anchored">¿Qué quieres encontrar?</h4></div><span class="status-dot">● Listo</span></div>
+      <div class="prompt-chips" aria-label="Ejemplos de solicitudes">
+        <button type="button" class="prompt-chip" data-prompt="Hoy estoy triste. Recomiéndame música para acompañar este momento.">Acompañar un momento</button>
+        <button type="button" class="prompt-chip" data-prompt="Estoy cansado y necesito música que me dé energía.">Subir energía</button>
+        <button type="button" class="prompt-chip" data-prompt="Estoy enojado y quiero desahogarme.">Desahogarme</button>
+        <button type="button" class="prompt-chip" data-prompt="Quiero descubrir techno reciente.">Techno reciente</button>
+        <button type="button" class="prompt-chip" data-prompt="Canciones con letras sobre desigualdad social, sin importar el idioma.">Tema lírico</button>
+        <button type="button" class="prompt-chip" data-prompt="Quiero complejidad rítmica similar a Tool, pero de otro género.">Parecido por sonido</button>
+        <button type="button" class="prompt-chip" data-prompt="¿Qué tienen en común mis canciones favoritas?">Entender mi perfil</button>
+        <button type="button" class="prompt-chip" data-prompt="Dame el top 10 mundial de esta semana.">Chart semanal</button>
+        <button type="button" class="prompt-chip" data-prompt="Crea una playlist con estas recomendaciones.">Crear playlist</button>
+      </div>
+      <label class="visually-hidden" for="demo-chat-input">Escribe una solicitud musical</label>
+      <textarea id="demo-chat-input" rows="2" placeholder="Escribe qué te gustaría descubrir…"></textarea>
+      <div class="chat-actions"><span id="demo-intent" class="intent-label">Aún no hay consulta</span><button type="button" id="demo-send" class="music-action">Explorar →</button></div>
+      <p id="demo-chat-response" class="chat-response" aria-live="polite">Prueba uno de los ejemplos. El prototipo identifica una intención de demostración y actualiza filtros locales.</p>
+    </section>
+
+    <section class="demo-panel mixer-panel" aria-labelledby="demo-mixer-title">
+      <div class="panel-title"><div><p class="eyebrow">02 / DISCOVERY MIXER</p><h4 id="demo-mixer-title" class="anchored">Tú decides las señales</h4></div><button type="button" id="demo-reset" class="text-action">Restablecer</button></div>
+      <div class="mixer-grid">
+        <label class="mixer-control">Contenido lírico <output for="mix-lyrics">55%</output><input id="mix-lyrics" type="range" min="0" max="100" value="55" aria-label="Importancia del contenido lírico"></label>
+        <label class="mixer-control">Sonido <output for="mix-sound">75%</output><input id="mix-sound" type="range" min="0" max="100" value="75" aria-label="Importancia del sonido"></label>
+        <label class="mixer-control">Energía <output for="mix-energy">55%</output><input id="mix-energy" type="range" min="0" max="100" value="55" aria-label="Importancia de la energía musical"></label>
+        <label class="mixer-control">Complejidad rítmica <output for="mix-rhythm">45%</output><input id="mix-rhythm" type="range" min="0" max="100" value="45" aria-label="Importancia de la complejidad rítmica"></label>
+        <label class="mixer-control">Diversidad de géneros <output for="mix-diversity">60%</output><input id="mix-diversity" type="range" min="0" max="100" value="60" aria-label="Importancia de la diversidad de géneros"></label>
+        <label class="mixer-control">Artistas nuevos <output for="mix-new">65%</output><input id="mix-new" type="range" min="0" max="100" value="65" aria-label="Preferencia por artistas nuevos"></label>
+        <label class="mixer-control">Lanzamientos recientes <output for="mix-recent">35%</output><input id="mix-recent" type="range" min="0" max="100" value="35" aria-label="Preferencia por lanzamientos recientes"></label>
+      </div>
+      <p class="microcopy">Los pesos son preferencias de esta exploración; los atributos de las canciones son ficticios.</p>
+    </section>
+
+    <section class="demo-panel profile-panel" aria-labelledby="demo-profile-title">
+      <div class="panel-title"><div><p class="eyebrow">03 / MUSIC DNA PROFILE</p><h4 id="demo-profile-title" class="anchored">Dos perfiles, dos horizontes</h4></div></div>
+      <div class="profile-columns">
+        <div class="profile-card historical"><span class="profile-label">HISTÓRICO · DEMO</span><h5 class="anchored">Semillas elegidas</h5><p>Tool · Portishead · Rosalía</p><div class="profile-tags"><span>ritmos complejos</span><span>texturas</span><span>voces expresivas</span></div><p class="profile-note">Solo se actualizaría con selección o feedback autorizado.</p></div>
+        <div class="profile-card contextual"><span class="profile-label">CONTEXTO · SESIÓN</span><label for="demo-context">¿Qué buscas ahora?</label><select id="demo-context"><option value="none">Sin ajuste temporal</option><option value="calm">Acompañar un momento tranquilo</option><option value="energy">Más energía</option><option value="release">Desahogo y catarsis</option><option value="explore">Salir de mi zona habitual</option></select><p class="profile-note">Este ajuste no sobrescribe el perfil histórico.</p></div>
+      </div>
+    </section>
+
+    <section class="demo-panel recommendations-panel" aria-labelledby="demo-results-title">
+      <div class="panel-title"><div><p class="eyebrow">04 / RESULTADOS</p><h4 id="demo-results-title" class="anchored">Explora estas pistas</h4></div><span id="demo-result-count" class="result-count">5 opciones de demo</span></div>
+      <div id="demo-recommendations" class="recommendation-list" aria-live="polite">
+        <article class="track-card" data-track="track-a" data-lyrics="0.25" data-sound="0.94" data-energy="0.78" data-rhythm="0.92" data-genre="metal progresivo" data-new="0.88" data-recent="0.7" data-context="energy explore release" data-label="Senda de vidrio" data-artist="Las órbitas (artista ficticio)"><div class="track-art art-a">01</div><div class="track-info"><div class="track-title-row"><h5 class="anchored">Senda de vidrio</h5><span class="track-source">DEMO · catálogo inventado</span></div><p>Las órbitas (artista ficticio) <span>· metal progresivo</span></p><div class="track-why">Sonido textural y ritmo complejo; artista fuera de las semillas de ejemplo.</div></div><div class="track-score"><strong>0.89</strong><span>ajuste demo</span></div><button type="button" class="feedback-button" data-feedback="sound">Sonido ✓</button></article>
+        <article class="track-card" data-track="track-b" data-lyrics="0.91" data-sound="0.58" data-energy="0.42" data-rhythm="0.37" data-genre="folk" data-new="0.95" data-recent="0.83" data-context="calm release" data-label="Cartas al río" data-artist="Luna de papel (artista ficticia)"><div class="track-art art-b">02</div><div class="track-info"><div class="track-title-row"><h5 class="anchored">Cartas al río</h5><span class="track-source">DEMO · catálogo inventado</span></div><p>Luna de papel (artista ficticia) <span>· folk</span></p><div class="track-why">Tema lírico cercano a la consulta de ejemplo; sonido acústico y artista nuevo.</div></div><div class="track-score"><strong>0.82</strong><span>ajuste demo</span></div><button type="button" class="feedback-button" data-feedback="lyrics">Letra ✓</button></article>
+        <article class="track-card" data-track="track-c" data-lyrics="0.66" data-sound="0.81" data-energy="0.72" data-rhythm="0.67" data-genre="electrónica" data-new="0.72" data-recent="0.92" data-context="energy explore" data-label="Circuito lunar" data-artist="Nube estática (artista ficticio)"><div class="track-art art-c">03</div><div class="track-info"><div class="track-title-row"><h5 class="anchored">Circuito lunar</h5><span class="track-source">DEMO · catálogo inventado</span></div><p>Nube estática (artista ficticio) <span>· electrónica</span></p><div class="track-why">Producción electrónica reciente; combina energía con una textura menos familiar.</div></div><div class="track-score"><strong>0.78</strong><span>ajuste demo</span></div><button type="button" class="feedback-button" data-feedback="both">Ambos ✓</button></article>
+        <article class="track-card" data-track="track-d" data-lyrics="0.42" data-sound="0.87" data-energy="0.36" data-rhythm="0.86" data-genre="jazz" data-new="0.82" data-recent="0.25" data-context="calm explore" data-label="Nudos azules" data-artist="Cuarteto del faro (artista ficticio)"><div class="track-art art-d">04</div><div class="track-info"><div class="track-title-row"><h5 class="anchored">Nudos azules</h5><span class="track-source">DEMO · catálogo inventado</span></div><p>Cuarteto del faro (artista ficticio) <span>· jazz</span></p><div class="track-why">Ritmo elaborado desde otro género; una ruta de descubrimiento deliberadamente distinta.</div></div><div class="track-score"><strong>0.74</strong><span>ajuste demo</span></div><button type="button" class="feedback-button" data-feedback="sound">Sonido ✓</button></article>
+        <article class="track-card" data-track="track-e" data-lyrics="0.84" data-sound="0.52" data-energy="0.86" data-rhythm="0.48" data-genre="hip-hop" data-new="0.62" data-recent="0.55" data-context="energy release" data-label="Punto de fuga" data-artist="Sur de nadie (artista ficticio)"><div class="track-art art-e">05</div><div class="track-info"><div class="track-title-row"><h5 class="anchored">Punto de fuga</h5><span class="track-source">DEMO · catálogo inventado</span></div><p>Sur de nadie (artista ficticio) <span>· hip-hop</span></p><div class="track-why">Energía y tema introspectivo; la letra se muestra solo como etiqueta ficticia, no como texto.</div></div><div class="track-score"><strong>0.70</strong><span>ajuste demo</span></div><button type="button" class="feedback-button" data-feedback="lyrics">Letra ✓</button></article>
+      </div>
+      <div class="playlist-actions"><button type="button" id="demo-playlist" class="music-action">Crear playlist de demo</button><button type="button" class="export-sim" data-export="Spotify">Exportar a Spotify · simulación</button><button type="button" class="export-sim" data-export="YouTube Music">Exportar a YouTube · simulación</button></div>
+      <p id="demo-playlist-status" class="microcopy" aria-live="polite">La lista se genera solo en esta página; los botones externos no conectan con plataformas.</p>
+    </section>
+
+    <section class="demo-panel player-panel" aria-labelledby="demo-player-title">
+      <div class="panel-title"><div><p class="eyebrow">05 / DÓNDE ESCUCHAR</p><h4 id="demo-player-title" class="anchored">Elige tu reproductor</h4></div></div>
+      <div class="player-placeholder"><div class="play-disc" aria-hidden="true">▶</div><div><strong>Reproductor oficial · concepto</strong><p>En un producto futuro, esta zona abriría un embed o enlace permitido del proveedor elegido. Esta simulación no reproduce audio ni carga iframes.</p></div></div>
+      <div class="voice-roadmap"><span class="voice-icon" aria-hidden="true">◖</span><div><strong>Music DNA Voice · futuro</strong><p>Consultas manos libres, sujetas a políticas de plataforma, consentimiento y evaluación de seguridad.</p></div><span class="future-tag">ROADMAP</span></div>
+    </section>
+  </div>
+</div>
+</section>
+<section id="estado-del-arte-y-productos-existentes" class="level2">
+<h2 class="anchored" data-anchor-id="estado-del-arte-y-productos-existentes">6. Estado del arte y productos existentes</h2>
+<p>La comparación resume capacidades anunciadas en páginas oficiales consultadas el <strong>1 de diciembre de 2026</strong>. El alcance por país, plan y cuenta puede cambiar; validar el mercado objetivo antes de presentar disponibilidad como universal.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Producto / literatura</th>
+<th style="text-align: left;">Capacidades verificadas</th>
+<th style="text-align: left;">Relación y diferenciador hipotético de Music DNA</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Spotify AI Playlist</td>
+<td style="text-align: left;">Función de Spotify presentada como listas creadas a partir de prompts; disponibilidad publicada por Spotify por mercados/planes en anuncios de rollout <span class="citation" data-cites="spotifyAIPlaylist">(<a href="#ref-spotifyAIPlaylist" role="doc-biblioref">Spotify 2024</a>)</span>.</td>
+<td style="text-align: left;">Competidor adyacente en playlist por prompt. Hipótesis: catálogo cruzado independiente y mixer de ponderaciones explícitas. La exportación no autoriza analizar Spotify Content.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Spotify AI DJ</td>
+<td style="text-align: left;">Experiencia de Spotify de escucha guiada/personalizada; consultar anuncio oficial y condiciones regionales antes de atribuir soporte a un país <span class="citation" data-cites="spotifyAIDJ">(<a href="#ref-spotifyAIDJ" role="doc-biblioref">Spotify 2023</a>)</span>.</td>
+<td style="text-align: left;">Music DNA se enfoca en descubrimiento configurable antes de delegar reproducción al proveedor. No sustituye radio/DJ.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">YouTube Music Ask Music</td>
+<td style="text-align: left;">YouTube anunció Ask Music como experiencia conversacional que permite pedir radio o listas personalizadas, con despliegue sujeto a mercados/planes <span class="citation" data-cites="youtubeAskMusic">(<a href="#ref-youtubeAskMusic" role="doc-biblioref">YouTube 2026</a>)</span>.</td>
+<td style="text-align: left;">Confirma que conversación musical no es por sí sola diferenciador. La hipótesis es perfil separado histórico/contextual, ranking multi-señal y control fino del usuario.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cyanite</td>
+<td style="text-align: left;">API de etiquetado musical (género, mood, instrumentos, BPM, key), búsqueda por prompt y similitud de catálogo. Documentación actual dice que la API REST es para clientes enterprise y el alta pública no está disponible <span class="citation" data-cites="cyaniteDocs">(<a href="#ref-cyaniteDocs" role="doc-biblioref">Cyanite, s.&nbsp;f.</a>)</span>.</td>
+<td style="text-align: left;">Referente de MIR y búsqueda de catálogo; dependencia comercial no asumible para MVP.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Recomendación content-driven y explicable</td>
+<td style="text-align: left;">Revisiones presentan diversidad, novedad, contexto, explicabilidad, secuencias y cold start como retos; el trabajo de XAI musical trata de forma separada explicación y accuracy <span class="citation" data-cites="contentDrivenSurvey explainableMusic">(<a href="#ref-contentDrivenSurvey" role="doc-biblioref">Deldjoo et&nbsp;al. 2021</a>; <a href="#ref-explainableMusic" role="doc-biblioref">Afchar et&nbsp;al. 2022</a>)</span>.</td>
+<td style="text-align: left;">Fundamenta las preguntas de diseño, no demuestra ventaja competitiva.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sistemas context-aware</td>
+<td style="text-align: left;">Revisión sistemática del dominio estudia métodos de incorporar contexto y describe combinaciones de contenido y embeddings; el conjunto de métodos no implica que una implementación los resuelva todos <span class="citation" data-cites="contextMusicReview">(<a href="#ref-contextMusicReview" role="doc-biblioref">Lozano Murciego et&nbsp;al. 2021</a>)</span>.</td>
+<td style="text-align: left;">Motiva contexto temporal explícito y medible, sin inferir emoción.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conclusión competitiva:</strong> no se identificó evidencia suficiente para declarar una solución inédita. La diferenciación debe probarse con una evaluación comparativa de tareas: control percibido, utilidad de recomendaciones inesperadas, calidad explicativa y facilidad de cambiar entre contexto actual e histórico.</p>
+</section>
+<section id="innovación-propuesta" class="level2">
+<h2 class="anchored" data-anchor-id="innovación-propuesta">7. Innovación propuesta</h2>
+<p>Hipótesis de diferenciación de producto —pendiente de validación—: <strong>un mixer legible y controlado por la persona que combina señales con licencia, permite cambiar de forma reversible entre gusto histórico y necesidad contextual, y explica recomendaciones con atributos rastreables</strong>. El valor no depende de que cada componente sea novedoso en investigación; depende de que el flujo integrado resulte útil, comprensible y legalmente viable.</p>
+</section>
+<section id="fundamento-científico-y-algoritmos" class="level2">
+<h2 class="anchored" data-anchor-id="fundamento-científico-y-algoritmos">8. Fundamento científico y algoritmos</h2>
+<section id="análisis-acústico-mir" class="level3">
+<h3 class="anchored" data-anchor-id="análisis-acústico-mir">8.1 Análisis acústico (MIR)</h3>
+<p>Todas las características acústicas requieren audio legítimo o características precomputadas redistribuibles. Las descripciones estándar de librosa incluyen MFCC, RMS, centroid, chroma, spectral contrast y funciones de tempo <span class="citation" data-cites="librosaFeatures">(<a href="#ref-librosaFeatures" role="doc-biblioref"><span class="nocase">librosa developers</span>, s.&nbsp;f.</a>)</span>. Resumen operacional:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Método</th>
+<th style="text-align: left;">Entrada → salida</th>
+<th style="text-align: left;">Uso potencial</th>
+<th style="text-align: left;">Límites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">MFCC</td>
+<td style="text-align: left;">Frames/ventanas de audio → coeficientes cepstrales de escala Mel.</td>
+<td style="text-align: left;">Resumen espectral/tímbrico de bajo nivel y comparación de textura.</td>
+<td style="text-align: left;">No son una representación semántica universal; dependen de ventana, agregación y producción.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BPM/tempo</td>
+<td style="text-align: left;">Audio → estimación de pulsos/tempo (BPM) y confianza según herramienta.</td>
+<td style="text-align: left;">Ajuste de energía/ritmo o filtros.</td>
+<td style="text-align: left;">Half/double-time, rubato, polirritmia y cambios temporales causan errores; tempo no equivale a energía percibida.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Spectral centroid</td>
+<td style="text-align: left;">Magnitud espectral por frame → centroide en Hz.</td>
+<td style="text-align: left;">Indicador aproximado de brillo espectral.</td>
+<td style="text-align: left;">Brillo no es sinónimo de gusto, calidad o estado emocional.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chroma</td>
+<td style="text-align: left;">Espectrograma → energía por clases de altura (12 bins en chroma común).</td>
+<td style="text-align: left;">Similitud tonal, armonía aproximada.</td>
+<td style="text-align: left;">Invariante parcial a octava; no representa forma o complejidad global por sí sola.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">RMS energy</td>
+<td style="text-align: left;">Ventanas de waveform/espectrograma → energía cuadrática media por frame.</td>
+<td style="text-align: left;">Perfil de dinámica/energía física.</td>
+<td style="text-align: left;">Afectada por mastering/volumen; normalizar nivel antes de comparar.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Spectral contrast</td>
+<td style="text-align: left;">Picos y valles por bandas → contraste espectral.</td>
+<td style="text-align: left;">Timbre/textura y separación entre bandas.</td>
+<td style="text-align: left;">Sensible a arreglo, mastering y género; atributos calculados necesitan revisión musical.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Embeddings CLAP / Essentia</td>
+<td style="text-align: left;">Clip autorizado → vector de audio, o similitud texto-audio cuando el modelo soporta ambas modalidades.</td>
+<td style="text-align: left;">Búsqueda semántica acústica; Essentia publica extractores y modelos preentrenados <span class="citation" data-cites="clapPaper essentiaModels">(<a href="#ref-clapPaper" role="doc-biblioref">Elizalde et&nbsp;al. 2022</a>; <a href="#ref-essentiaModels" role="doc-biblioref">Music Technology Group, Universitat Pompeu Fabra, s.&nbsp;f.-a</a>)</span>.</td>
+<td style="text-align: left;">Dominio/idioma descriptivo y corpus de entrenamiento afectan resultados; pesos y restricciones del modelo/dataset deben comprobarse. CLAP general no garantiza buen rendimiento musical o cultural por prompt.</td>
+</tr>
+</tbody>
+</table>
+<p>Para el MVP conviene comenzar con características agregadas de la fuente o una pequeña extracción librosa en audio Creative Commons que pase revisión de archivo y licencia. Embeddings profundos son fase de prueba de concepto; no se descargan audio ni rasgos derivados de Spotify/YouTube.</p>
+</section>
+<section id="letras-y-semántica-multilingüe" class="level3">
+<h3 class="anchored" data-anchor-id="letras-y-semántica-multilingüe">8.2 Letras y semántica multilingüe</h3>
+<p>El procedimiento sólo puede ejecutarse con letras licenciadas para el uso previsto o datasets cuyos términos cubran análisis académico y transformación. <strong>Técnicamente accesible</strong> no significa <strong>legalmente reutilizable</strong>: una API que devuelve texto no implica permiso para guardarlo, entrenar modelos, construir embeddings permanentes o enviar contenido a un proveedor LLM. No se retiene el texto completo por defecto; antes de computar vectores persistentes se revisan términos, derecho aplicable, retención/borrado y si embeddings son derivados sujetos a licencia.</p>
+<p>Propuesta técnica condicional: normalizar Unicode y puntuación, detectar o registrar idioma sólo si la fuente lo aporta/licencia el uso, dividir por secciones si está permitido, calcular embedding con modelo multilingüe (<code>multilingual-e5</code> o <code>BGE-M3</code>) y contrastar consultas traducidas y originales. E5 fue entrenado para recuperación multilingüe con pares y propone prefijos/tareas en sus variantes instruct; BGE-M3 ofrece recuperación densa, sparse y multi-vector multilingüe <span class="citation" data-cites="multilingualE5 bgeM3">(<a href="#ref-multilingualE5" role="doc-biblioref">Wang et&nbsp;al. 2024</a>; <a href="#ref-bgeM3" role="doc-biblioref">Chen et&nbsp;al. 2024</a>)</span>. Sentence Transformers proporciona un marco de uso/inferencia para modelos de embeddings, pero no es una licencia de datos <span class="citation" data-cites="sentenceTransformers">(<a href="#ref-sentenceTransformers" role="doc-biblioref">Sentence Transformers, s.&nbsp;f.</a>)</span>.</p>
+<ul>
+<li><strong>Similitud semántica:</strong> coseno entre vector de consulta y vector de texto autorizado. La consulta puede ser multilingüe; verificar cross-lingual retrieval en los idiomas del dataset, porque soporte anunciado no asegura calidad equivalente en cada idioma o dialecto.</li>
+<li><strong>Clasificación temática:</strong> etiquetadores multi-label sobre corpus anotado para temas seleccionados; medir por idioma. Cero-shot puede proponer etiquetas/hipótesis, pero requiere validación humana y clases equilibradas.</li>
+<li><strong>Zero-shot:</strong> comparar embedding/texto contra descripciones de clase o NLI, con umbral calibrado y posibilidad “sin evidencia suficiente”. No usar para atribuir intención del artista ni orientación psicológica del oyente.</li>
+<li><strong>Control de idioma:</strong> un usuario puede pedir canciones sin importar el idioma; el sistema debe filtrar/ordenar sólo si metadatos fiables existen, no inferir idioma de la persona.</li>
+</ul>
+<p>JamendoLyrics y anotaciones relacionadas son recursos de investigación; cada texto/track requiere consultar licencia por obra y versión del dataset <span class="citation" data-cites="jamendoLyrics">(<a href="#ref-jamendoLyrics" role="doc-biblioref">JamendoLyrics Dataset, s.&nbsp;f.</a>)</span>. Musixmatch ofrece letras bajo API/licenciamiento y condiciones comerciales que se deben cotizar y revisar; el acceso de desarrollador no convierte el corpus en libre <span class="citation" data-cites="musixmatchApi">(<a href="#ref-musixmatchApi" role="doc-biblioref">Musixmatch, s.&nbsp;f.</a>)</span>. LRCLIB documenta endpoints comunitarios y formatos, pero en la documentación revisada no se verificó una licencia de catálogo que conceda todos los derechos de copyright para análisis, almacenamiento o redistribución <span class="citation" data-cites="lrclibDocs">(<a href="#ref-lrclibDocs" role="doc-biblioref">LRCLIB, s.&nbsp;f.</a>)</span>. Por ello no se adopta LRCLIB como fuente de producción del MVP.</p>
+</section>
+<section id="motor-de-recomendación-y-fusión" class="level3">
+<h3 class="anchored" data-anchor-id="motor-de-recomendación-y-fusión">8.3 Motor de recomendación y fusión</h3>
+<p>Para una consulta <code>q</code> y una pista <code>i</code>, cada modalidad produce una similitud normalizada <code>s_m(q,i)</code> entre cero y uno, sólo si existe y es válida. En el prototipo científico, calibrar cada score con un conjunto de validación autorizado (p.&nbsp;ej., percentiles/min-max por modalidad); no comparar cosenos sin calibración si sus distribuciones difieren.</p>
+<div class="equation" role="math" aria-label="S de q e i es la suma ponderada de similitudes disponibles, dividida por la suma de sus pesos">
+<p>S(q,i) = Σ<sub>m ∈ M<sub>i</sub></sub> w<sub>m</sub>(q) · s<sub>m</sub>(q,i) / Σ<sub>m ∈ M<sub>i</sub></sub> w<sub>m</sub>(q), &nbsp; w<sub>m</sub>(q) ≥ 0</p>
+</div>
+<p>Para mezclar letra/audio/contexto, <code>m</code> puede ser <code>lyric</code>, <code>audio</code>, <code>metadata</code> y <code>context</code>; el slider se transforma a pesos <code>w_m</code>, se normaliza a suma uno entre modalidades disponibles, y la interfaz anuncia qué señales faltan. Si todos los pesos disponibles suman cero, se devuelve un mensaje para seleccionar criterio en vez de dividir. <strong>No</strong> se sustituye una letra faltante por cero como si fuese una señal negativa; se excluye modalidad y se renormaliza. Se muestra badge “sin datos de letra/audio” y se permite exigir o excluir esa modalidad.</p>
+<p>Componente contextual: <code>s_ctx</code> compara rasgos de la sesión declarada con la intención del usuario (por ejemplo energía deseada vs.&nbsp;atributo acústico del catálogo), con peso limitado/visible. Contexto no persiste ni actualiza el vector histórico salvo acción expresa. Filtros duros (idioma solicitado, explícito, fecha) se aplican antes de rankear y sólo si datos/licencias los soportan.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Algoritmo</th>
+<th style="text-align: left;">Entrada</th>
+<th style="text-align: left;">Salida</th>
+<th style="text-align: left;">Fase y limitación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Coseno</td>
+<td style="text-align: left;">Vectores normalizados de canción y consulta/perfil.</td>
+<td style="text-align: left;">Score angular de alineación.</td>
+<td style="text-align: left;"><strong>MVP</strong> si vectores/features están disponibles; no es probabilidad de gusto.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Distancia sobre features normalizadas</td>
+<td style="text-align: left;">Tempo, centroid, RMS, cromas, etc.; z-score/robust scaling según split de train.</td>
+<td style="text-align: left;">Distancia euclídea/Manhattan u otra elegida y transformada a score.</td>
+<td style="text-align: left;"><strong>MVP</strong> sólo con features numéricas confiables; escala y correlación dominan si no se controla.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Búsqueda vectorial</td>
+<td style="text-align: left;">Índice de embeddings con IDs/términos/licencia y filtro.</td>
+<td style="text-align: left;">Candidatos top-K.</td>
+<td style="text-align: left;"><strong>Fase posterior</strong>: índice en memoria para pequeño catálogo; Qdrant si tamaño y filtros lo justifican.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Content-based</td>
+<td style="text-align: left;">Características de ítems y semillas/consulta explícita.</td>
+<td style="text-align: left;">Ranking de canciones parecidas a rasgos objetivo.</td>
+<td style="text-align: left;"><strong>MVP.</strong> Puede sobrerrecomendar similares y no aprende co-escucha.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Híbrido</td>
+<td style="text-align: left;">Score de audio + letra autorizada + metadatos + feedback.</td>
+<td style="text-align: left;">Score multimodal renormalizado.</td>
+<td style="text-align: left;"><strong>Prueba de concepto</strong>; condicionado a derechos y cobertura de letras.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Context-aware</td>
+<td style="text-align: left;">Contexto que usuario declara por sesión + perfil.</td>
+<td style="text-align: left;">Ranking temporal o filtro contextual.</td>
+<td style="text-align: left;">Contexto por post-filter/score en MVP, sin modificar histórico. Evaluar no crear efectos no deseados <span class="citation" data-cites="contextMusicReview">(<a href="#ref-contextMusicReview" role="doc-biblioref">Lozano Murciego et&nbsp;al. 2021</a>)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Re-ranking de diversidad / MMR</td>
+<td style="text-align: left;">Relevancia inicial, lista elegida y similitud entre ítems.</td>
+<td style="text-align: left;">Lista top-N menos redundante.</td>
+<td style="text-align: left;">Extensión MVP sólo si queda tiempo; MMR intercambia relevancia por diversidad y depende de λ <span class="citation" data-cites="carbonellMMR">(<a href="#ref-carbonellMMR" role="doc-biblioref">Carbonell y Goldstein 1998</a>)</span>.</td>
+</tr>
+</tbody>
+</table>
+<p>Una formulación MMR para selección iterativa es:</p>
+<p><span class="math display">arg max<sub><em>i</em> ∈ <em>C</em> \ <em>R</em></sub>[<em>λ</em><em>S</em>(<em>q</em>, <em>i</em>) − (1 − <em>λ</em>)max<sub><em>j</em> ∈ <em>R</em></sub>sim (<em>i</em>, <em>j</em>)]</span></p>
+<p>donde <code>C</code> es el conjunto candidato y <code>R</code> lo ya elegido. Si <code>R</code> está vacío, se usa relevancia <code>S</code>. La diversidad puede penalizar repetición de artista/género, con techo configurable y explicación “incluida para ampliar diversidad” <span class="citation" data-cites="carbonellMMR">(<a href="#ref-carbonellMMR" role="doc-biblioref">Carbonell y Goldstein 1998</a>)</span>.</p>
+</section>
+<section id="perfil-de-gustos" class="level3">
+<h3 class="anchored" data-anchor-id="perfil-de-gustos">8.4 Perfil de gustos</h3>
+<p>Perfil inicial interpretable = promedio normalizado de vectores de semillas con pesos de feedback, más distribución descriptiva por metadatos de catálogo. Cada señal se puede borrar y el usuario puede eliminar/reiniciar el perfil. Feedback diferenciado actualiza con regla controlada: <code>p_(t+1) = norm((1-eta) p_t + eta r_i x_i)</code>, con <code>r_i</code> explícito (positivo/negativo), tasa pequeña documentada y sin tratar skip como dislike automático. Perfiles históricos son preferencias musicales declaradas/observadas bajo permiso, no predicciones de personalidad.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Técnica</th>
+<th style="text-align: left;">Uso apropiado</th>
+<th style="text-align: left;">Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Clustering</td>
+<td style="text-align: left;">Explorar grupos de canciones/rasgos o agrupar el catálogo para análisis, no afirmar que son “tipos de personas”.</td>
+<td style="text-align: left;">No requerido en MVP. Sólo experimento exploratorio con silhouette/estabilidad e interpretación humana.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PCA</td>
+<td style="text-align: left;">Reducir dimensiones linealmente para inspección/compresión.</td>
+<td style="text-align: left;">Útil para análisis visual exploratorio; las componentes no son necesariamente conceptos musicales.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">UMAP</td>
+<td style="text-align: left;">Proyección no lineal para mapa interactivo de similitud local <span class="citation" data-cites="umapPaper">(<a href="#ref-umapPaper" role="doc-biblioref">McInnes et&nbsp;al. 2018</a>)</span>.</td>
+<td style="text-align: left;">Futuro; las distancias globales pueden ser engañosas y cambian con hiperparámetros. No usar el mapa como score.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">K-means</td>
+<td style="text-align: left;">Clusters compactos cuando (k) se fija y distancia/euclidianidad son razonables.</td>
+<td style="text-align: left;">No necesario para un perfil por usuario; puede ser baseline offline del catálogo.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HDBSCAN</td>
+<td style="text-align: left;">Clusters densos y ruido sin fijar (k) <span class="citation" data-cites="sklearnHDBSCAN">(<a href="#ref-sklearnHDBSCAN" role="doc-biblioref"><span class="nocase">scikit-learn developers</span>, s.&nbsp;f.</a>)</span>.</td>
+<td style="text-align: left;">Futuro con corpus suficiente; sensible a densidad y no devuelve gustos causales.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="agente-conversacional" class="level3">
+<h3 class="anchored" data-anchor-id="agente-conversacional">8.5 Agente conversacional</h3>
+<p>LangChain ofrece abstracciones para agentes y herramientas; ReAct estudia alternar razonamiento y acciones que consultan sistemas externos <span class="citation" data-cites="langchainAgents reactPaper">(<a href="#ref-langchainAgents" role="doc-biblioref">LangChain, s.&nbsp;f.</a>; <a href="#ref-reactPaper" role="doc-biblioref">Yao et&nbsp;al. 2022</a>)</span>. Para este producto, un patrón tool calling debe implementarse con <strong>allowlist</strong>, esquemas Pydantic, límites de iteraciones, validación de argumentos y salidas deterministas. El LLM no tiene acceso directo a credenciales ni puede elegir URLs arbitrarias. Para el MVP, un parser pequeño con reglas/categorías puede evitar una dependencia de agente no necesaria; añadir LLM sólo si mejora tareas evaluadas.</p>
+<p>Herramientas candidatas:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Herramienta</th>
+<th style="text-align: left;">Contrato resumido</th>
+<th style="text-align: left;">Fuente de verdad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>search_music(query, filters)</code></td>
+<td style="text-align: left;">Devuelve IDs permitidos y metadatos con provenance.</td>
+<td style="text-align: left;">Catálogo autorizado propio.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>search_lyrics_by_theme(theme, languages)</code></td>
+<td style="text-align: left;">Busca semántica de letras bajo licencia revisada; rechaza si no está habilitada.</td>
+<td style="text-align: left;">Corpus autorizado; no scraping.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>find_similar_tracks(track_id, weights, context)</code></td>
+<td style="text-align: left;">Devuelve scores por modalidad y ausencias.</td>
+<td style="text-align: left;">Features/modelos del catálogo.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>get_music_profile()</code></td>
+<td style="text-align: left;">Devuelve perfil propio minimizado y editable.</td>
+<td style="text-align: left;">Base de Music DNA, con consentimiento.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>update_session_preferences(values)</code></td>
+<td style="text-align: left;">Modifica sólo memoria de sesión.</td>
+<td style="text-align: left;">Estado de sesión; TTL corto.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>get_music_charts(source, region, period)</code></td>
+<td style="text-align: left;">Retorna chart si endpoint/metodología/licencia corresponden.</td>
+<td style="text-align: left;">Fuente oficial con timestamp.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>create_playlist(track_ids, name)</code></td>
+<td style="text-align: left;">Crea borrador interno, no ejecuta export.</td>
+<td style="text-align: left;">Ranking propio.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>export_playlist(provider, ids, consent)</code></td>
+<td style="text-align: left;">OAuth/scope y confirmación antes de escribir.</td>
+<td style="text-align: left;">API oficial del proveedor, sólo si el uso está permitido.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>explain_recommendation(track_id)</code></td>
+<td style="text-align: left;">Devuelve contribuciones y señales ausentes.</td>
+<td style="text-align: left;">Scores y metadata, no prosa alucinada.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="datos-apis-licencias-y-restricciones" class="level2">
+<h2 class="anchored" data-anchor-id="datos-apis-licencias-y-restricciones">9. Datos, APIs, licencias y restricciones</h2>
+<p>Revisión documental realizada <strong>1 de diciembre de 2026</strong>. Los términos pueden cambiar; validar de nuevo antes de desplegar. La licencia de aplicación y la licencia de cada grabación, letra, arte y metadato son preguntas distintas.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Fuente</th>
+<th style="text-align: left;">Datos disponibles</th>
+<th style="text-align: left;">Método de acceso</th>
+<th style="text-align: left;">Licencia / restricciones</th>
+<th style="text-align: left;">Costos</th>
+<th style="text-align: left;">Viabilidad MVP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Spotify Web API</td>
+<td style="text-align: left;">Búsqueda/metadatos, biblioteca y playlists según endpoint/scope; no Recommendations/Audio Features/Audio Analysis para nuevos casos de uso tras cambio de 2024 <span class="citation" data-cites="spotifyWebApi spotifyChanges">(<a href="#ref-spotifyWebApi" role="doc-biblioref">Spotify for Developers, s.&nbsp;f.-g</a>, <a href="#ref-spotifyChanges" role="doc-biblioref">2024</a>)</span>.</td>
+<td style="text-align: left;">OAuth 2.0; Premium del owner, máximo cinco usuarios en allowlist y un Client ID por desarrollador. Endpoint set reducido para Client IDs nuevos; el recorte a apps existentes fue pospuesto <span class="citation" data-cites="spotifyQuotaMode spotifyDevAccess">(<a href="#ref-spotifyQuotaMode" role="doc-biblioref">Spotify for Developers, s.&nbsp;f.-e</a>, <a href="#ref-spotifyDevAccess" role="doc-biblioref">2026</a>)</span>.</td>
+<td style="text-align: left;">Policy restringe análisis de Spotify Content/Service, perfilado con datos de Spotify y uso como input de IA/ML. Un enlace/playlist transfer no da permiso general para el motor <span class="citation" data-cites="spotifyPolicy">(<a href="#ref-spotifyPolicy" role="doc-biblioref">Spotify for Developers, s.&nbsp;f.-f</a>)</span>.</td>
+<td style="text-align: left;">No hay precio API público citado; no presupuestar como gratuita.</td>
+<td style="text-align: left;"><strong>No</strong> como fuente del motor. Exportación sólo condicional a elegibilidad, aprobación, scopes y prueba real.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Spotify Web Playback SDK / Embeds</td>
+<td style="text-align: left;">Player integrado o embed/enlace oficial.</td>
+<td style="text-align: left;">SDK y OAuth con usuario; Embed oficial.</td>
+<td style="text-align: left;">SDK requiere Spotify Premium; política no comercial para streaming app y restricciones de uso/voz/mezcla <span class="citation" data-cites="spotifyPlayback spotifyPolicy">(<a href="#ref-spotifyPlayback" role="doc-biblioref">Spotify for Developers, s.&nbsp;f.-b</a>, <a href="#ref-spotifyPolicy" role="doc-biblioref">s.&nbsp;f.-f</a>)</span>.</td>
+<td style="text-align: left;">Suscripción Premium del usuario no es presupuesto de API; precio local depende de país/plan.</td>
+<td style="text-align: left;">Player futuro; no MVP ni audio analizable.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">YouTube Data API v3</td>
+<td style="text-align: left;">Metadata de video y <code>videos.list chart=mostPopular</code> por región/categoría; <strong>no garantiza</strong> “top 10 mundial de canciones semanal” <span class="citation" data-cites="youtubeVideos">(<a href="#ref-youtubeVideos" role="doc-biblioref">Google for Developers, s.&nbsp;f.-d</a>)</span>. Puede crear playlist y añadir videos con OAuth; cada inserción tiene un costo de cuota documentado de 50 unidades <span class="citation" data-cites="youtubePlaylistCreate youtubePlaylistAdd">(<a href="#ref-youtubePlaylistCreate" role="doc-biblioref">Google for Developers, s.&nbsp;f.-c</a>, <a href="#ref-youtubePlaylistAdd" role="doc-biblioref">s.&nbsp;f.-b</a>)</span>.</td>
+<td style="text-align: left;">API key para datos públicos; OAuth obligatorio para escritura y datos privados. Cuota diaria consultable en Cloud Console; <code>search.list</code> tiene bucket de 100 requests/día por proyecto en la página revisada <span class="citation" data-cites="youtubeQuota youtubeAuth">(<a href="#ref-youtubeQuota" role="doc-biblioref">Google for Developers, s.&nbsp;f.-g</a>, <a href="#ref-youtubeAuth" role="doc-biblioref">s.&nbsp;f.-a</a>)</span>.</td>
+<td style="text-align: left;">API Terms/Policies limitan almacenamiento de API Data, no descargar/extraer audio/video, no background player y no manipular player <span class="citation" data-cites="youtubeTerms youtubePolicy">(<a href="#ref-youtubeTerms" role="doc-biblioref">Google for Developers, s.&nbsp;f.-f</a>, <a href="#ref-youtubePolicy" role="doc-biblioref">s.&nbsp;f.-e</a>)</span>. La API administra videos en playlists, no catálogo abstracto de canciones.</td>
+<td style="text-align: left;">No se fija costo monetario; cuotas documentadas sujetas a cambios.</td>
+<td style="text-align: left;">Exportación potencial a playlist de videos si el mapping está autorizado y el usuario consiente; no es reproductor universal ni base para audio features o chart musical global.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">YouTube IFrame Player API</td>
+<td style="text-align: left;">Inserta un reproductor oficial controlable en iframe <span class="citation" data-cites="youtubeIframe">(<a href="#ref-youtubeIframe" role="doc-biblioref">Google for Developers, s.&nbsp;f.-h</a>)</span>.</td>
+<td style="text-align: left;">JavaScript API oficial.</td>
+<td style="text-align: left;">Video debe estar disponible/embeddable; player visible y controles/reglas intactos; no extraer audio ni background playback <span class="citation" data-cites="youtubePolicy">(<a href="#ref-youtubePolicy" role="doc-biblioref">Google for Developers, s.&nbsp;f.-e</a>)</span>.</td>
+<td style="text-align: left;">Cuota de Data API no equivale a costo del player; sujeto a términos.</td>
+<td style="text-align: left;">Futura opción de reproducción, con consent/privacidad; no se usa en demo.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Spotify playlist endpoints</td>
+<td style="text-align: left;">Crear playlist y añadir Spotify URIs por OAuth.</td>
+<td style="text-align: left;"><code>POST /me/playlists</code>, <code>POST /playlists/{id}/items</code>; scopes <code>playlist-modify-public</code> o <code>playlist-modify-private</code> <span class="citation" data-cites="spotifyCreatePlaylist spotifyAddItems">(<a href="#ref-spotifyCreatePlaylist" role="doc-biblioref">Spotify for Developers, s.&nbsp;f.-c</a>, <a href="#ref-spotifyAddItems" role="doc-biblioref">s.&nbsp;f.-a</a>)</span>.</td>
+<td style="text-align: left;">Se requiere autorización explícita y política aplicable. Ver bloqueador arriba; “endpoint existe” no significa que el producto pueda usar cualquier Spotify Data para ranking.</td>
+<td style="text-align: left;">Coste monetario no publicado aquí.</td>
+<td style="text-align: left;">Condicional; alternativa de contingencia = playlist local exportable.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Musixmatch</td>
+<td style="text-align: left;">Catálogo de letras licenciadas, endpoints y metadata según contrato/API <span class="citation" data-cites="musixmatchApi">(<a href="#ref-musixmatchApi" role="doc-biblioref">Musixmatch, s.&nbsp;f.</a>)</span>.</td>
+<td style="text-align: left;">API key/partner o acuerdo comercial.</td>
+<td style="text-align: left;">Términos/API plan determinan mostrar, guardar, analizar, derivar embeddings y uso de IA; solicitar alcance/licencia por escrito. No se verificó precio público vigente.</td>
+<td style="text-align: left;">Presupuesto requiere cotización; no asumir gratuito.</td>
+<td style="text-align: left;">No MVP hasta autorización y precio.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LRCLIB</td>
+<td style="text-align: left;">Letras simples/sincronizadas y búsqueda API documentada <span class="citation" data-cites="lrclibDocs">(<a href="#ref-lrclibDocs" role="doc-biblioref">LRCLIB, s.&nbsp;f.</a>)</span>.</td>
+<td style="text-align: left;">API comunitaria pública documentada.</td>
+<td style="text-align: left;">La documentación consultada no concede licencia general de copyright sobre letra ni autoriza modelado/retención. Acceso técnico ≠ autorización.</td>
+<td style="text-align: left;">No hay precio por uso declarado en docs consultadas; disponibilidad/operación no garantizada.</td>
+<td style="text-align: left;">Sólo prueba aislada si legalidad/uso del dataset quedan despejados; no estrategia principal.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">JamendoLyrics</td>
+<td style="text-align: left;">Letras y anotaciones asociadas a catálogo Jamendo, datasets académicos/benchmark.</td>
+<td style="text-align: left;">Descargar dataset definido en repositorio/corpus <span class="citation" data-cites="jamendoLyrics">(<a href="#ref-jamendoLyrics" role="doc-biblioref">JamendoLyrics Dataset, s.&nbsp;f.</a>)</span>.</td>
+<td style="text-align: left;">Revisar licencia por versión, fila/track y uso; no se toma corpus completo como libre para redistribuir/comercializar.</td>
+<td style="text-align: left;">No se verificó fee para uso académico específico.</td>
+<td style="text-align: left;">Alternativa experimental sólo con licencia por obra y scope académico documentado.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">MTG-Jamendo</td>
+<td style="text-align: left;">&gt;55k pistas, metadata y etiquetas de género/instrumento/mood; grabaciones bajo licencias CC individuales <span class="citation" data-cites="mtgJamendo">(<a href="#ref-mtgJamendo" role="doc-biblioref">Music Technology Group, Universitat Pompeu Fabra, s.&nbsp;f.-b</a>)</span>.</td>
+<td style="text-align: left;">Dataset académico/repositorio; algunas rutas requieren descargar pistas con licencia.</td>
+<td style="text-align: left;">Metadata CC BY-NC-SA 4.0; audio con licencia Creative Commons por pista; dataset para uso no comercial/investigación académica, otro uso requiere autorización previa <span class="citation" data-cites="mtgJamendo">(<a href="#ref-mtgJamendo" role="doc-biblioref">Music Technology Group, Universitat Pompeu Fabra, s.&nbsp;f.-b</a>)</span>.</td>
+<td style="text-align: left;">No hay coste de licencia indicado para el uso académico cubierto; cómputo local depende del hardware.</td>
+<td style="text-align: left;"><strong>Estrategia académica principal</strong>, tras revisar licencia de cada archivo/metadata y usar sólo finalidad académica.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Million Song Dataset</td>
+<td style="text-align: left;">Features y metadata de un millón de tracks; no contiene audio <span class="citation" data-cites="millionSong">(<a href="#ref-millionSong" role="doc-biblioref">The Million Song Dataset, s.&nbsp;f.</a>)</span>.</td>
+<td style="text-align: left;">Descarga de features y datasets asociados.</td>
+<td style="text-align: left;">El sitio describe la colección; algunos complementos tienen términos aparte. API de origen/recursos vinculados pueden estar discontinuados; validar frescura y metadata.</td>
+<td style="text-align: left;">Datos se ofrecen para investigación; cómputo/hosting variables.</td>
+<td style="text-align: left;">Buena alternativa sin audio descargable para validar ranking con datos ya extraídos; examinar límites de redistribución/fuente.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Free Music Archive (FMA)</td>
+<td style="text-align: left;">Dataset y audio/metadata para investigación MIR <span class="citation" data-cites="fmaPaper fmaTerms">(<a href="#ref-fmaPaper" role="doc-biblioref">Defferrard et&nbsp;al. 2017</a>; <a href="#ref-fmaTerms" role="doc-biblioref">Free Music Archive, s.&nbsp;f.-b</a>)</span>.</td>
+<td style="text-align: left;">Descarga del dataset/FMA, luego filtrar license por pista.</td>
+<td style="text-align: left;">Las obras están bajo varias licencias CC, dominio público o licencia custom; verificar canción y atribución antes de uso <span class="citation" data-cites="fmaTerms fmaGuide">(<a href="#ref-fmaTerms" role="doc-biblioref">Free Music Archive, s.&nbsp;f.-b</a>, <a href="#ref-fmaGuide" role="doc-biblioref">s.&nbsp;f.-a</a>)</span>.</td>
+<td style="text-align: left;">No cotización común; coste computacional local.</td>
+<td style="text-align: left;">Alternativa de audio autorizado a escala controlada, con inventario de licencias.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Catálogo interno pequeño</td>
+<td style="text-align: left;">Metadata aportada/creada por equipo, IDs, features derivados de audio bajo licencia.</td>
+<td style="text-align: left;">CSV/SQLite local y manual de provenance.</td>
+<td style="text-align: left;">Contratos/consentimiento/licencia por cada asset; evitar material comercial sin autorización.</td>
+<td style="text-align: left;">Escenario base puede usar equipos disponibles y herramientas open-source; sin desembolso API planificado.</td>
+<td style="text-align: left;"><strong>Fallback robusto</strong> si API comercial/letras no son viables: 50–200 tracks CC revisados; el número es objetivo de alcance, no dataset ya obtenido.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Estrategia recomendada:</strong> construir un catálogo reproducible sobre MTG-Jamendo o FMA con licencia por pista, o un subconjunto del Million Song Dataset para features/metadata si no se necesita procesar audio. Registrar URI/ID de fuente, título, artista, ISRC cuando esté disponible, licencia, URL/fecha de obtención y checksum. El ISRC sirve como clave de grabación cuando presente; de lo contrario, normalizar artista+título+álbum/año, conservar alias y marcar matching ambiguo para revisión manual. No asumir que metadatos o portadas se pueden redistribuir.</p>
+<p><strong>Contingencia:</strong> si Spotify restringe uso/exportación o el proveedor de letras no concede análisis, el MVP conserva catálogo académico CC + características locales permitidas, trabaja sin letra o con un pequeño corpus académicamente licenciado, no integra autenticación comercial y exporta una lista local de IDs/títulos/atribución. Se anuncia explícitamente que chart global/reproducción externa no están cubiertos.</p>
+</section>
+<section id="arquitectura-tecnológica" class="level2">
+<h2 class="anchored" data-anchor-id="arquitectura-tecnológica">10. Arquitectura tecnológica</h2>
+<section id="arquitectura-general" class="level3">
+<h3 class="anchored" data-anchor-id="arquitectura-general">Arquitectura general</h3>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  U[Persona usuaria] --&gt; W[React web adaptable]
+  W --&gt; API[FastAPI · API de producto]
+  API --&gt; ORCH[Servicio de recomendación]
+  ORCH --&gt; CAT[(PostgreSQL · catálogo y provenance)]
+  ORCH --&gt; VEC[(Índice vectorial opcional)]
+  ORCH --&gt; PROF[(Perfil y feedback propio)]
+  API --&gt; LLM[OpenRouter · opcional, solo intención]
+  LLM --&gt; TOOLS[Herramientas allowlist]
+  TOOLS --&gt; ORCH
+  API --&gt; OAUTH[Adaptadores OAuth aislados]
+  OAUTH --&gt; EXT[APIs oficiales · solo funciones permitidas]
+  CAT --&gt; BATCH[Job offline de features autorizadas]
+  BATCH --&gt; CAT
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><strong>Elección para producto después del curso:</strong> React para UI reutilizable web/móvil vía API, FastAPI para contratos tipados y módulos Python de MIR, PostgreSQL para catálogo/provenance/perfil y almacenamiento de vectores inicialmente con <code>pgvector</code> o NumPy. SQLite es suficiente para MVP local/single-user; PostgreSQL se elige si despliegue multiusuario forma parte del entregable. Qdrant sólo cuando tamaño/latencia/filtros del índice vectorial justifiquen una base separada. Dockerfile propio y Compose por requisito de curso. OpenRouter es proveedor opcional del LLM; nunca se envían letras protegidas o credenciales sin autorización y revisión del proveedor. LangChain es opcional, no un requisito del prototipo. Hugging Face sirve para cargar embeddings bajo licencia de pesos/modelo revisada. MLflow no aporta valor inicial sin comparar runs de modelos; añadirlo sólo en fase de experimentos repetibles.</p>
+<p>No se necesita Kubernetes, cloud-managed vector DB ni microservicios para el MVP. Mantener adaptadores externos detrás de interfaces para que una futura app móvil use la misma API de recomendación.</p>
+</section>
+<section id="flujo-de-recomendación" class="level3">
+<h3 class="anchored" data-anchor-id="flujo-de-recomendación">Flujo de recomendación</h3>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TD
+  Q[Consulta en lenguaje natural] --&gt; INT[Clasificar intención y filtros]
+  INT --&gt; AUTH{¿Fuente y uso autorizados?}
+  AUTH -- no --&gt; LIMIT[Explicar limitación / pedir otra ruta]
+  AUTH -- sí --&gt; CAND[Recuperar candidatos de catálogo]
+  CAND --&gt; MOD[Obtener modalidades disponibles]
+  MOD --&gt; NORM[Normalizar scores por modalidad]
+  NORM --&gt; MIX[Aplicar pesos elegidos + contexto de sesión]
+  MIX --&gt; DIV[Re-ranking de diversidad opcional]
+  DIV --&gt; EXPL[Generar explicación desde contribuciones]
+  EXPL --&gt; USER[Mostrar ranking editable]
+  USER --&gt; FB[Feedback sonido / letra / ambos]
+  FB --&gt; PROFILE[Actualizar perfil histórico solo por acción explícita]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="integración-externa" class="level3">
+<h3 class="anchored" data-anchor-id="integración-externa">Integración externa</h3>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  M[Music DNA] --&gt;|IDs de pista + consentimiento| GATE[Adaptador aislado]
+  GATE --&gt; CHECK{Scope, política, uso y permiso vigentes?}
+  CHECK -- no --&gt; LOCAL[Exportar lista local / abrir enlace]
+  CHECK -- sí --&gt; OAUTH[OAuth oficial · scopes mínimos]
+  OAUTH --&gt; SP[Spotify playlist API, sujeto a revisión]
+  M -. No analizar datos de Spotify .-&gt; SP
+  M -. No descargar, separar ni almacenar audio .-&gt; YT[YouTube]
+  M --&gt;|Abrir player oficial visible| YT
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="histórico-vs-contexto-de-sesión" class="level3">
+<h3 class="anchored" data-anchor-id="histórico-vs-contexto-de-sesión">Histórico vs contexto de sesión</h3>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TB
+  SEEDS[Semillas y feedback explícito autorizado] --&gt; HIST[Perfil histórico persistente y editable]
+  HIST --&gt; RANK[Motor de ranking]
+  SESSION[Preferencia declarada ahora] --&gt; TEMP[Estado de sesión con expiración]
+  TEMP --&gt; RANK
+  RANK --&gt; OUT[Recomendaciones explicables]
+  OUT --&gt;|feedback explícito y guardar| HIST
+  OUT --&gt;|fin de sesión / limpiar| END[Borrar contexto temporal]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="viabilidad-complejidad-y-costos" class="level2">
+<h2 class="anchored" data-anchor-id="viabilidad-complejidad-y-costos">11. Viabilidad, complejidad y costos</h2>
+<p>Las estimaciones son para un equipo de <strong>dos personas</strong>, siete jornadas y un entregable académico, no una aplicación pública robusta. Complejidad relativa: baja/media/alta. El costo en efectivo no puede cotizarse sin país, proveedor, uso, límites, facturación y aprobación; no se inventan precios de APIs.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Funcionalidad</th>
+<th style="text-align: left;">Complejidad</th>
+<th style="text-align: left;">Dependencias/datos</th>
+<th style="text-align: left;">Riesgo licencias</th>
+<th style="text-align: right;">Tiempo del equipo (persona-días)</th>
+<th style="text-align: left;">Costo y prioridad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Catálogo autorizado y metadata</td>
+<td style="text-align: left;">Media</td>
+<td style="text-align: left;">Dataset con license audit y matching</td>
+<td style="text-align: left;">Medio; licencia por obra</td>
+<td style="text-align: right;">1–2</td>
+<td style="text-align: left;">Prioridad P0. Sin tarifa API si dataset académico cubre uso; almacenamiento local/equipo existente supuesto.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chat de recomendaciones (intent → ranking)</td>
+<td style="text-align: left;">Media</td>
+<td style="text-align: left;">Catálogo, reglas o LLM opcional</td>
+<td style="text-align: left;">Bajo sin datos de plataforma; medio si se manda contenido a tercero</td>
+<td style="text-align: right;">1–2</td>
+<td style="text-align: left;">P0. Parser determinista evita costo LLM. Si OpenRouter se usa, costo depende de modelo/tokens; requiere presupuesto y secreto protegido.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Similaridad y explicación</td>
+<td style="text-align: left;">Media</td>
+<td style="text-align: left;">Vector de features autorizado</td>
+<td style="text-align: left;">Bajo/medio según fuente</td>
+<td style="text-align: right;">1–2</td>
+<td style="text-align: left;">P0. CPU local y open-source asumidos; rendimiento por medir.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Discovery Mixer</td>
+<td style="text-align: left;">Baja/media</td>
+<td style="text-align: left;">Scores por modalidad</td>
+<td style="text-align: left;">Bajo</td>
+<td style="text-align: right;">0.5–1</td>
+<td style="text-align: left;">P0; reproducible localmente.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Perfil histórico + feedback y contexto</td>
+<td style="text-align: left;">Media</td>
+<td style="text-align: left;">Persistencia / consentimiento</td>
+<td style="text-align: left;">Medio por datos personales</td>
+<td style="text-align: right;">1–2</td>
+<td style="text-align: left;">P0 acotado; no crear login ni importar historial. SQLite.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Playlists locales</td>
+<td style="text-align: left;">Baja</td>
+<td style="text-align: left;">IDs/títulos de catálogo</td>
+<td style="text-align: left;">Bajo</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: left;">P1; archivo local, atribución y licencias.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Playlist Spotify real</td>
+<td style="text-align: left;">Media</td>
+<td style="text-align: left;">OAuth, scopes, app aprobada, políticas actuales</td>
+<td style="text-align: left;">Alto/condicionado</td>
+<td style="text-align: right;">1–3 adicional + espera de acceso</td>
+<td style="text-align: left;">P2; no depender en cronograma. Precio monetario API no verificado; confirmar elegibilidad.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Letras multilingües</td>
+<td style="text-align: left;">Alta</td>
+<td style="text-align: left;">Corpus/licencia, idioma, embeddings, evaluación</td>
+<td style="text-align: left;">Alto</td>
+<td style="text-align: right;">2–5+ de PoC</td>
+<td style="text-align: left;">Fuera de MVP; Musixmatch cotización y derechos no verificados; alternativa JamendoLyrics sujeta a términos por pista.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Análisis audio profundo/CLAP</td>
+<td style="text-align: left;">Alta</td>
+<td style="text-align: left;">Audio licenciado, modelo/pesos, hardware</td>
+<td style="text-align: left;">Medio/alto</td>
+<td style="text-align: right;">2–5+ de PoC</td>
+<td style="text-align: left;">P2; CPU/GPU y tiempo dependen de volumen; no coste fijo sin benchmark.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">YouTube/Spotify player</td>
+<td style="text-align: left;">Media/alta</td>
+<td style="text-align: left;">Embeds/API, cuenta, políticas y UX</td>
+<td style="text-align: left;">Alto/condicionado</td>
+<td style="text-align: right;">1–3 adicional</td>
+<td style="text-align: left;">Futuro; Spotify SDK Premium y restricciones, YouTube player oficial visible.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Voz / móvil / coche</td>
+<td style="text-align: left;">Alta</td>
+<td style="text-align: left;">STT/TTS, app, safety, permisos</td>
+<td style="text-align: left;">Alto</td>
+<td style="text-align: right;">Fuera del sprint</td>
+<td style="text-align: left;">Roadmap; no estimar costo hasta proveedor/seguridad.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Supuesto mínimo de costos del MVP:</strong> equipo/hardware ya disponible; librerías open-source; dataset académico cubriendo uso no comercial; ejecución local; sin alojamiento, API comercial, LLM remoto o licencias comerciales. Bajo esos supuestos el gasto incremental planeado puede ser <strong>cero</strong>, pero no incluye electricidad, tiempo del equipo ni costos de licencias fuera del permiso académico. El escenario de despliegue no es presupuestable todavía: cotizar hosting, almacenamiento, proveedor LLM y licencias antes de solicitar inversión. No se garantiza que el acceso gratuito o cuota de API siga disponible.</p>
+</section>
+<section id="riesgos-y-limitaciones" class="level2">
+<h2 class="anchored" data-anchor-id="riesgos-y-limitaciones">12. Riesgos y limitaciones</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Riesgo</th>
+<th style="text-align: left;">Impacto</th>
+<th style="text-align: left;">Mitigación / gate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Spotify bloquea el caso de uso de análisis/IA y endpoints de features/recommendations</td>
+<td style="text-align: left;">Falta fuente comercial clave</td>
+<td style="text-align: left;">No usar Spotify como corpus; documentar autorización escrita; fallback catálogo académico.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Derechos de letras y embeddings derivados</td>
+<td style="text-align: left;">Riesgo de infracción y retiro</td>
+<td style="text-align: left;">Obtener licencia que cubra retrieval, análisis, almacenamiento/derivados y uso de proveedores; sin ella, modo lyric-off.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cobertura desigual por idioma/género/era</td>
+<td style="text-align: left;">Ranking sesgado al catálogo disponible</td>
+<td style="text-align: left;">Informar cobertura; mostrar ausencias; muestreo estratificado y evaluación humana.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Embeddings simplifican significado de letras</td>
+<td style="text-align: left;">Recomendaciones temáticas incorrectas</td>
+<td style="text-align: left;">Umbral/abstención, revisión de ejemplos, explicación de evidencia; no mostrar extractos de letra.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Características acústicas no equivalen a percepción humana</td>
+<td style="text-align: left;">“Energía” o complejidad mal etiquetadas</td>
+<td style="text-align: left;">Usar vocabulario aproximado, calibración por dataset y controles editables.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Contexto tomado como estado psicológico</td>
+<td style="text-align: left;">Daño de confianza y perfil sensible</td>
+<td style="text-align: left;">Sólo entrada declarada, temporal, revocable; no inferir salud/ideología ni entrenar sobre emociones.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sesgo de popularidad y repetición</td>
+<td style="text-align: left;">Descubrimiento estrecho</td>
+<td style="text-align: left;">Medir diversidad, artistas nuevos y exposición; MMR configurable y revisión.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Catálogo/fuzzy match incorrecto</td>
+<td style="text-align: left;">Explicación de canción equivocada</td>
+<td style="text-align: left;">ISRC cuando exista; normalización, score de matching, provenance y validación manual.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Datos externos cambian o pierden cuota</td>
+<td style="text-align: left;">Servicio inestable</td>
+<td style="text-align: left;">Adaptadores, caché sólo permitida, fallback local; revisar cambios/terms y fecha de consulta.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LLM alucina catálogo/causalidad</td>
+<td style="text-align: left;">Respuesta engañosa</td>
+<td style="text-align: left;">Herramientas con allowlist; validar IDs; generación basada en salidas estructuradas; respuesta “sin datos”.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="mvp-cronograma-y-evaluación-experimental" class="level2">
+<h2 class="anchored" data-anchor-id="mvp-cronograma-y-evaluación-experimental">13. MVP, cronograma y evaluación experimental</h2>
+<section id="plan-de-siete-días-para-dos-integrantes" class="level3">
+<h3 class="anchored" data-anchor-id="plan-de-siete-días-para-dos-integrantes">Plan de siete días para dos integrantes</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Día</th>
+<th style="text-align: left;">Integrante A · datos/modelo</th>
+<th style="text-align: left;">Integrante B · producto/integración</th>
+<th style="text-align: left;">Salida verificable</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Seleccionar corpus académico y revisar licencia de metadata/audio; definir provenance y 50–200 pistas objetivo.</td>
+<td style="text-align: left;">Delimitar usuarios/tareas, diseño de UI y API; configurar repo público/README y <code>.env.example</code> sin secretos.</td>
+<td style="text-align: left;">Gate legal y CSV inventario; si falla, cambiar a features del MSD o catálogo sintético sólo para UI.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Ingerir metadata autorizada; normalizar artistas/títulos/ISRC y medir cobertura.</td>
+<td style="text-align: left;">FastAPI mínimo, React UI estática con chat/parser, sliders y perfiles separados.</td>
+<td style="text-align: left;">Endpoint <code>GET /tracks</code>, esquema de datos, interfaz inicial.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">Extraer o adaptar features acústicas autorizadas; guardar vectores/metadata.</td>
+<td style="text-align: left;">Conectar motor de búsqueda; ranking coseno/distancias y estado de sesión.</td>
+<td style="text-align: left;">Búsqueda por semilla y consulta, prueba reproducible.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">Revisar score, ausencias y calibración sencilla; construir explicaciones de contribuciones.</td>
+<td style="text-align: left;">Discovery Mixer, feedback diferenciado y UI de cards explicables.</td>
+<td style="text-align: left;">Sliders cambian orden con fixtures/catálogo, explicación vinculada a features disponibles.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">Evaluar ejemplos por modalidad y preparar casos de prueba etiquetados por humanos.</td>
+<td style="text-align: left;">Perfil histórico editable, contexto temporal, lista de playlist interna.</td>
+<td style="text-align: left;">Contexto no persiste; feedback actualiza únicamente con acción explícita.</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">Ejecutar evaluación offline/humana viable; redactar limitaciones.</td>
+<td style="text-align: left;">Dockerfile propio, Docker Compose, variables env protegidas, README e instrucciones. Probar OAuth solo si permiso y tiempo.</td>
+<td style="text-align: left;">App levanta de forma reproducible; export local de playlist funciona.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: left;">Consolidar tabla de resultados reales, sin inventar valores; corregir sesgos evidentes.</td>
+<td style="text-align: left;">Prueba end-to-end, capturas/demo, documentación, repo público y presentación.</td>
+<td style="text-align: left;">Criterios aceptación revisados; demo funciona con fallback sin APIs comerciales.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Requisitos del curso para el producto final:</strong> repositorio público; README con setup/licencias/fuentes; FastAPI; Dockerfile propio; Docker Compose; secretos sólo en variables de entorno y <code>.env</code> ignorado; <code>.env.example</code> con nombres y placeholders, sin tokens. Estos requisitos se preparan para la fase de implementación, no se crean aquí.</p>
+</section>
+<section id="criterios-de-aceptación-propuestos" class="level3">
+<h3 class="anchored" data-anchor-id="criterios-de-aceptación-propuestos">Criterios de aceptación propuestos</h3>
+<ol type="1">
+<li>Catálogo con 50–200 ítems con ID estable y provenance; cada feature indica fuente, licencia y método.</li>
+<li>Una consulta en lenguaje natural produce intención, filtros y top-5 desde el catálogo; cada item tiene explicación trazable o “dato no disponible”.</li>
+<li>Mover un slider 0→100 modifica score/re-ranking o deja una indicación si la modalidad falta; no se muestra un resultado del LLM como algoritmo.</li>
+<li>Contexto de sesión modifica temporalmente el orden y, al limpiar/cerrar sesión, el perfil histórico queda byte a byte igual (prueba de estado).</li>
+<li>Feedback de sonido/letra/ambos se distingue y sólo cambia perfil persistente tras confirmación explícita.</li>
+<li>Crear playlist interna y exportar CSV/M3U con fuentes/atribuciones aplicables; Spotify/YouTube se marcan como condicionales si no se aprueba OAuth.</li>
+<li>Sitio/API levanta mediante Docker Compose y documenta configuración con <code>.env.example</code>; ningún secreto versionado.</li>
+<li>Sin permisos de proveedor, todos los flujos esenciales funcionan en modo local degradado.</li>
+</ol>
+</section>
+<section id="evaluación-experimental" class="level3">
+<h3 class="anchored" data-anchor-id="evaluación-experimental">Evaluación experimental</h3>
+<p>Comparar con el <strong>mismo split por canción/artista</strong> (evitar fuga de misma pista/versión entre train/test), misma consulta y candidatos:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variante</th>
+<th style="text-align: left;">Señales</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A · acústica</td>
+<td style="text-align: left;">Features acústicas permitidas / audio embedding.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B · semántica</td>
+<td style="text-align: left;">Embedding y tema de letras sólo con licencia; si no se habilita, registrar “no ejecutable”.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C · híbrida</td>
+<td style="text-align: left;">Fusión acústica + letra + metadata con máscara de faltantes.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D · híbrida contextual y controlada</td>
+<td style="text-align: left;">Variante C + contexto declarado + pesos del usuario + re-ranking opcional.</td>
+</tr>
+</tbody>
+</table>
+<p>Usar consultas y relevancia juzgada por personas (p.&nbsp;ej., 2–3 evaluadores con guía, escala 1–5 y acuerdo reportado) para NDCG@K y Precision@K. Recall@K requiere conjunto completo/juicios exhaustivos; sin él no reportarlo como comparable. Diversidad intra-lista, novedad (popularidad de referencia disponible), cobertura de artistas y ratio de artistas no semilla son medibles sólo con catálogo/metadata adecuados. Evaluar explicaciones mediante comprensión/utilidad percibida en tareas; no sustituir con NDCG. Registrar latencia local p50/p95, memoria/model size y llamadas/tokens/costo sólo si efectivamente se usa un proveedor. No publicar números hasta ejecutar protocolo, y sin denominador/corpus/fecha.</p>
+</section>
+</section>
+<section id="escalabilidad-y-roadmap" class="level2">
+<h2 class="anchored" data-anchor-id="escalabilidad-y-roadmap">14. Escalabilidad y roadmap</h2>
+<ol type="1">
+<li><strong>Fase A — concepto académico:</strong> catálogo CC acotado, motor content-based, mixer, perfiles local/contexto y playlist local.</li>
+<li><strong>Fase B — evaluación:</strong> ampliar idiomas, etiquetado humano, estabilidad de explicaciones, diversidad y test de cold start.</li>
+<li><strong>Fase C — catálogo licenciado:</strong> negociar letras/música/metadata; construir ingestión con provenance, derechos de transformación y retención. Ampliación de catálogo sólo tras contrato.</li>
+<li><strong>Fase D — integraciones:</strong> OAuth separado por proveedor, scopes mínimos, permisos revisados, play/export oficial y fallback siempre visible.</li>
+<li><strong>Fase E — personalización longitudinal:</strong> consentimiento, editar/eliminar perfil, feedback por modalidad, controles de retención y medidas contra feedback accidental.</li>
+<li><strong>Fase F — voz y móvil:</strong> app web instalable/móvil, voz opt-in y manos libres; revisión específica de políticas de plataforma, privacidad y seguridad vial. Nunca proponer control por voz de Spotify contra Developer Policy.</li>
+<li><strong>Fase G — viabilidad comercial:</strong> validar disposición de pago y costo de catálogos, licencia de letras, inferencia, almacenamiento y soporte; producto independiente de acuerdos aún no concedidos.</li>
+</ol>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">15. Referencias</h2>
+<p>La fecha de consulta de documentación de API/plataformas de esta propuesta es <strong>1 de diciembre de 2026</strong>. La biblioteca bibliográfica del proyecto registra referencias científicas, documentación primaria, licencias de datasets y fuentes comerciales citadas.</p>
+
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Referencias</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-explainableMusic" class="csl-entry" role="listitem">
+Afchar, Darius, Alessandro B. Melchiorre, Markus Schedl, Romain Hennequin, Elena V. Epure, y Manuel Moussallam. 2022. <span>«Explainability in Music Recommender Systems»</span>. <em>AI Magazine</em> 43 (2): 190-208. <a href="https://doi.org/10.1002/aaai.12056">https://doi.org/10.1002/aaai.12056</a>.
+</div>
+<div id="ref-carbonellMMR" class="csl-entry" role="listitem">
+Carbonell, Jaime, y Jade Goldstein. 1998. <span>«The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries»</span>. <em>Proceedings of the 21st Annual International ACM SIGIR Conference on Research and Development in Information Retrieval</em>, 335-36. <a href="https://doi.org/10.1145/290941.291025">https://doi.org/10.1145/290941.291025</a>.
+</div>
+<div id="ref-bgeM3" class="csl-entry" role="listitem">
+Chen, Jianlv, Shitao Xiao, Peitian Zhang, Kun Luo, Defu Lian, y Zheng Liu. 2024. <em>BGE M3-Embedding: Multi-Lingual, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation</em>. <a href="https://arxiv.org/abs/2402.03216">https://arxiv.org/abs/2402.03216</a>.
+</div>
+<div id="ref-cyaniteDocs" class="csl-entry" role="listitem">
+Cyanite. s.&nbsp;f. <span>«Cyanite REST API Documentation»</span>. Accedido 1 de diciembre de 2026. <a href="https://docs.cyanite.ai/">https://docs.cyanite.ai/</a>.
+</div>
+<div id="ref-fmaPaper" class="csl-entry" role="listitem">
+Defferrard, Michaël, Kirell Benzi, Pierre Vandergheynst, y Xavier Bresson. 2017. <span>«FMA: A Dataset for Music Analysis»</span>. <em>Proceedings of the 18th International Society for Music Information Retrieval Conference</em>. <a href="https://arxiv.org/abs/1612.01840">https://arxiv.org/abs/1612.01840</a>.
+</div>
+<div id="ref-contentDrivenSurvey" class="csl-entry" role="listitem">
+Deldjoo, Yashar, Markus Schedl, y Peter Knees. 2021. <span>«Content-Driven Music Recommendation: Evolution, State of the Art, and Challenges»</span>. <a href="https://arxiv.org/abs/2107.11803">https://arxiv.org/abs/2107.11803</a>.
+</div>
+<div id="ref-clapPaper" class="csl-entry" role="listitem">
+Elizalde, Benjamin, Soham Deshmukh, Mahmoud Al Ismail, y Huaming Wang. 2022. <em>CLAP: Learning Audio Concepts From Natural Language Supervision</em>. <a href="https://arxiv.org/abs/2206.04769">https://arxiv.org/abs/2206.04769</a>.
+</div>
+<div id="ref-fmaGuide" class="csl-entry" role="listitem">
+Free Music Archive. s.&nbsp;f.-a. <span>«License Guide»</span>. Accedido 1 de diciembre de 2026. <a href="https://freemusicarchive.org/License_Guide">https://freemusicarchive.org/License_Guide</a>.
+</div>
+<div id="ref-fmaTerms" class="csl-entry" role="listitem">
+Free Music Archive. s.&nbsp;f.-b. <span>«Terms of Use»</span>. Accedido 1 de diciembre de 2026. <a href="https://freemusicarchive.org/terms_of_use">https://freemusicarchive.org/terms_of_use</a>.
+</div>
+<div id="ref-youtubeAuth" class="csl-entry" role="listitem">
+Google for Developers. s.&nbsp;f.-a. <span>«Implement Authorization, YouTube Data API»</span>. Accedido 1 de diciembre de 2026. <a href="https://developers.google.com/youtube/data/guides/authentication">https://developers.google.com/youtube/data/guides/authentication</a>.
+</div>
+<div id="ref-youtubePlaylistAdd" class="csl-entry" role="listitem">
+Google for Developers. s.&nbsp;f.-b. <span>«PlaylistItems: Insert, YouTube Data API»</span>. Accedido 1 de diciembre de 2026. <a href="https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert">https://developers.google.com/youtube/data/reference/rest/v3/playlistItems/insert</a>.
+</div>
+<div id="ref-youtubePlaylistCreate" class="csl-entry" role="listitem">
+Google for Developers. s.&nbsp;f.-c. <span>«Playlists: Insert, YouTube Data API»</span>. Accedido 1 de diciembre de 2026. <a href="https://developers.google.com/youtube/data/reference/rest/v3/playlists/insert">https://developers.google.com/youtube/data/reference/rest/v3/playlists/insert</a>.
+</div>
+<div id="ref-youtubeVideos" class="csl-entry" role="listitem">
+Google for Developers. s.&nbsp;f.-d. <span>«Videos: List, YouTube Data API»</span>. Accedido 1 de diciembre de 2026. <a href="https://developers.google.com/youtube/data/reference/rest/v3/videos/list">https://developers.google.com/youtube/data/reference/rest/v3/videos/list</a>.
+</div>
+<div id="ref-youtubePolicy" class="csl-entry" role="listitem">
+Google for Developers. s.&nbsp;f.-e. <span>«YouTube API Services Developer Policies»</span>. Accedido 1 de diciembre de 2026. <a href="https://developers.google.com/youtube/terms/developer-policies">https://developers.google.com/youtube/terms/developer-policies</a>.
+</div>
+<div id="ref-youtubeTerms" class="csl-entry" role="listitem">
+Google for Developers. s.&nbsp;f.-f. <span>«YouTube API Services Terms of Service»</span>. Accedido 1 de diciembre de 2026. <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service">https://developers.google.com/youtube/terms/api-services-terms-of-service</a>.
+</div>
+<div id="ref-youtubeQuota" class="csl-entry" role="listitem">
+Google for Developers. s.&nbsp;f.-g. <span>«YouTube Data API Quota and Compliance Audits»</span>. Accedido 1 de diciembre de 2026. <a href="https://developers.google.com/youtube/data/guides/quota_and_compliance_audits">https://developers.google.com/youtube/data/guides/quota_and_compliance_audits</a>.
+</div>
+<div id="ref-youtubeIframe" class="csl-entry" role="listitem">
+Google for Developers. s.&nbsp;f.-h. <span>«YouTube Player API Reference for iframe Embeds»</span>. Accedido 1 de diciembre de 2026. <a href="https://developers.google.com/youtube/iframe_api_reference">https://developers.google.com/youtube/iframe_api_reference</a>.
+</div>
+<div id="ref-jamendoLyrics" class="csl-entry" role="listitem">
+JamendoLyrics Dataset. s.&nbsp;f. <span>«JamendoLyrics Dataset and License Information»</span>. Accedido 1 de diciembre de 2026. <a href="https://huggingface.co/datasets/jamendolyrics/jamendolyrics">https://huggingface.co/datasets/jamendolyrics/jamendolyrics</a>.
+</div>
+<div id="ref-langchainAgents" class="csl-entry" role="listitem">
+LangChain. s.&nbsp;f. <span>«Agents Documentation»</span>. Accedido 1 de diciembre de 2026. <a href="https://docs.langchain.com/oss/python/langchain/agents">https://docs.langchain.com/oss/python/langchain/agents</a>.
+</div>
+<div id="ref-librosaFeatures" class="csl-entry" role="listitem">
+<span class="nocase">librosa developers</span>. s.&nbsp;f. <span>«Feature Extraction API»</span>. Accedido 1 de diciembre de 2026. <a href="https://librosa.org/doc/0.11.0/feature.html">https://librosa.org/doc/0.11.0/feature.html</a>.
+</div>
+<div id="ref-contextMusicReview" class="csl-entry" role="listitem">
+Lozano Murciego, Álvaro, Diego M. Jiménez-Bravo, Adrián Valera Román, Juan F. De Paz Santana, y María N. Moreno-García. 2021. <span>«Context-Aware Recommender Systems in the Music Domain: A Systematic Literature Review»</span>. <em>Electronics</em> 10 (13): 1555. <a href="https://doi.org/10.3390/electronics10131555">https://doi.org/10.3390/electronics10131555</a>.
+</div>
+<div id="ref-lrclibDocs" class="csl-entry" role="listitem">
+LRCLIB. s.&nbsp;f. <span>«LRCLIB API Documentation»</span>. Accedido 1 de diciembre de 2026. <a href="https://lrclib.net/docs">https://lrclib.net/docs</a>.
+</div>
+<div id="ref-umapPaper" class="csl-entry" role="listitem">
+McInnes, Leland, John Healy, y James Melville. 2018. <em>UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction</em>. <a href="https://arxiv.org/abs/1802.03426">https://arxiv.org/abs/1802.03426</a>.
+</div>
+<div id="ref-essentiaModels" class="csl-entry" role="listitem">
+Music Technology Group, Universitat Pompeu Fabra. s.&nbsp;f.-a. <span>«Essentia Pretrained Models»</span>. Accedido 1 de diciembre de 2026. <a href="https://essentia.upf.edu/models.html">https://essentia.upf.edu/models.html</a>.
+</div>
+<div id="ref-mtgJamendo" class="csl-entry" role="listitem">
+Music Technology Group, Universitat Pompeu Fabra. s.&nbsp;f.-b. <span>«MTG-Jamendo Dataset»</span>. Accedido 1 de diciembre de 2026. <a href="https://github.com/MTG/mtg-jamendo-dataset">https://github.com/MTG/mtg-jamendo-dataset</a>.
+</div>
+<div id="ref-musixmatchApi" class="csl-entry" role="listitem">
+Musixmatch. s.&nbsp;f. <span>«Musixmatch API Documentation and Terms»</span>. Accedido 1 de diciembre de 2026. <a href="https://developer.musixmatch.com/">https://developer.musixmatch.com/</a>.
+</div>
+<div id="ref-schedlChallenges" class="csl-entry" role="listitem">
+Schedl, Markus, Hamed Zamani, Ching-Wei Chen, Yashar Deldjoo, y Mehdi Elahi. 2018. <span>«Current Challenges and Visions in Music Recommender Systems Research»</span>. <em>International Journal of Multimedia Information Retrieval</em> 7: 95-116. <a href="https://doi.org/10.1007/s13735-018-0154-2">https://doi.org/10.1007/s13735-018-0154-2</a>.
+</div>
+<div id="ref-sklearnHDBSCAN" class="csl-entry" role="listitem">
+<span class="nocase">scikit-learn developers</span>. s.&nbsp;f. <span>«HDBSCAN Clustering Documentation»</span>. Accedido 1 de diciembre de 2026. <a href="https://scikit-learn.org/stable/modules/generated/sklearn.cluster.HDBSCAN.html">https://scikit-learn.org/stable/modules/generated/sklearn.cluster.HDBSCAN.html</a>.
+</div>
+<div id="ref-sentenceTransformers" class="csl-entry" role="listitem">
+Sentence Transformers. s.&nbsp;f. <span>«Sentence Transformers Documentation»</span>. Accedido 1 de diciembre de 2026. <a href="https://www.sbert.net/">https://www.sbert.net/</a>.
+</div>
+<div id="ref-spotifyAIDJ" class="csl-entry" role="listitem">
+Spotify. 2023. <span>«Spotify Debuts a New AI DJ, Right in Your Pocket»</span>. febrero 22. <a href="https://newsroom.spotify.com/2023-02-22/spotify-debuts-a-new-ai-dj-right-in-your-pocket/">https://newsroom.spotify.com/2023-02-22/spotify-debuts-a-new-ai-dj-right-in-your-pocket/</a>.
+</div>
+<div id="ref-spotifyAIPlaylist" class="csl-entry" role="listitem">
+Spotify. 2024. <span>«AI Playlist Is Rolling Out in Beta in the US, Canada, Ireland, and New Zealand»</span>. septiembre 24. <a href="https://newsroom.spotify.com/2024-09-24/ai-playlist-expanding-usa-canada-ireland-new-zealand/">https://newsroom.spotify.com/2024-09-24/ai-playlist-expanding-usa-canada-ireland-new-zealand/</a>.
+</div>
+<div id="ref-spotifyChanges" class="csl-entry" role="listitem">
+Spotify for Developers. 2024. <span>«Introducing Some Changes to Our Web API»</span>. noviembre 27. <a href="https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api">https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api</a>.
+</div>
+<div id="ref-spotifyDevAccess" class="csl-entry" role="listitem">
+Spotify for Developers. 2026. <span>«Update on Developer Access and Platform Security»</span>. febrero 6. <a href="https://developer.spotify.com/blog/2026-02-06-update-on-developer-access-and-platform-security">https://developer.spotify.com/blog/2026-02-06-update-on-developer-access-and-platform-security</a>.
+</div>
+<div id="ref-spotifyAddItems" class="csl-entry" role="listitem">
+Spotify for Developers. s.&nbsp;f.-a. <span>«Add Items to Playlist: Web API Reference»</span>. Accedido 1 de diciembre de 2026. <a href="https://developer.spotify.com/documentation/web-api/reference/add-items-to-playlist">https://developer.spotify.com/documentation/web-api/reference/add-items-to-playlist</a>.
+</div>
+<div id="ref-spotifyPlayback" class="csl-entry" role="listitem">
+Spotify for Developers. s.&nbsp;f.-b. <span>«Building a Spotify Player Inside a Web App»</span>. Accedido 1 de diciembre de 2026. <a href="https://developer.spotify.com/documentation/web-playback-sdk/howtos/web-app-player">https://developer.spotify.com/documentation/web-playback-sdk/howtos/web-app-player</a>.
+</div>
+<div id="ref-spotifyCreatePlaylist" class="csl-entry" role="listitem">
+Spotify for Developers. s.&nbsp;f.-c. <span>«Create Playlist: Web API Reference»</span>. Accedido 1 de diciembre de 2026. <a href="https://developer.spotify.com/documentation/web-api/reference/create-playlist">https://developer.spotify.com/documentation/web-api/reference/create-playlist</a>.
+</div>
+<div id="ref-spotifyEmbed" class="csl-entry" role="listitem">
+Spotify for Developers. s.&nbsp;f.-d. <span>«Creating an Embed»</span>. Accedido 1 de diciembre de 2026. <a href="https://developer.spotify.com/documentation/embeds/tutorials/creating-an-embed">https://developer.spotify.com/documentation/embeds/tutorials/creating-an-embed</a>.
+</div>
+<div id="ref-spotifyQuotaMode" class="csl-entry" role="listitem">
+Spotify for Developers. s.&nbsp;f.-e. <span>«Quota Modes»</span>. Accedido 1 de diciembre de 2026. <a href="https://developer.spotify.com/documentation/web-api/concepts/quota-modes">https://developer.spotify.com/documentation/web-api/concepts/quota-modes</a>.
+</div>
+<div id="ref-spotifyPolicy" class="csl-entry" role="listitem">
+Spotify for Developers. s.&nbsp;f.-f. <span>«Spotify Developer Policy»</span>. Accedido 1 de diciembre de 2026. <a href="https://developer.spotify.com/policy">https://developer.spotify.com/policy</a>.
+</div>
+<div id="ref-spotifyWebApi" class="csl-entry" role="listitem">
+Spotify for Developers. s.&nbsp;f.-g. <span>«Web API»</span>. Accedido 1 de diciembre de 2026. <a href="https://developer.spotify.com/documentation/web-api">https://developer.spotify.com/documentation/web-api</a>.
+</div>
+<div id="ref-millionSong" class="csl-entry" role="listitem">
+The Million Song Dataset. s.&nbsp;f. <span>«Million Song Dataset: Welcome and Terms»</span>. Accedido 1 de diciembre de 2026. <a href="https://millionsongdataset.com/">https://millionsongdataset.com/</a>.
+</div>
+<div id="ref-multilingualE5" class="csl-entry" role="listitem">
+Wang, Liang, Nan Yang, Xiaolong Huang, Linjun Yang, Rangan Majumder, y Furu Wei. 2024. <em>Multilingual E5 Text Embeddings: A Technical Report</em>. <a href="https://arxiv.org/abs/2402.05672">https://arxiv.org/abs/2402.05672</a>.
+</div>
+<div id="ref-reactPaper" class="csl-entry" role="listitem">
+Yao, Shunyu, Jeffrey Zhao, Dian Yu, et&nbsp;al. 2022. <em>ReAct: Synergizing Reasoning and Acting in Language Models</em>. <a href="https://arxiv.org/abs/2210.03629">https://arxiv.org/abs/2210.03629</a>.
+</div>
+<div id="ref-youtubeAskMusic" class="csl-entry" role="listitem">
+YouTube. 2026. <span>«Made on YouTube Music: Ask Music and New Discovery Features»</span>. octubre 1. <a href="https://blog.youtube/news-and-events/made-on-youtube-music-new-discovery-features/">https://blog.youtube/news-and-events/made-on-youtube-music-new-discovery-features/</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script src="assets/js/prototypes.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>AI Product Lab · Propuestas académicas</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Sitio estático creado con Quarto</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

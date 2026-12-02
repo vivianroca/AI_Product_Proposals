@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Propuesta de asistente conversacional para análisis táctico de fútbol con evidencia estadística, espacial y visual.">
+
+<title>Tactical IQ – AI Product Lab</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-94674a63ab677326c135816a89d2433b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">AI Product Lab</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Buscar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Inicio</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-propuestas" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Propuestas</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-propuestas">    
+        <li>
+    <a class="dropdown-item" href="./music_dna.html">
+ <span class="dropdown-text">Music DNA</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./mindtrace.html">
+ <span class="dropdown-text">MindTrace</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./tactical_iq.html">
+ <span class="dropdown-text">Tactical IQ</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./comparison.html"> 
+<span class="menu-text">Comparativa</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">En esta página</h2>
+   
+  <ul>
+  <li><a href="#resumen-ejecutivo" id="toc-resumen-ejecutivo" class="nav-link active" data-scroll-target="#resumen-ejecutivo">1. Resumen ejecutivo</a></li>
+  <li><a href="#problema-y-oportunidad" id="toc-problema-y-oportunidad" class="nav-link" data-scroll-target="#problema-y-oportunidad">2. Problema y oportunidad</a></li>
+  <li><a href="#público-objetivo-y-propuesta-de-valor" id="toc-público-objetivo-y-propuesta-de-valor" class="nav-link" data-scroll-target="#público-objetivo-y-propuesta-de-valor">3. Público objetivo y propuesta de valor</a></li>
+  <li><a href="#experiencia-del-usuario" id="toc-experiencia-del-usuario" class="nav-link" data-scroll-target="#experiencia-del-usuario">4. Experiencia del usuario</a>
+  <ul class="collapse">
+  <li><a href="#match-explorer-y-tactical-dashboard" id="toc-match-explorer-y-tactical-dashboard" class="nav-link" data-scroll-target="#match-explorer-y-tactical-dashboard">Match Explorer y Tactical Dashboard</a></li>
+  <li><a href="#player-intelligence" id="toc-player-intelligence" class="nav-link" data-scroll-target="#player-intelligence">Player Intelligence</a></li>
+  <li><a href="#tactical-diagnosis-strategy-advisor-y-tactical-chat" id="toc-tactical-diagnosis-strategy-advisor-y-tactical-chat" class="nav-link" data-scroll-target="#tactical-diagnosis-strategy-advisor-y-tactical-chat">Tactical Diagnosis, Strategy Advisor y Tactical Chat</a></li>
+  <li><a href="#tres-niveles-adaptativos-de-datos" id="toc-tres-niveles-adaptativos-de-datos" class="nav-link" data-scroll-target="#tres-niveles-adaptativos-de-datos">Tres niveles adaptativos de datos</a></li>
+  </ul></li>
+  <li><a href="#prototipo-interactivo" id="toc-prototipo-interactivo" class="nav-link" data-scroll-target="#prototipo-interactivo">5. Prototipo interactivo</a></li>
+  <li><a href="#estado-del-arte-y-productos-existentes" id="toc-estado-del-arte-y-productos-existentes" class="nav-link" data-scroll-target="#estado-del-arte-y-productos-existentes">6. Estado del arte y productos existentes</a></li>
+  <li><a href="#innovación-propuesta" id="toc-innovación-propuesta" class="nav-link" data-scroll-target="#innovación-propuesta">7. Innovación propuesta</a></li>
+  <li><a href="#algoritmos-y-fundamentos-científicos" id="toc-algoritmos-y-fundamentos-científicos" class="nav-link" data-scroll-target="#algoritmos-y-fundamentos-científicos">8. Algoritmos y fundamentos científicos</a>
+  <ul class="collapse">
+  <li><a href="#visión-por-computadora" id="toc-visión-por-computadora" class="nav-link" data-scroll-target="#visión-por-computadora">Visión por computadora</a></li>
+  <li><a href="#comprensión-multimodal-de-video" id="toc-comprensión-multimodal-de-video" class="nav-link" data-scroll-target="#comprensión-multimodal-de-video">Comprensión multimodal de video</a></li>
+  <li><a href="#analítica-espacial" id="toc-analítica-espacial" class="nav-link" data-scroll-target="#analítica-espacial">Analítica espacial</a></li>
+  <li><a href="#analítica-de-eventos-y-jugadores" id="toc-analítica-de-eventos-y-jugadores" class="nav-link" data-scroll-target="#analítica-de-eventos-y-jugadores">Analítica de eventos y jugadores</a></li>
+  <li><a href="#patrones-tácticos-y-agente" id="toc-patrones-tácticos-y-agente" class="nav-link" data-scroll-target="#patrones-tácticos-y-agente">Patrones tácticos y agente</a></li>
+  </ul></li>
+  <li><a href="#fuentes-de-datos-apis-y-licencias" id="toc-fuentes-de-datos-apis-y-licencias" class="nav-link" data-scroll-target="#fuentes-de-datos-apis-y-licencias">9. Fuentes de datos, APIs y licencias</a></li>
+  <li><a href="#arquitectura-tecnológica" id="toc-arquitectura-tecnológica" class="nav-link" data-scroll-target="#arquitectura-tecnológica">10. Arquitectura tecnológica</a>
+  <ul class="collapse">
+  <li><a href="#arquitectura-general" id="toc-arquitectura-general" class="nav-link" data-scroll-target="#arquitectura-general">Arquitectura general</a></li>
+  <li><a href="#integración-adaptativa-de-fuentes" id="toc-integración-adaptativa-de-fuentes" class="nav-link" data-scroll-target="#integración-adaptativa-de-fuentes">Integración adaptativa de fuentes</a></li>
+  <li><a href="#motor-de-cálculo-de-métricas" id="toc-motor-de-cálculo-de-métricas" class="nav-link" data-scroll-target="#motor-de-cálculo-de-métricas">Motor de cálculo de métricas</a></li>
+  <li><a href="#flujo-del-agente-y-de-recomendaciones" id="toc-flujo-del-agente-y-de-recomendaciones" class="nav-link" data-scroll-target="#flujo-del-agente-y-de-recomendaciones">Flujo del agente y de recomendaciones</a></li>
+  </ul></li>
+  <li><a href="#viabilidad-complejidad-y-costos" id="toc-viabilidad-complejidad-y-costos" class="nav-link" data-scroll-target="#viabilidad-complejidad-y-costos">11. Viabilidad, complejidad y costos</a></li>
+  <li><a href="#riesgos-y-limitaciones" id="toc-riesgos-y-limitaciones" class="nav-link" data-scroll-target="#riesgos-y-limitaciones">12. Riesgos y limitaciones</a></li>
+  <li><a href="#mvp-y-cronograma-de-siete-días" id="toc-mvp-y-cronograma-de-siete-días" class="nav-link" data-scroll-target="#mvp-y-cronograma-de-siete-días">13. MVP y cronograma de siete días</a></li>
+  <li><a href="#evaluación-experimental-y-roadmap" id="toc-evaluación-experimental-y-roadmap" class="nav-link" data-scroll-target="#evaluación-experimental-y-roadmap">14. Evaluación experimental y roadmap</a></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias">15. Referencias</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Tactical IQ</h1>
+<p class="subtitle lead">AI Football Analyst</p>
+</div>
+
+<div>
+  <div class="description">
+    Propuesta de asistente conversacional para análisis táctico de fútbol con evidencia estadística, espacial y visual.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="product-hero tactical-hero">
+<p class="eyebrow">
+FÚTBOL · ANÁLISIS · ESTRATEGIA
+</p>
+<section id="del-juego-a-preguntas-tácticas." class="level1">
+<h1>Del juego a preguntas tácticas.</h1>
+<p><strong>Tactical IQ</strong> plantea una capa de análisis que permite explorar un partido en lenguaje natural y revisar la evidencia detrás de cada respuesta. Integra capacidades de acuerdo con los datos disponibles: video autorizado, eventos y, cuando existe, tracking sincronizado. Las conclusiones prescriptivas se muestran como hipótesis para revisión del cuerpo técnico, nunca como garantías causales.</p>
+</section>
+</div>
+<section id="resumen-ejecutivo" class="level2">
+<h2 class="anchored" data-anchor-id="resumen-ejecutivo">1. Resumen ejecutivo</h2>
+<p>La propuesta combina un explorador de partidos, visualizaciones tácticas y un asistente con herramientas analíticas. Organiza sus respuestas en tres niveles: <strong>descriptivo</strong> (qué registran las fuentes), <strong>diagnóstico</strong> (qué patrones observables pudieron contribuir al desarrollo) y <strong>prescriptivo</strong> (qué ajustes se podrían probar). Una interpretación táctica no demuestra por sí sola causalidad: Tactical IQ debe señalar el dato y el tramo que la motivan, además de incertidumbre y datos ausentes.</p>
+<p>El MVP de siete días para dos personas se acota a un solo partido de demostración con datos autorizados ya disponibles. La ruta preferida es examinar un encuentro de SoccerTrack v2, que publica video panorámico y anotaciones sincronizadas de tracking/eventos bajo CC BY 4.0, sujeto a obtener acceso y elegir un subconjunto que quepa en el almacenamiento disponible <span class="citation" data-cites="soccerTrackV2 soccerTrackPaper">(<a href="#ref-soccerTrackV2" role="doc-biblioref">SoccerTrack v2 Authors, s.&nbsp;f.-a</a>; <a href="#ref-soccerTrackPaper" role="doc-biblioref">Scott et&nbsp;al. 2025</a>)</span>. La colección completa ronda 145 GB, de modo que no es un insumo razonable para descargar íntegra durante el sprint. Si no se obtiene acceso al subconjunto, contingencia: un partido del conjunto de eventos abiertos de StatsBomb para demostrar consultas y visualizaciones de eventos; se desactiva análisis de video/tracking y no se juntan datos de partidos distintos <span class="citation" data-cites="statsbombOpenData">(<a href="#ref-statsbombOpenData" role="doc-biblioref">Hudl StatsBomb, s.&nbsp;f.-b</a>)</span>.</p>
+</section>
+<section id="problema-y-oportunidad" class="level2">
+<h2 class="anchored" data-anchor-id="problema-y-oportunidad">2. Problema y oportunidad</h2>
+<p>Los paneles convencionales exponen métricas, pero el analista aún debe vincularlas con secuencias del juego, formaciones, fase, rival y periodo. La revisión manual del video y la lectura de tablas consumen tiempo, mientras que los niveles de acceso a proveedores de datos y video varían entre clubes profesionales, equipos pequeños y analistas independientes. Una métrica aislada —por ejemplo, volumen de pases— no explica si el equipo superó una presión o si esos pases fueron progresivos.</p>
+<p>La oportunidad es hacer preguntas sobre un partido y recibir respuestas que permitan saltar a eventos y visualizaciones comprobables. La disponibilidad desigual impone un diseño adaptativo: con video se puede apoyar una revisión cualitativa; eventos estructurados permiten calcular frecuencias y redes; trayectorias calibradas habilitan medidas espaciales. Los modelos de visión y lenguaje pueden omitir objetos, confundir oclusiones y tiempos, y no sustituyen tracking validado ni juicio táctico <span class="citation" data-cites="soccerNetData geminiVideo tacticAI">(<a href="#ref-soccerNetData" role="doc-biblioref">SoccerNet, s.&nbsp;f.-b</a>; <a href="#ref-geminiVideo" role="doc-biblioref">Google AI for Developers, s.&nbsp;f.</a>; <a href="#ref-tacticAI" role="doc-biblioref">Google DeepMind, s.&nbsp;f.</a>)</span>.</p>
+</section>
+<section id="público-objetivo-y-propuesta-de-valor" class="level2">
+<h2 class="anchored" data-anchor-id="público-objetivo-y-propuesta-de-valor">3. Público objetivo y propuesta de valor</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Usuario</th>
+<th>Necesidad</th>
+<th>Valor propuesto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Entrenador de equipo amateur o formativo</td>
+<td>Revisar un partido y convertir observaciones en preguntas de entrenamiento</td>
+<td>Consultas en lenguaje natural con referencias a eventos disponibles y límites explícitos</td>
+</tr>
+<tr class="even">
+<td>Analista independiente</td>
+<td>Explorar secuencias, redes y diferencias entre periodos</td>
+<td>Herramientas reproducibles sobre archivos de eventos/tracking autorizados</td>
+</tr>
+<tr class="odd">
+<td>Aficionado avanzado o estudiante</td>
+<td>Entender una hipótesis táctica y sus datos</td>
+<td>Explicaciones graduadas, visualización de campo y reconocimiento de lo que no se sabe</td>
+</tr>
+</tbody>
+</table>
+<p>No se propone decidir alineaciones automáticamente ni clasificar jugadores con una puntuación universal. Las comparaciones individuales requieren posición, rol, minutos, contexto de equipo y definición de cada evento.</p>
+</section>
+<section id="experiencia-del-usuario" class="level2">
+<h2 class="anchored" data-anchor-id="experiencia-del-usuario">4. Experiencia del usuario</h2>
+<section id="match-explorer-y-tactical-dashboard" class="level3">
+<h3 class="anchored" data-anchor-id="match-explorer-y-tactical-dashboard">Match Explorer y Tactical Dashboard</h3>
+<p>El usuario elige un partido y ve marcador, alineaciones, formaciones declaradas o inferidas, eventos y secuencias. Los mapas de calor, disparos, progresión y redes de pases solo aparecen si la fuente trae los datos necesarios. El nivel de tracking puede sumar posiciones, compactación, distancia entre líneas y ocupación espacial; estos elementos nunca se estiman a partir de un marcador o de eventos incompletos.</p>
+</section>
+<section id="player-intelligence" class="level3">
+<h3 class="anchored" data-anchor-id="player-intelligence">Player Intelligence</h3>
+<p>Presenta contribuciones ofensivas y defensivas —pases completados/progresivos, recuperaciones, disparos y creación— con su denominador, periodo, posición y minutos. Si existe tracking validado se pueden mostrar velocidad o distancia; si no, se indica <strong>no disponible</strong>. Menor valor en una métrica aislada no significa menor calidad.</p>
+</section>
+<section id="tactical-diagnosis-strategy-advisor-y-tactical-chat" class="level3">
+<h3 class="anchored" data-anchor-id="tactical-diagnosis-strategy-advisor-y-tactical-chat">Tactical Diagnosis, Strategy Advisor y Tactical Chat</h3>
+<p>El chat enruta preguntas a herramientas como <code>get_match_summary</code>, <code>get_match_events</code>, <code>get_team_metrics</code>, <code>get_player_metrics</code>, <code>get_team_formation</code>, <code>analyze_passing_network</code>, <code>analyze_spaces</code>, <code>compare_periods</code>, <code>get_video_evidence</code> y <code>propose_tactical_adjustments</code>. La herramienta calcula o recupera datos; el modelo solo formula una explicación basada en esa salida. Una recomendación enumera evidencia, supuesto y alternativa a validar. Si preguntan “¿quién corrió más?” sin tracking, responde que no se puede determinar y especifica que requiere trayectorias calibradas.</p>
+</section>
+<section id="tres-niveles-adaptativos-de-datos" class="level3">
+<h3 class="anchored" data-anchor-id="tres-niveles-adaptativos-de-datos">Tres niveles adaptativos de datos</h3>
+<ol type="1">
+<li><strong>Video autorizado:</strong> revisión cualitativa, secuencias visibles y referencias temporales con incertidumbre; no garantiza conteos completos ni métricas físicas.</li>
+<li><strong>Video + eventos:</strong> pases, tiros, goles, recuperaciones, alineaciones, coordenadas de acciones y xG únicamente si la fuente lo incluye o el modelo ha sido entrenado y validado con datos adecuados.</li>
+<li><strong>Video + eventos + tracking:</strong> trayectorias y métricas espaciales si las coordenadas están sincronizadas, orientadas y calibradas.</li>
+</ol>
+<p>No se completan huecos tomando estadísticas de otro partido. Una URL pública de video tampoco concede por sí misma autorización de descarga o de procesamiento con IA.</p>
+</section>
+</section>
+<section id="prototipo-interactivo" class="level2">
+<h2 class="anchored" data-anchor-id="prototipo-interactivo">5. Prototipo interactivo</h2>
+<p>El prototipo de abajo es una simulación local, autocontenida y ficticia. Los nombres de equipos, marcador, cifras, jugadores y tiempos no representan un partido real ni resultados de modelos. Los controles de fuente muestran qué consultas dejarían de estar disponibles al retirar eventos o tracking.</p>
+<div class="tactical-lab" data-tactical-iq="">
+  <header class="tactical-head">
+    <div><p class="eyebrow">MATCH INTELLIGENCE · SIMULACIÓN</p><h3 class="anchored">Puerto Norte <span>1 — 0</span> Deportivo Farallón</h3><p>Partido de demostración · todos los datos son ficticios</p></div>
+    <label class="tactical-match-label">PARTIDO<select id="tiq-match"><option value="demo-a">Puerto Norte vs Deportivo Farallón</option><option value="demo-b">Unión del Valle vs Atlético Bruma</option></select></label>
+  </header>
+  <div class="tactical-sourcebar">
+    <strong>Fuentes del partido</strong>
+    <label><input type="checkbox" data-source="video" checked=""> Video autorizado</label>
+    <label><input type="checkbox" data-source="events" checked=""> Eventos</label>
+    <label><input type="checkbox" data-source="tracking" checked=""> Tracking</label>
+    <span id="tiq-source-status" aria-live="polite">Demo: video + eventos + tracking</span>
+  </div>
+  <div class="tactical-grid">
+    <section class="tiq-panel tiq-main-panel">
+      <div class="tiq-panel-title"><div><span class="tiq-kicker">CAMPO TÁCTICO</span><h4 id="tiq-phase-title" class="anchored">Progresión ofensiva</h4></div><span class="tiq-demo-pill">DATOS FICTICIOS</span></div>
+      <div class="tiq-controls"><label>Fase<select id="tiq-phase"><option value="attack">Ofensiva</option><option value="defense">Defensiva</option><option value="transition">Transición</option></select></label><label>Periodo<select id="tiq-period"><option value="first">1.er tiempo</option><option value="second">2.º tiempo</option></select></label></div>
+      <div class="tiq-pitch-wrap"><svg id="tiq-pitch" viewbox="0 0 700 440" role="img" aria-label="Campo táctico ficticio con posiciones y conexiones de pase"><rect class="pitch" x="12" y="12" width="676" height="416" rx="8"></rect><g class="pitch-lines"><rect x="48" y="48" width="604" height="344"></rect><line x1="350" y1="48" x2="350" y2="392"></line><circle cx="350" cy="220" r="58"></circle><circle cx="350" cy="220" r="3"></circle><rect x="48" y="135" width="92" height="170"></rect><rect x="560" y="135" width="92" height="170"></rect><rect x="48" y="178" width="35" height="84"></rect><rect x="617" y="178" width="35" height="84"></rect></g><g id="tiq-heat" class="tiq-heat"></g><g id="tiq-links" class="tiq-links"></g><g id="tiq-players" class="tiq-players"></g><g id="tiq-advice" class="tiq-advice"></g></svg></div>
+      <div class="tiq-legend"><span><i class="home-dot"></i> Puerto Norte</span><span><i class="away-dot"></i> Farallón</span><span><i class="heat-dot"></i> zona de acción (demo)</span></div>
+      <div class="tiq-period-summary" id="tiq-period-summary" aria-live="polite"></div>
+    </section>
+    <section class="tiq-panel">
+      <div class="tiq-panel-title"><div><span class="tiq-kicker">LECTURA DEL PARTIDO</span><h4 class="anchored">Indicadores disponibles</h4></div></div>
+      <div class="tiq-metrics" id="tiq-metrics"></div>
+      <div class="tiq-subhead"><label for="tiq-player">Jugador · contribución de ejemplo</label><select id="tiq-player"><option value="pivot">N.º 6 · mediocentro</option><option value="wing">N.º 11 · extremo</option><option value="back">N.º 2 · lateral</option></select></div>
+      <div class="tiq-player-card" id="tiq-player-card" aria-live="polite"></div>
+    </section>
+    <section class="tiq-panel tiq-chat-panel">
+      <div class="tiq-panel-title"><div><span class="tiq-kicker">TACTICAL CHAT</span><h4 class="anchored">Pregunta sobre la demo</h4></div><span class="tiq-demo-pill">RESPUESTAS SIMULADAS</span></div>
+      <div class="tiq-prompts"><button type="button" data-question="¿Qué cambió entre periodos?">¿Qué cambió entre periodos?</button><button type="button" data-question="¿Quién recorrió más distancia?">¿Quién recorrió más distancia?</button><button type="button" data-question="¿Cómo penetrar la defensa?">¿Cómo penetrar la defensa?</button></div>
+      <form id="tiq-chat-form" class="tiq-chat-form"><label class="sr-only" for="tiq-question">Pregunta táctica</label><input id="tiq-question" placeholder="Pregunta táctica…"><button type="submit">Consultar</button></form>
+      <div id="tiq-answer" class="tiq-answer" aria-live="polite">Elige una pregunta. Las respuestas y tiempos son inventados para ilustrar el flujo de evidencia.</div>
+      <div class="tiq-recommendation"><span class="tiq-kicker">AJUSTE ESTRATÉGICO · HIPÓTESIS</span><div class="tiq-recommendation-layout"><div><strong>Crear amplitud y fijar al lateral</strong><p>Probar una circulación hacia banda y una llegada del interior al espacio entre lateral y central.</p><small>Evidencia ficticia: secuencias 18:20 y 33:05 · certeza no evaluada.</small></div><svg viewbox="0 0 240 110" role="img" aria-label="Esquema táctico hipotético"><rect x="2" y="2" width="236" height="106" rx="7"></rect><path d="M20 55 H220 M112 8 V102 M112 55 m-18 0 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0"></path><path class="rec-arrow" d="M73 78 C110 66 137 42 178 26"></path><circle class="rec-home" cx="73" cy="78" r="5"></circle><circle class="rec-home" cx="130" cy="67" r="5"></circle><circle class="rec-away" cx="167" cy="32" r="5"></circle></svg></div>
+    </div></section>
+  </div>
+  <footer class="tactical-foot"><span>Simulación sin backend, credenciales ni llamadas externas.</span><span>Marcas de tiempo y métricas ficticias; no son un análisis experimental.</span></footer>
+</div>
+</section>
+<section id="estado-del-arte-y-productos-existentes" class="level2">
+<h2 class="anchored" data-anchor-id="estado-del-arte-y-productos-existentes">6. Estado del arte y productos existentes</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Solución</th>
+<th>Tipo y capacidad documentada</th>
+<th>Diferencia frente a la propuesta / límite relevante</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hudl StatsBomb / Open Data</td>
+<td>Plataforma comercial de análisis y datos de eventos; su repositorio abierto contiene competiciones seleccionadas en JSON, incluidos eventos y algunas temporadas con 360 <span class="citation" data-cites="statsbombOpenData hudlStatsBomb">(<a href="#ref-statsbombOpenData" role="doc-biblioref">Hudl StatsBomb, s.&nbsp;f.-b</a>, <a href="#ref-hudlStatsBomb" role="doc-biblioref">s.&nbsp;f.-a</a>)</span>.</td>
+<td>El repositorio abierto no es video ni tracking continuo. La licencia incluida y atribución deben revisarse antes de redistribuir análisis.</td>
+</tr>
+<tr class="even">
+<td>Wyscout</td>
+<td>Plataforma comercial de video, scouting, estadísticas y análisis de partidos/jugadores <span class="citation" data-cites="wyscoutPlatform">(<a href="#ref-wyscoutPlatform" role="doc-biblioref">Hudl Wyscout, s.&nbsp;f.</a>)</span>.</td>
+<td>Requiere acceso/condiciones comerciales; no se presupone API o derecho a extraer material para IA.</td>
+</tr>
+<tr class="odd">
+<td>SkillCorner</td>
+<td>Proveedor comercial de tracking óptico y datos de eventos para fútbol <span class="citation" data-cites="skillcornerTracking">(<a href="#ref-skillcornerTracking" role="doc-biblioref">SkillCorner, s.&nbsp;f.</a>)</span>.</td>
+<td>Alta profundidad de datos condicionada a producto y derechos; no es una fuente gratuita del MVP.</td>
+</tr>
+<tr class="even">
+<td>Metrica Sports</td>
+<td>Herramientas comerciales de análisis de video; el repositorio Sample Data publica tracking y eventos de partidos de muestra sincronizados, con coordenadas normalizadas <span class="citation" data-cites="metricaPlatform metricaSample">(<a href="#ref-metricaPlatform" role="doc-biblioref">Metrica Sports, s.&nbsp;f.-a</a>, <a href="#ref-metricaSample" role="doc-biblioref">s.&nbsp;f.-b</a>)</span>.</td>
+<td>Los datos de muestra no incluyen video de partido en el repositorio y no se encontró una licencia explícita en la página consultada; no combinar con broadcast ajeno ni asumir redistribución permisiva.</td>
+</tr>
+<tr class="odd">
+<td>TacticAI</td>
+<td>Investigación Google DeepMind–Liverpool para predicción y generación de alternativas en saques de esquina, usando grafos geométricos de jugadores; validada con expertos en ese dominio acotado <span class="citation" data-cites="tacticAI tacticAIPaper">(<a href="#ref-tacticAI" role="doc-biblioref">Google DeepMind, s.&nbsp;f.</a>; <a href="#ref-tacticAIPaper" role="doc-biblioref"><span class="nocase">Wang et&nbsp;al.</span> 2024</a>)</span>.</td>
+<td>Evidencia de asistencia táctica especializada, no un analista general de partidos completos ni una garantía de que recomendaciones mejoren resultados.</td>
+</tr>
+<tr class="even">
+<td>SoccerNet</td>
+<td>Benchmark académico con tareas de spotting, calibración, tracking y otras; videos protegidos sujetos a solicitud y NDA <span class="citation" data-cites="soccerNetData soccerNetPaper">(<a href="#ref-soccerNetData" role="doc-biblioref">SoccerNet, s.&nbsp;f.-b</a>; <a href="#ref-soccerNetPaper" role="doc-biblioref"><span class="nocase">Giancola et&nbsp;al.</span> 2018</a>)</span>.</td>
+<td>Útil para investigación y evaluación por tareas, con condiciones de acceso y no necesariamente tracking completo de un partido.</td>
+</tr>
+<tr class="odd">
+<td>Roboflow Sports</td>
+<td>Comunidad/proyectos de visión deportiva y datasets anotados con licencias por proyecto <span class="citation" data-cites="roboflowSports">(<a href="#ref-roboflowSports" role="doc-biblioref">Roboflow, s.&nbsp;f.</a>)</span>.</td>
+<td>Herramienta y recursos de CV, no una fuente uniforme de video de partidos; verificar licencia, anotaciones y cobertura del proyecto concreto.</td>
+</tr>
+</tbody>
+</table>
+<p>Estas soluciones ya cubren distintas piezas del problema. La diferenciación de Tactical IQ es una <strong>hipótesis de producto</strong>: consultas en lenguaje natural que seleccionan cálculos apropiados para las modalidades presentes, enlazan cada respuesta a eventos/segmentos, y se abstienen con una explicación cuando falta tracking o evidencia.</p>
+</section>
+<section id="innovación-propuesta" class="level2">
+<h2 class="anchored" data-anchor-id="innovación-propuesta">7. Innovación propuesta</h2>
+<p>La propuesta combina (a) enrutamiento adaptativo por capacidades reales del partido, (b) análisis descriptivo reproducible, (c) referencias temporales y visuales, (d) diagnóstico contextual que declara supuestos y (e) alternativas tácticas presentadas como hipótesis revisables. No se atribuye novedad científica a combinar un LLM con estadísticas. La validación de diferenciación requeriría comparar la experiencia con herramientas existentes y entrevistar entrenadores/analistas.</p>
+</section>
+<section id="algoritmos-y-fundamentos-científicos" class="level2">
+<h2 class="anchored" data-anchor-id="algoritmos-y-fundamentos-científicos">8. Algoritmos y fundamentos científicos</h2>
+<section id="visión-por-computadora" class="level3">
+<h3 class="anchored" data-anchor-id="visión-por-computadora">Visión por computadora</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Método</th>
+<th>Entrada → salida</th>
+<th>Uso potencial</th>
+<th>Límites y viabilidad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OpenCV, detección YOLO preentrenada</td>
+<td>Fotogramas → cajas/clases/confianza</td>
+<td>Detectar jugadores, árbitros y balón en fragmentos autorizados</td>
+<td>Detección no equivale a identidad, posición de campo o evento; oclusión, resolución y cámara afectan precisión. MVP: no entrenar desde cero; evaluar un checkpoint y una secuencia corta. <span class="citation" data-cites="opencvHomography ultralyticsDocs">(<a href="#ref-opencvHomography" role="doc-biblioref">OpenCV Team, s.&nbsp;f.</a>; <a href="#ref-ultralyticsDocs" role="doc-biblioref">Ultralytics, s.&nbsp;f.</a>)</span></td>
+</tr>
+<tr class="even">
+<td>ByteTrack / DeepSORT</td>
+<td>Detecciones por fotograma → tracklets/IDs temporales</td>
+<td>Mantener identidad local de objetos entre cuadros</td>
+<td>IDs pueden cambiar tras cortes, oclusión o jugadores similares; tracking de imagen no entrega coordenadas métricas sin calibración. <span class="citation" data-cites="bytetrack deepsort">(<a href="#ref-bytetrack" role="doc-biblioref"><span class="nocase">Zhang et&nbsp;al.</span> 2022</a>; <a href="#ref-deepsort" role="doc-biblioref">Wojke et&nbsp;al. 2017</a>)</span></td>
+</tr>
+<tr class="odd">
+<td>Clasificación de equipos</td>
+<td>Recortes de jugadores → etiqueta de equipo probable</td>
+<td>Separar dos equipos por color/embeddings</td>
+<td>Uniformes, iluminación, porteros, árbitros y cambios de cámara confunden; validar manualmente.</td>
+</tr>
+<tr class="even">
+<td>Calibración + homografía</td>
+<td>Correspondencias de líneas/puntos de imagen a campo → transformación proyectiva</td>
+<td>Aproximar posiciones 2D sobre plano del campo</td>
+<td>Válida para plano y cámara adecuadamente modelada; perspectiva, zoom, paneo y distorsión requieren calibración por toma. Un broadcast no muestra todos los jugadores. <span class="citation" data-cites="opencvHomography soccernetCalibration">(<a href="#ref-opencvHomography" role="doc-biblioref">OpenCV Team, s.&nbsp;f.</a>; <a href="#ref-soccernetCalibration" role="doc-biblioref">SoccerNet, s.&nbsp;f.-a</a>)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Para el MVP se priorizan coordenadas y anotaciones existentes frente a reconstruir detección, asociación y calibración desde video crudo. Hugging Face/Roboflow pueden alojar modelos o inferencia, pero el endpoint, derechos de entrada, retención, precio y licencia del checkpoint deben comprobarse por separado; no se envía material de usuario sin permiso.</p>
+</section>
+<section id="comprensión-multimodal-de-video" class="level3">
+<h3 class="anchored" data-anchor-id="comprensión-multimodal-de-video">Comprensión multimodal de video</h3>
+<p>La documentación Gemini indica entradas por Files API, Cloud Storage, inline data y URLs públicas de YouTube; describe capacidad de responder sobre el contenido y referir timestamps, con máximos documentados de 20 GB de archivo en plan pagado/2 GB gratuito para Files API, 2 GB por archivo para registro de Cloud Storage y menos de 100 MB para inline <span class="citation" data-cites="geminiVideo">(<a href="#ref-geminiVideo" role="doc-biblioref">Google AI for Developers, s.&nbsp;f.</a>)</span>. En la documentación consultada, modelos con contexto de 1M tokens admiten hasta tres horas a baja resolución multimedia o una hora a alta; el modo estático usa 1 FPS por defecto y permite configurar muestreo hasta 24 FPS, lo que eleva tokens/costo y no elimina errores de interpretación. La resolución multimedia ajusta el presupuesto de tokens por frame, no es garantía de resolución espacial para medir el campo. El acceso de URLs de YouTube figura como función en preview: compatibilidad técnica no concede permiso de derechos ni garantiza disponibilidad de cada video. Los límites, modelos, regiones y precios cambian; cotizar la página vigente antes de ejecutar. OpenRouter documenta video como modalidad en su catálogo/endpoint multimodal sujeto a modelos compatibles y soporte de URL dependiente del proveedor, por lo que se debe comprobar el modelo exacto, formato y proveedor al momento de la prueba <span class="citation" data-cites="openrouterVideoInput openrouterModels">(<a href="#ref-openrouterVideoInput" role="doc-biblioref">OpenRouter, s.&nbsp;f.-b</a>, <a href="#ref-openrouterModels" role="doc-biblioref">s.&nbsp;f.-a</a>)</span>.</p>
+<p>Procesar clips cortos reduce carga y permite contrastar referencias con una anotación temporal autorizada. El muestreo de cuadros puede perder acciones rápidas; un resumen visual no es un contador fiable de todos los pases ni una regla para medir distancia/velocidad. No se asume compatibilidad con toda URL ni con una transmisión en vivo, precisión exacta de timestamps o inferencia de identidades. El enlace de ejemplo <code>https://www.youtube.com/live/G3zxz-ewBxc</code> no permitió confirmar metadatos, titularidad, partido ni licencia en la investigación consultada; queda <strong>no confirmado y excluido</strong> como dependencia. Solo se contemplaría el reproductor oficial para visualización bajo sus términos, y procesamiento aparte con permiso explícito <span class="citation" data-cites="youtubeTerms youtubePolicy">(<a href="#ref-youtubeTerms" role="doc-biblioref">Google for Developers, s.&nbsp;f.-b</a>, <a href="#ref-youtubePolicy" role="doc-biblioref">s.&nbsp;f.-a</a>)</span>.</p>
+</section>
+<section id="analítica-espacial" class="level3">
+<h3 class="anchored" data-anchor-id="analítica-espacial">Analítica espacial</h3>
+<p>Sea la posición calibrada del jugador <code>i</code> en el instante <code>t</code>, <code>p_i(t)=(x_i(t),y_i(t))</code>, en metros. Las siguientes métricas solo son válidas si hay coordenadas sincronizadas con escala y resolución temporal conocida.</p>
+<ul>
+<li><strong>Distancia entre jugadores:</strong> <code>d_ij(t) = sqrt((x_i(t)-x_j(t))^2 + (y_i(t)-y_j(t))^2)</code>.</li>
+<li><strong>Longitud de trayectoria:</strong> <code>D_i = Σ_t ||p_i(t+1)-p_i(t)||</code>; <strong>velocidad media</strong> <code>v̄_i = D_i / T</code>. Requiere track completo, frecuencia conocida, tratamiento de sustituciones/oclusiones y datos calibrados; la incertidumbre se acumula al interpolar.</li>
+<li><strong>Ancho/profundidad del bloque:</strong> extensión <code>max(x)-min(x)</code> y <code>max(y)-min(y)</code> del conjunto de jugadores definido en una fase; indicar qué jugadores y cómo se trata al portero. Una estadística de eventos no basta.</li>
+<li><strong>Convex hull y área ocupada:</strong> área del polígono convexo de posiciones de equipo; resume envolvente pero incluye espacios vacíos. <strong>Voronoi:</strong> cada punto del campo se asigna al jugador más cercano; describe proximidad geométrica, no posesión real.</li>
+<li><strong>Densidad de eventos:</strong> KDE <code>f_h(z)= (1/(n h²)) Σ_i K((z-z_i)/h)</code> para coordenadas de eventos <code>z_i</code>, kernel <code>K</code> y ancho <code>h</code> declarados. Es densidad de acciones registradas, no presencia continua.</li>
+<li><strong>Superioridad numérica por zona:</strong> <code>N_A(R,t)-N_B(R,t)</code> cuenta jugadores de cada equipo dentro de zona <code>R</code>; exige posiciones sincronizadas y definición de fase/zona. Pitch control estima probabilidad de que cada equipo llegue/controlaría una posición bajo supuestos de movimiento; no equivale a posesión y requiere parametrización y validación <span class="citation" data-cites="pitchControl">(<a href="#ref-pitchControl" role="doc-biblioref">Spearman 2018</a>)</span>.</li>
+</ul>
+</section>
+<section id="analítica-de-eventos-y-jugadores" class="level3">
+<h3 class="anchored" data-anchor-id="analítica-de-eventos-y-jugadores">Analítica de eventos y jugadores</h3>
+<p><strong>xG</strong> estima probabilidad de gol de un disparo dadas características como ubicación, ángulo y tipo de asistencia; es una expectativa del modelo, no el valor “real” del tiro. <strong>xT (Expected Threat)</strong> valora el cambio esperado de amenaza asociado a mover el balón entre zonas, condicionado a la definición y entrenamiento del modelo <span class="citation" data-cites="xgStatsBomb xtFramework">(<a href="#ref-xgStatsBomb" role="doc-biblioref">StatsBomb, s.&nbsp;f.</a>; <a href="#ref-xtFramework" role="doc-biblioref">Singh 2018</a>)</span>. No se entrenaría un xG/xT con muestra insuficiente en siete días: usar una fuente/documentación que ya lo provea o excluirlo.</p>
+<p>Pase progresivo requiere fijar una regla de avance hacia la portería y declarar coordenadas/orientación. Una red de pases puede representar a cada jugador como nodo y a cada pase como arista ponderada por cantidad o valor; grado/centralidad indican participación estructural, no calidad causal ni liderazgo. Para minutos <code>m</code>, una cuenta se puede expresar por 90 minutos como <code>r_90 = r × 90/m</code> cuando <code>m&gt;0</code>, con cautela ante muestras cortas, posición y rol.</p>
+</section>
+<section id="patrones-tácticos-y-agente" class="level3">
+<h3 class="anchored" data-anchor-id="patrones-tácticos-y-agente">Patrones tácticos y agente</h3>
+<p>Agrupar posiciones/eventos con clustering puede sugerir zonas o formaciones; la etiqueta depende de fase, posesión, alineación y umbral. Una secuencia temporal permite describir transiciones si eventos están ordenados y etiquetados. Comparar periodos exige normalizar por duración y posesión/contexto cuando exista. GNN como TacticAI es futuro de investigación, no prioridad del MVP. LangChain o tool calling controlado puede enrutar consultas, pero las herramientas computan métricas con código versionado; el LLM no inventa estadísticas ni referencias <span class="citation" data-cites="langchainAgents">(<a href="#ref-langchainAgents" role="doc-biblioref">LangChain, s.&nbsp;f.</a>)</span>.</p>
+</section>
+</section>
+<section id="fuentes-de-datos-apis-y-licencias" class="level2">
+<h2 class="anchored" data-anchor-id="fuentes-de-datos-apis-y-licencias">9. Fuentes de datos, APIs y licencias</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fuente</th>
+<th>Modalidad/cobertura</th>
+<th>Acceso y licencia</th>
+<th>Restricciones/costo</th>
+<th>Viabilidad para el MVP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SoccerTrack v2</td>
+<td>10 partidos universitarios amateur (aprox. 934 min); video panorámico por mitades, GSR con posiciones/IDs de jugadores, eventos BAS de 12 clases y subconjunto MOT; anotaciones sincronizadas <span class="citation" data-cites="soccerTrackV2 soccerTrackPaper">(<a href="#ref-soccerTrackV2" role="doc-biblioref">SoccerTrack v2 Authors, s.&nbsp;f.-a</a>; <a href="#ref-soccerTrackPaper" role="doc-biblioref">Scott et&nbsp;al. 2025</a>)</span></td>
+<td>GitHub/Hugging Face; dataset declara CC BY 4.0; el repositorio de Hugging Face está gated: para descargar hay que iniciar sesión, aceptar las condiciones y compartir datos de contacto <span class="citation" data-cites="soccerTrackLicense">(<a href="#ref-soccerTrackLicense" role="doc-biblioref">SoccerTrack v2 Authors, s.&nbsp;f.-b</a>)</span></td>
+<td>CC BY 4.0 permite usos sujetos a atribución, pero no elimina la compuerta de acceso. Colección aprox. 145 GB; un subconjunto requiere aprobación, almacenamiento y revisión de archivos. Tracking del balón interpolado entre anclas; no equivale a medición continua completa.</td>
+<td><strong>Principal</strong>, si el acceso y los archivos de un partido se verifican al inicio; de lo contrario, contingencia de eventos StatsBomb.</td>
+</tr>
+<tr class="even">
+<td>StatsBomb Open Data</td>
+<td>Eventos JSON, alineaciones, competiciones seleccionadas y algunas temporadas con 360</td>
+<td>Repositorio oficial Hudl <span class="citation" data-cites="statsbombOpenData">(<a href="#ref-statsbombOpenData" role="doc-biblioref">Hudl StatsBomb, s.&nbsp;f.-b</a>)</span></td>
+<td>La licencia PDF del repo y requisito de atribución deben revisarse para el uso concreto; no hay video/tracking continuo garantizado. No asumir libre uso comercial.</td>
+<td>Contingencia de eventos para un partido; sin análisis visual/tracking.</td>
+</tr>
+<tr class="odd">
+<td>Metrica Sports Sample Data</td>
+<td>Eventos y tracking sincronizados, coordenadas normalizadas para juegos muestra</td>
+<td>Repositorio público de proveedor <span class="citation" data-cites="metricaSample">(<a href="#ref-metricaSample" role="doc-biblioref">Metrica Sports, s.&nbsp;f.-b</a>)</span></td>
+<td>No se encontró licencia explícita en la página consultada; README solicita reconocimiento en resultados; el repositorio no ofrece el video de esos partidos. No asumir redistribución ni emparejar con otro video.</td>
+<td>Buena referencia técnica; MVP solo si se confirma permiso aplicable y se trabaja con tracks/eventos.</td>
+</tr>
+<tr class="even">
+<td>SoccerNet</td>
+<td>Videos, features y etiquetas para spotting, calibración, tracking y tareas académicas</td>
+<td>Descarga por Hugging Face; contenido protegido requiere cuenta, solicitud y NDA <span class="citation" data-cites="soccerNetData">(<a href="#ref-soccerNetData" role="doc-biblioref">SoccerNet, s.&nbsp;f.-b</a>)</span></td>
+<td>Acceso condicionado, derechos no equivalen a redistribución; tareas no garantizan un partido con todas las modalidades alineadas.</td>
+<td>Alternativa de investigación si el acceso queda aprobado a tiempo.</td>
+</tr>
+<tr class="odd">
+<td>Roboflow Universe / Sports</td>
+<td>Imágenes/video etiquetado para tareas de detección</td>
+<td>Cada proyecto define acceso y licencia <span class="citation" data-cites="roboflowSports">(<a href="#ref-roboflowSports" role="doc-biblioref">Roboflow, s.&nbsp;f.</a>)</span></td>
+<td>Licencia y uso comercial/derivados cambian por dataset; no es por sí solo un conjunto de partidos sincronizados.</td>
+<td>Probar detector, no fuente principal del encuentro.</td>
+</tr>
+<tr class="even">
+<td>API-Football / proveedores estadísticos</td>
+<td>Marcadores, alineaciones y estadísticas según competición/plan</td>
+<td>API comercial con autenticación y cuotas según plan <span class="citation" data-cites="apiFootballDocs">(<a href="#ref-apiFootballDocs" role="doc-biblioref">API-FOOTBALL, s.&nbsp;f.-a</a>)</span></td>
+<td>La página consultada publica plan Free de 100 solicitudes/día y Pro de US$19/mes por 7.500 solicitudes/día; pueden cambiar, y la cobertura temporal/competición y derechos de uso se revisan aparte <span class="citation" data-cites="apiFootballPricing">(<a href="#ref-apiFootballPricing" role="doc-biblioref">API-FOOTBALL, s.&nbsp;f.-b</a>)</span>.</td>
+<td>No depender del proveedor durante sprint; solo evaluar tras prueba de cobertura.</td>
+</tr>
+<tr class="odd">
+<td>YouTube</td>
+<td>Reproductor de video público; la API sirve metadatos/operaciones permitidas</td>
+<td>Player/API oficiales, según sus términos <span class="citation" data-cites="youtubeTerms youtubePolicy">(<a href="#ref-youtubeTerms" role="doc-biblioref">Google for Developers, s.&nbsp;f.-b</a>, <a href="#ref-youtubePolicy" role="doc-biblioref">s.&nbsp;f.-a</a>)</span></td>
+<td>Acceso público no autoriza descarga, extracción, almacenamiento ni inferencia externa; el video enlazado del ejemplo no se pudo verificar. Cuotas de Data API dependen de endpoint y proyecto.</td>
+<td>Excluido como fuente obligatoria y no descargar.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Estrategia recomendada:</strong> un match de SoccerTrack v2 con sus archivos sincronizados, limitando la descarga al mínimo permitido. <strong>Contingencia:</strong> un match de StatsBomb Open Data para cálculos de eventos; conservar el análisis como event-only y declarar inaccesibles las preguntas visuales/espaciales. Cualquier archivo enviado a un proveedor multimodal exige derechos para procesarlo, revisar retención/región y confirmar los términos del proveedor. Acceso técnico, licencia de datos, consentimiento de participantes, inferencia y redistribución son permisos distintos.</p>
+<p>Hugging Face es un canal de alojamiento, no una licencia uniforme: cada dataset debe evaluarse individualmente por licencia de medios, cobertura, anotaciones, gating/consentimiento y uso en inferencia; solo el conjunto específico que supera esos controles puede entrar al registro de capacidades del partido.</p>
+</section>
+<section id="arquitectura-tecnológica" class="level2">
+<h2 class="anchored" data-anchor-id="arquitectura-tecnológica">10. Arquitectura tecnológica</h2>
+<p>El MVP propuesto usa React para el cliente, FastAPI para API local, Pandas/NumPy/SciPy para cálculos, NetworkX para grafos, SQLite para metadatos y OpenRouter opcional para lenguaje. OpenCV/modelos CV y proveedores de video quedan en adaptadores opcionales. Qdrant y MLflow no se incorporan por defecto: el primero no aporta a un catálogo de un único partido con consultas deterministas; MLflow se añade solo si el experimento necesita registrar variantes y métricas repetibles. Docker Compose coordina cliente/API y evita credenciales en el repositorio; el archivo <code>.env.example</code> contiene nombres de variables sin secretos <span class="citation" data-cites="fastapiDocs langchainAgents networkxDocs dockerComposeDocs">(<a href="#ref-fastapiDocs" role="doc-biblioref">FastAPI, s.&nbsp;f.</a>; <a href="#ref-langchainAgents" role="doc-biblioref">LangChain, s.&nbsp;f.</a>; <a href="#ref-networkxDocs" role="doc-biblioref">NetworkX Developers, s.&nbsp;f.</a>; <a href="#ref-dockerComposeDocs" role="doc-biblioref">Docker, s.&nbsp;f.</a>)</span>.</p>
+<section id="arquitectura-general" class="level3">
+<h3 class="anchored" data-anchor-id="arquitectura-general">Arquitectura general</h3>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  U[Entrenador / analista] --&gt; UI[React: chat y visualizaciones]
+  UI --&gt; API[FastAPI: control de acceso y API]
+  API --&gt; CAP[Registro de capacidades por partido]
+  CAP --&gt; CALC[Motor NumPy / Pandas / SciPy]
+  CALC --&gt; GRAPH[NetworkX: red de pases]
+  API --&gt; AG[Enrutador LLM opcional]
+  AG --&gt; TOOLS[Herramientas tipadas y cálculo verificable]
+  TOOLS --&gt; DATA[(SQLite: metadatos y resultados)]
+  DATA --&gt; API
+  VIDEO[Adaptador de video autorizado] -. sólo con permiso .-&gt; API
+  TRACK[Archivos de eventos / tracking autorizados] --&gt; CALC
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="integración-adaptativa-de-fuentes" class="level3">
+<h3 class="anchored" data-anchor-id="integración-adaptativa-de-fuentes">Integración adaptativa de fuentes</h3>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TD
+  SRC[Registro del partido] --&gt; V{Video autorizado?}
+  V --&gt;|sí| VCAP[Habilitar revisión cualitativa y segmentos disponibles]
+  V --&gt;|no| NV[No ofrecer evidencia de video]
+  VCAP --&gt; E{Eventos estructurados?}
+  NV --&gt; E
+  E --&gt;|sí| ECAP[Habilitar estadísticas, secuencias y redes]
+  E --&gt;|no| NE[Deshabilitar métricas de evento]
+  ECAP --&gt; T{Tracking calibrado y sincronizado?}
+  NE --&gt; T
+  T --&gt;|sí| TCAP[Habilitar trayectorias y métricas espaciales]
+  T --&gt;|no| NT[Declarar distancia, velocidad y compactación no disponibles]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="motor-de-cálculo-de-métricas" class="level3">
+<h3 class="anchored" data-anchor-id="motor-de-cálculo-de-métricas">Motor de cálculo de métricas</h3>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  F[Archivo versionado] --&gt; VAL[Validación de esquema, IDs y unidades]
+  VAL --&gt; TIME[Unificar periodo, tiempo y orientación]
+  TIME --&gt; EVENT[Eventos: conteos, xG fuente, pases, redes]
+  TIME --&gt; TRACK[Tracking: filtros y métricas espaciales]
+  EVENT --&gt; OUT[Resultado tipado + procedencia + cobertura]
+  TRACK --&gt; OUT
+  OUT --&gt; CACHE[(SQLite / artefactos locales)]
+  OUT --&gt; VIZ[Plotly / mplsoccer: figura y tablas]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="flujo-del-agente-y-de-recomendaciones" class="level3">
+<h3 class="anchored" data-anchor-id="flujo-del-agente-y-de-recomendaciones">Flujo del agente y de recomendaciones</h3>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">sequenceDiagram
+  actor Usuario
+  participant Chat
+  participant Router as LLM / selector de herramientas
+  participant Calc as Herramienta analítica
+  participant Evidence as Eventos / tracking / video autorizado
+  Usuario-&gt;&gt;Chat: pregunta táctica
+  Chat-&gt;&gt;Router: pregunta + capacidades del partido
+  Router-&gt;&gt;Calc: herramienta tipada y parámetros
+  Calc-&gt;&gt;Evidence: consulta fuente del mismo encuentro
+  Evidence--&gt;&gt;Calc: datos + tiempo + procedencia
+  Calc--&gt;&gt;Router: resultado calculado + limitaciones
+  Router--&gt;&gt;Chat: explicación, evidencia y nivel de incertidumbre
+  Chat--&gt;&gt;Usuario: Respuesta con evidencia o abstencion cuando faltan datos
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart LR
+  O[Observación medible] --&gt; E[Referencias a eventos / tracking]
+  E --&gt; I[Interpretación táctica con supuestos]
+  I --&gt; H[Hipótesis de ajuste]
+  H --&gt; R[Revisión de entrenador]
+  R --&gt; P[Prueba en entrenamiento o evaluación posterior]
+  P -. evidencia futura; no causalidad automática .-&gt; I
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="viabilidad-complejidad-y-costos" class="level2">
+<h2 class="anchored" data-anchor-id="viabilidad-complejidad-y-costos">11. Viabilidad, complejidad y costos</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Capacidad</th>
+<th>Complejidad</th>
+<th>Dependencia principal</th>
+<th>Riesgo/licencia</th>
+<th>Tiempo relativo</th>
+<th>Prioridad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Carga de un partido y resumen</td>
+<td>Baja</td>
+<td>Dataset local autorizado</td>
+<td>Esquema y atribución</td>
+<td>0.5–1 día</td>
+<td>MVP</td>
+</tr>
+<tr class="even">
+<td>Métricas de eventos y comparación de periodos</td>
+<td>Media</td>
+<td>Eventos con reloj/IDs</td>
+<td>Definiciones y datos incompletos</td>
+<td>1–2 días</td>
+<td>MVP</td>
+</tr>
+<tr class="odd">
+<td>Red de pases y mapa de eventos</td>
+<td>Media</td>
+<td>Coordenadas/eventos</td>
+<td>Interpretación contextual</td>
+<td>1 día</td>
+<td>MVP</td>
+</tr>
+<tr class="even">
+<td>Tracking y compactación</td>
+<td>Media-alta</td>
+<td>Tracking sincronizado y coordenadas calibradas</td>
+<td>Filtrado y huecos</td>
+<td>1–2 días si dataset listo</td>
+<td>MVP condicional</td>
+</tr>
+<tr class="odd">
+<td>Chat con herramientas deterministas</td>
+<td>Media</td>
+<td>FastAPI, modelo con tool calling o reglas de demo</td>
+<td>Alucinación, costo y privacidad</td>
+<td>1–2 días</td>
+<td>MVP acotado</td>
+</tr>
+<tr class="even">
+<td>Preguntas sobre video con VLM</td>
+<td>Alta</td>
+<td>Video autorizado, proveedor compatible, preprocesamiento</td>
+<td>Error temporal, derechos, transferencia y costo variable</td>
+<td>POC separada</td>
+<td>Futuro/condicional</td>
+</tr>
+<tr class="odd">
+<td>Tracking automático de partido completo</td>
+<td>Muy alta</td>
+<td>Detección, asociación, calibración, re-ID</td>
+<td>Precisión, cómputo y derechos del video</td>
+<td>Semanas/meses</td>
+<td>Roadmap</td>
+</tr>
+</tbody>
+</table>
+<p>No se fija un precio inventado para APIs ni inferencia. Costos computacionales deterministas pueden ejecutarse localmente; cualquier LLM/video se presupuesta según modelo, tokens/cuadros, duración, almacenamiento, proveedor y plan vigentes antes de cada prueba. Limitar el piloto a fragmentos autorizados disminuye carga frente a partidos completos, pero no elimina los costos variables. Si no hay presupuesto aprobado, usar reglas y respuestas predefinidas para el demo, dejando el LLM deshabilitado.</p>
+<p>Como orden de magnitud de <strong>consumo</strong>, la documentación de Gemini estima aproximadamente 100 tokens/segundo a baja resolución multimedia y 300 tokens/segundo a alta en modo estático: un clip de 30 segundos equivaldría a unos 3.000/9.000 tokens y un partido de 90 minutos a unos 540.000/1,62 millones, antes de prompt/respuesta y sujeto al muestreo/configuración. No es una cotización: el costo monetario depende de tarifa vigente, modalidad, modelo, retención/almacenamiento y puede variar con el modo agentic <span class="citation" data-cites="geminiVideo">(<a href="#ref-geminiVideo" role="doc-biblioref">Google AI for Developers, s.&nbsp;f.</a>)</span>. Para un MVP, comparar un fragmento anotado de 30–60 segundos con un único partido solo después de medir latencia, precisión, token usage y permisos; no comprometerse a procesar partidos completos.</p>
+</section>
+<section id="riesgos-y-limitaciones" class="level2">
+<h2 class="anchored" data-anchor-id="riesgos-y-limitaciones">12. Riesgos y limitaciones</h2>
+<ul>
+<li><strong>Cobertura y sesgo de fuente:</strong> muestras amateur o de competiciones concretas no generalizan a todo el fútbol; presentar liga, periodo, definición y cobertura.</li>
+<li><strong>Tracking imperfecto:</strong> oclusión, identidad intercambiada, frame drop y calibración cambian distancias y compactación. Mostrar cobertura, unidades y supuestos; no rellenar huecos con otro partido.</li>
+<li><strong>Datos de evento incompletos:</strong> presión, intención, estructura fuera de balón y calidad de decisión no siempre están codificadas.</li>
+<li><strong>Sobreinterpretación causal:</strong> diferencias de métricas no prueban que un ajuste causó el marcador. Recomendaciones requieren revisión humana y prueba posterior.</li>
+<li><strong>Multimodalidad y timestamps:</strong> modelos pueden omitir eventos, perder precisión temporal o alucinar nombres/acciones; cotejar con anotación/fuente.</li>
+<li><strong>Derechos y privacidad:</strong> usar solo material cuyo uso, procesamiento y redistribución estén autorizados; cumplir términos de API, atribución y restricciones de conservación.</li>
+<li><strong>Ranking de jugadores:</strong> comparar rol/minutos/contexto; no convertir una métrica en evaluación universal.</li>
+</ul>
+</section>
+<section id="mvp-y-cronograma-de-siete-días" class="level2">
+<h2 class="anchored" data-anchor-id="mvp-y-cronograma-de-siete-días">13. MVP y cronograma de siete días</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Día</th>
+<th>Integrante A · datos/métricas</th>
+<th>Integrante B · producto/chat</th>
+<th>Entregable verificable</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Confirmar permiso, disponibilidad y un match; validar esquema y tamaño</td>
+<td>Definir preguntas, API y estructura del repositorio</td>
+<td>Acta de fuente/permiso, dataset elegido y plan de contingencia</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Ingesta reproducible de eventos y tracking; normalizar tiempo/orientación</td>
+<td>FastAPI, carga de partido y registro de capacidades</td>
+<td>Endpoint de resumen y capacidades; sin secretos versionados</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Implementar conteos, tasas por 90, comparaciones y red de pases</td>
+<td>UI de campo, periodos, jugador y visualizaciones</td>
+<td>Métricas trazables a datos fuente</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Métricas espaciales si tracking válido; tests manuales de casos conocidos</td>
+<td>Chat que llama herramientas y se abstiene ante dato faltante</td>
+<td>Preguntas factuales contestadas con fuente/tiempo</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Revisar resultados, definir conjunto pequeño de evaluación</td>
+<td>Strategy Advisor con hipótesis y evidencia; Dockerfile/Compose</td>
+<td>Flujo extremo a extremo y contenedor reproducible</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Evaluar exactitud/cobertura y errores</td>
+<td>README, <code>.env.example</code>, logs de procedencia y revisión UX</td>
+<td>Repositorio público preparado (publicación solo según curso y decisión del grupo)</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Corregir, documentar resultados/limitaciones</td>
+<td>Integración final, demo y guía reproducible</td>
+<td>Criterios de aceptación y presentación</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Aceptación mínima:</strong> (1) un partido y su procedencia/licencia documentados; (2) resumen, periodo y al menos tres métricas deterministas reproducibles desde eventos; (3) comparación de periodos enlazada a segmentos/eventos; (4) si hay tracking calibrado, distancia/compactación con unidades y tratamiento de huecos; si no, respuesta de abstención probada; (5) chat responde solo con valores de herramientas y cita IDs/tiempos disponibles; (6) recomendación declara evidencia y es presentada como hipótesis; (7) ejecución reproducible con README, FastAPI, Dockerfile propio, Docker Compose, variables protegidas y <code>.env.example</code>; repositorio público requerido por el curso.</p>
+<p><strong>Contingencia temporal:</strong> si SoccerTrack no habilita acceso o el tamaño/localización bloquea el primer día, seleccionar un encuentro de StatsBomb Open Data y reducir alcance a eventos. No utilizar el video YouTube como reemplazo sin autorización verificada. Si tracking no viene calibrado, eliminar métricas de distancia y control espacial; conservar mapas de eventos.</p>
+</section>
+<section id="evaluación-experimental-y-roadmap" class="level2">
+<h2 class="anchored" data-anchor-id="evaluación-experimental-y-roadmap">14. Evaluación experimental y roadmap</h2>
+<p>Comparar, con el mismo conjunto pequeño de preguntas y partidos, cuatro condiciones: <strong>LLM sin herramientas</strong>, <strong>LLM multimodal</strong>, <strong>agente con herramientas estadísticas</strong>, <strong>agente híbrido con evidencia visual y cuantitativa</strong>. Medir exactitud factual con anotación de referencia, exactitud de métricas frente a cálculo determinista, fidelidad temporal (referencia apunta al segmento correcto), tasa de afirmaciones no sustentadas, reconocimiento de datos ausentes, latencia y costo observado. Evaluación táctica cualitativa: revisión ciega por al menos dos personas con rúbrica para relevancia, claridad, evidencia e incertidumbre; no declarar superioridad estadística con muestra reducida.</p>
+<p>Para detección, mAP evalúa detecciones por umbral IoU; para tracking considerar HOTA e IDF1 con anotaciones de referencia <span class="citation" data-cites="hota motMetrics">(<a href="#ref-hota" role="doc-biblioref"><span class="nocase">Luiten et&nbsp;al.</span> 2021</a>; <a href="#ref-motMetrics" role="doc-biblioref">Ristani et&nbsp;al. 2016</a>)</span>. Solo se calculan si dataset y formato contienen verdad de terreno comparable. No se reportan resultados experimentales en esta propuesta.</p>
+<p><strong>Roadmap:</strong> (1) más partidos y validación por competición; (2) perfiles tácticos de equipo y evolución de jugador contextualizada; (3) scouting y comparación de adversarios con fuentes licenciadas; (4) calibración y tracking automático auditados; (5) grafos de interacción y modelos temporales/GNN; (6) herramienta para entrenadores amateur con flujos colaborativos; (7) consultas de fragmentos multimodales y análisis en vivo solo tras pruebas de precisión, derechos, costo y latencia.</p>
+</section>
+<section id="referencias" class="level2">
+<h2 class="anchored" data-anchor-id="referencias">15. Referencias</h2>
+<p>Las fuentes comerciales describen funcionalidades según material público del proveedor; disponibilidad, planes y licencias deben verificarse antes de uso. Las referencias de datasets registran tanto modalidad como restricciones conocidas. No se verificó licencia ni metadatos del video de YouTube aportado. SoccerTrack v2 ofrece la combinación más alineada para esta propuesta, pero el gating, el tamaño y la aptitud de un match concreto son bloqueadores que deben resolverse el día 1. Consulta de documentación web registrada al <strong>1 de diciembre de 2026</strong> cuando figura <code>urldate</code> en la bibliografía.</p>
+
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Referencias</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-apiFootballDocs" class="csl-entry" role="listitem">
+API-FOOTBALL. s.&nbsp;f.-a. <span>«API-Football Documentation»</span>. Accedido 1 de diciembre de 2026. <a href="https://www.api-football.com/documentation-v3">https://www.api-football.com/documentation-v3</a>.
+</div>
+<div id="ref-apiFootballPricing" class="csl-entry" role="listitem">
+API-FOOTBALL. s.&nbsp;f.-b. <span>«API-Football Pricing»</span>. Accedido 1 de diciembre de 2026. <a href="https://www.api-football.com/pricing/">https://www.api-football.com/pricing/</a>.
+</div>
+<div id="ref-dockerComposeDocs" class="csl-entry" role="listitem">
+Docker. s.&nbsp;f. <span>«Docker Compose Documentation»</span>. Accedido 1 de diciembre de 2026. <a href="https://docs.docker.com/compose/">https://docs.docker.com/compose/</a>.
+</div>
+<div id="ref-fastapiDocs" class="csl-entry" role="listitem">
+FastAPI. s.&nbsp;f. <span>«FastAPI Documentation»</span>. Accedido 1 de diciembre de 2026. <a href="https://fastapi.tiangolo.com/">https://fastapi.tiangolo.com/</a>.
+</div>
+<div id="ref-soccerNetPaper" class="csl-entry" role="listitem">
+<span class="nocase">Giancola, Silvio, Anthony Cioppa, Adrien Deliège, et&nbsp;al.</span> 2018. <span>«SoccerNet: A Scalable Dataset for Action Spotting in Soccer Videos»</span>. <em>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops</em>. <a href="https://arxiv.org/abs/1804.04527">https://arxiv.org/abs/1804.04527</a>.
+</div>
+<div id="ref-geminiVideo" class="csl-entry" role="listitem">
+Google AI for Developers. s.&nbsp;f. <span>«Video Understanding with the Gemini API»</span>. Accedido 1 de diciembre de 2026. <a href="https://ai.google.dev/gemini-api/docs/video-understanding">https://ai.google.dev/gemini-api/docs/video-understanding</a>.
+</div>
+<div id="ref-tacticAI" class="csl-entry" role="listitem">
+Google DeepMind. s.&nbsp;f. <span>«TacticAI: an AI assistant for football tactics»</span>. Accedido 1 de diciembre de 2026. <a href="https://deepmind.google/blog/tacticai-ai-assistant-for-football-tactics/">https://deepmind.google/blog/tacticai-ai-assistant-for-football-tactics/</a>.
+</div>
+<div id="ref-youtubePolicy" class="csl-entry" role="listitem">
+Google for Developers. s.&nbsp;f.-a. <span>«YouTube API Services Developer Policies»</span>. Accedido 1 de diciembre de 2026. <a href="https://developers.google.com/youtube/terms/developer-policies">https://developers.google.com/youtube/terms/developer-policies</a>.
+</div>
+<div id="ref-youtubeTerms" class="csl-entry" role="listitem">
+Google for Developers. s.&nbsp;f.-b. <span>«YouTube API Services Terms of Service»</span>. Accedido 1 de diciembre de 2026. <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service">https://developers.google.com/youtube/terms/api-services-terms-of-service</a>.
+</div>
+<div id="ref-hudlStatsBomb" class="csl-entry" role="listitem">
+Hudl StatsBomb. s.&nbsp;f.-a. <span>«StatsBomb Data and Analytics»</span>. Accedido 1 de diciembre de 2026. <a href="https://statsbomb.com/what-we-do/">https://statsbomb.com/what-we-do/</a>.
+</div>
+<div id="ref-statsbombOpenData" class="csl-entry" role="listitem">
+Hudl StatsBomb. s.&nbsp;f.-b. <span>«StatsBomb Open Data»</span>. Accedido 1 de diciembre de 2026. <a href="https://github.com/hudl/open-data">https://github.com/hudl/open-data</a>.
+</div>
+<div id="ref-wyscoutPlatform" class="csl-entry" role="listitem">
+Hudl Wyscout. s.&nbsp;f. <span>«Wyscout Football Scouting Platform»</span>. Accedido 1 de diciembre de 2026. <a href="https://www.hudl.com/products/wyscout">https://www.hudl.com/products/wyscout</a>.
+</div>
+<div id="ref-langchainAgents" class="csl-entry" role="listitem">
+LangChain. s.&nbsp;f. <span>«Agents Documentation»</span>. Accedido 1 de diciembre de 2026. <a href="https://docs.langchain.com/oss/python/langchain/agents">https://docs.langchain.com/oss/python/langchain/agents</a>.
+</div>
+<div id="ref-hota" class="csl-entry" role="listitem">
+<span class="nocase">Luiten, Jonathon, Aljosa Osep, Patrick Dendorfer, et&nbsp;al.</span> 2021. <span>«HOTA: A Higher Order Metric for Evaluating Multi-object Tracking»</span>. <em>International Journal of Computer Vision</em>, advance online publication. <a href="https://doi.org/10.1007/s11263-020-01375-2">https://doi.org/10.1007/s11263-020-01375-2</a>.
+</div>
+<div id="ref-metricaPlatform" class="csl-entry" role="listitem">
+Metrica Sports. s.&nbsp;f.-a. <span>«Metrica Sports Video Analysis»</span>. Accedido 1 de diciembre de 2026. <a href="https://www.metrica-sports.com/help-center/playbase-tutorials/welcome-to-metrica-playbase">https://www.metrica-sports.com/help-center/playbase-tutorials/welcome-to-metrica-playbase</a>.
+</div>
+<div id="ref-metricaSample" class="csl-entry" role="listitem">
+Metrica Sports. s.&nbsp;f.-b. <span>«Sample Tracking and Event Data»</span>. Accedido 1 de diciembre de 2026. <a href="https://github.com/metrica-sports/sample-data">https://github.com/metrica-sports/sample-data</a>.
+</div>
+<div id="ref-networkxDocs" class="csl-entry" role="listitem">
+NetworkX Developers. s.&nbsp;f. <span>«NetworkX Documentation»</span>. Accedido 1 de diciembre de 2026. <a href="https://networkx.org/documentation/stable/">https://networkx.org/documentation/stable/</a>.
+</div>
+<div id="ref-opencvHomography" class="csl-entry" role="listitem">
+OpenCV Team. s.&nbsp;f. <span>«Feature Detection and Homography Tutorial»</span>. Accedido 1 de diciembre de 2026. <a href="https://docs.opencv.org/4.x/d1/de0/tutorial_py_feature_homography.html">https://docs.opencv.org/4.x/d1/de0/tutorial_py_feature_homography.html</a>.
+</div>
+<div id="ref-openrouterModels" class="csl-entry" role="listitem">
+OpenRouter. s.&nbsp;f.-a. <span>«List Models API»</span>. Accedido 1 de diciembre de 2026. <a href="https://openrouter.ai/docs/api/api-reference/models/get-models">https://openrouter.ai/docs/api/api-reference/models/get-models</a>.
+</div>
+<div id="ref-openrouterVideoInput" class="csl-entry" role="listitem">
+OpenRouter. s.&nbsp;f.-b. <span>«Multimodal Video Input»</span>. Accedido 1 de diciembre de 2026. <a href="https://openrouter.ai/docs/guides/overview/multimodal/video">https://openrouter.ai/docs/guides/overview/multimodal/video</a>.
+</div>
+<div id="ref-motMetrics" class="csl-entry" role="listitem">
+Ristani, Ergys, Francesco Solera, Rui Zou, Rita Cucchiara, y Carlo Tomasi. 2016. <span>«Performance Measures and a Data Set for Multi-Target, Multi-Camera Tracking»</span>. <em>European Conference on Computer Vision Workshops</em>. <a href="https://arxiv.org/abs/1609.01775">https://arxiv.org/abs/1609.01775</a>.
+</div>
+<div id="ref-roboflowSports" class="csl-entry" role="listitem">
+Roboflow. s.&nbsp;f. <span>«Sports Computer Vision Projects and Datasets»</span>. Accedido 1 de diciembre de 2026. <a href="https://roboflow.com/ai/sports-analytics">https://roboflow.com/ai/sports-analytics</a>.
+</div>
+<div id="ref-soccerTrackPaper" class="csl-entry" role="listitem">
+Scott, Atom, Ikuma Uchida, Kento Kuroda, Yufi Kim, y Keisuke Fujii. 2025. <em>SoccerTrack v2: A Full-Pitch Multi-View Soccer Dataset for Game State Reconstruction</em>. <a href="https://arxiv.org/abs/2508.01802">https://arxiv.org/abs/2508.01802</a>.
+</div>
+<div id="ref-xtFramework" class="csl-entry" role="listitem">
+Singh, Karun. 2018. <em>Introducing Expected Threat</em>. <a href="https://karun.in/blog/expected-threat.html">https://karun.in/blog/expected-threat.html</a>.
+</div>
+<div id="ref-skillcornerTracking" class="csl-entry" role="listitem">
+SkillCorner. s.&nbsp;f. <span>«Tracking Data and Football Analytics»</span>. Accedido 1 de diciembre de 2026. <a href="https://www.skillcorner.com/sports/football">https://www.skillcorner.com/sports/football</a>.
+</div>
+<div id="ref-soccernetCalibration" class="csl-entry" role="listitem">
+SoccerNet. s.&nbsp;f.-a. <span>«SoccerNet Camera Calibration Challenge»</span>. Accedido 1 de diciembre de 2026. <a href="https://www.soccer-net.org/challenges/camera-calibration">https://www.soccer-net.org/challenges/camera-calibration</a>.
+</div>
+<div id="ref-soccerNetData" class="csl-entry" role="listitem">
+SoccerNet. s.&nbsp;f.-b. <span>«SoccerNet Data Access»</span>. Accedido 1 de diciembre de 2026. <a href="https://www.soccer-net.org/data">https://www.soccer-net.org/data</a>.
+</div>
+<div id="ref-soccerTrackV2" class="csl-entry" role="listitem">
+SoccerTrack v2 Authors. s.&nbsp;f.-a. <span>«SoccerTrack v2 Dataset and Code Repository»</span>. Accedido 1 de diciembre de 2026. <a href="https://github.com/AtomScott/SoccerTrack-v2">https://github.com/AtomScott/SoccerTrack-v2</a>.
+</div>
+<div id="ref-soccerTrackLicense" class="csl-entry" role="listitem">
+SoccerTrack v2 Authors. s.&nbsp;f.-b. <span>«SoccerTrack v2 Dataset Licence»</span>. Accedido 1 de diciembre de 2026. <a href="https://github.com/AtomScott/SoccerTrack-v2/blob/main/LICENSE-DATA">https://github.com/AtomScott/SoccerTrack-v2/blob/main/LICENSE-DATA</a>.
+</div>
+<div id="ref-pitchControl" class="csl-entry" role="listitem">
+Spearman, William. 2018. <em>Beyond Expected Goals</em>. <a href="https://www.sloansportsconference.com/research-papers/beyond-expected-goals">https://www.sloansportsconference.com/research-papers/beyond-expected-goals</a>.
+</div>
+<div id="ref-xgStatsBomb" class="csl-entry" role="listitem">
+StatsBomb. s.&nbsp;f. <span>«Expected Goals (xG) Explained»</span>. Accedido 1 de diciembre de 2026. <a href="https://statsbomb.com/soccer-metrics/expected-goals-xg-explained/">https://statsbomb.com/soccer-metrics/expected-goals-xg-explained/</a>.
+</div>
+<div id="ref-ultralyticsDocs" class="csl-entry" role="listitem">
+Ultralytics. s.&nbsp;f. <span>«Ultralytics YOLO Documentation»</span>. Accedido 1 de diciembre de 2026. <a href="https://docs.ultralytics.com/">https://docs.ultralytics.com/</a>.
+</div>
+<div id="ref-tacticAIPaper" class="csl-entry" role="listitem">
+<span class="nocase">Wang, Zhe, Petar Veličković, Daniel Hennes, et&nbsp;al.</span> 2024. <span>«TacticAI: an AI assistant for football tactics»</span>. <em>Nature Communications</em> 15. <a href="https://doi.org/10.1038/s41467-024-45965-x">https://doi.org/10.1038/s41467-024-45965-x</a>.
+</div>
+<div id="ref-deepsort" class="csl-entry" role="listitem">
+Wojke, Nicolai, Alex Bewley, y Dietrich Paulus. 2017. <span>«Simple Online and Realtime Tracking with a Deep Association Metric»</span>. <em>2017 IEEE International Conference on Image Processing</em>, advance online publication. <a href="https://doi.org/10.1109/ICIP.2017.8296962">https://doi.org/10.1109/ICIP.2017.8296962</a>.
+</div>
+<div id="ref-bytetrack" class="csl-entry" role="listitem">
+<span class="nocase">Zhang, Yifu, Peize Sun, Yi Jiang, et&nbsp;al.</span> 2022. <span>«ByteTrack: Multi-Object Tracking by Associating Every Detection Box»</span>. <em>European Conference on Computer Vision</em>. <a href="https://arxiv.org/abs/2110.06864">https://arxiv.org/abs/2110.06864</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script src="assets/js/prototypes.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>AI Product Lab · Propuestas académicas</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Sitio estático creado con Quarto</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

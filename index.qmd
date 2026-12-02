@@ -1,0 +1,62 @@
+---
+title: "Maestría en Ciencia de Datos"
+subtitle: "Product Development"
+page-layout: full
+---
+
+::: {.hero-panel}
+# Propuestas de proyecto
+
+Tres propuestas académicas de inteligencia artificial aplicada para analizar su problema, datos, métodos y viabilidad de implementación.
+
+[Explorar las propuestas](#propuestas){.btn .btn-primary .hero-cta}
+[Comparar proyectos](comparison.qmd){.btn .btn-outline-light}
+:::
+
+## Propuestas de producto {#propuestas}
+
+Tres problemas distintos, con sus propios datos, usuarios y decisiones de diseño. Las tarjetas presentan el foco de cada iniciativa; la comparativa permite revisar sus alcances en conjunto.
+
+::: {.product-grid}
+::: {.product-card .music-card}
+<p class="eyebrow"><span>01</span> · MÚSICA · DESCUBRIMIENTO</p>
+
+### Music DNA
+
+<p>Una capa de inteligencia musical para descubrir, entender y organizar canciones con control explícito sobre sonido, letras, contexto y diversidad.</p>
+
+<p class="tech-list"><span>Content-based ranking</span><span>Audio + texto</span><span>FastAPI · React</span></p>
+
+[Explorar Music DNA <span aria-hidden="true">↗</span>](music_dna.qmd){.card-link}
+:::
+
+::: {.product-card .mind-card}
+<p class="eyebrow"><span>02</span> · ENTREVISTAS · EVIDENCIA</p>
+
+### MindTrace
+
+<p>Una plataforma para explorar entrevistas con métricas lingüísticas, relaciones entre declaraciones y trazabilidad hasta el fragmento que sustenta cada observación.</p>
+
+<p class="tech-list"><span>NLP · NLI</span><span>NetworkX</span><span>FastAPI · React</span></p>
+
+[Explorar MindTrace <span aria-hidden="true">↗</span>](mindtrace.qmd){.card-link}
+:::
+
+::: {.product-card .tactical-card}
+<p class="eyebrow"><span>03</span> · FÚTBOL · ANÁLISIS</p>
+
+### Tactical IQ
+
+<p>Un asistente conversacional para explorar partidos mediante evidencia de eventos, datos espaciales y video autorizado cuando esté disponible.</p>
+
+<p class="tech-list"><span>Analítica de eventos</span><span>Tracking adaptativo</span><span>OpenCV · NetworkX</span></p>
+
+[Explorar Tactical IQ <span aria-hidden="true">↗</span>](tactical_iq.qmd){.card-link}
+:::
+:::
+
+## Explorar y comparar
+
+Cada propuesta incluye investigación, arquitectura, riesgos y una demostración de interfaz. Los prototipos son simulaciones locales y no representan productos funcionales.
+
+[Abrir comparativa de propuestas](comparison.qmd){.btn .btn-primary .hero-cta}

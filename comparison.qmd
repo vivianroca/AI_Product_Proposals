@@ -1,0 +1,124 @@
+---
+title: "Comparación de propuestas"
+description: "Comparación académica y matriz de decisión para AI Product Lab."
+---
+
+## Propósito y método
+
+Esta página sintetiza las propuestas documentadas de **Music DNA**, **MindTrace** y **Tactical IQ** para ayudar al equipo a discutir cuál puede implementar en siete días. Las comparaciones cualitativas se derivan de las fuentes, dependencias, alcance y planes descritos en cada propuesta. No son resultados de experimentos ni una selección del equipo.
+
+La matriz interactiva es un análisis multicriterio preliminar. Cada puntuación de 1 a 5 y cada peso son juicios de planificación que se pueden editar; sirven para hacer explícitos los supuestos y explorar escenarios, no para medir calidad objetiva. Las puntuaciones se justifican criterio por criterio debajo de cada valor.
+
+## Comparación de las propuestas
+
+En las escalas verbales, **más favorable** indica menor fricción, menor riesgo o mayor disponibilidad. Los costos son escenarios condicionados, no cotizaciones: se supone equipo ya disponible y dependencias open source/locales; licencias, servicios comerciales y alojamiento requieren presupuesto y verificación propios.
+
+| Criterio | Music DNA | MindTrace | Tactical IQ |
+|:--|:--|:--|:--|
+| **Problema y propuesta de valor** | Descubrimiento musical multimodal con preferencias explícitas, contexto de sesión y explicación por canción. | Navegación de entrevistas con métricas reproducibles y vínculos revisables entre afirmaciones y fuentes. | Consulta de partidos mediante evidencia de eventos, visualización táctica y respuestas adaptadas a las modalidades disponibles. |
+| **Innovación potencial** | Hipótesis de diferenciación: mixer controlable que combina sonido, letras autorizadas, contexto y diversidad; compite con experiencias de playlist conversacional existentes [@spotifyAIPlaylist; @youtubeAskMusic; @cyaniteDocs]. | Hipótesis: analizar preguntas y respuestas, comparar declaraciones y conservar procedencia temporal en un grafo; no se afirma novedad absoluta frente a suites y corpus existentes [@hirevueScience; @eventGraph]. | Hipótesis: herramienta conversacional que combina modalidades disponibles, métricas calculadas y abstención explícita; integra piezas que ya existen en herramientas comerciales y proyectos académicos [@tacticAI; @statsbombOpenData]. |
+| **Disponibilidad de datos para el MVP** | Media-baja: metadatos y características dependen de la fuente y licencia; no usar Spotify como entrada del motor. Un catálogo académico acotado o fixtures autorizados son la contingencia [@mtgJamendo; @millionSong; @spotifyPolicy]. | Media: se puede iniciar con escenarios ficticios; entrevistas reales necesitan consentimiento y condiciones de uso. MIT Interview, C.R.I.M.E. y AVI-Personality no se tratan como corpus abierto sin trámite [@mitInterviewDataset; @crimeDataset; @aviPersonality]. | Media: StatsBomb Open Data cubre eventos seleccionados; SoccerTrack v2 ofrece video y anotaciones, pero el acceso a archivos está condicionado a aceptar sus términos y compartir información de contacto [@statsbombOpenData; @soccerTrackV2; @soccerTrackLicense]. |
+| **Restricciones de licencias** | Altas para letras, audio comercial y uso de catálogos de plataformas. Licencia académica por pista no implica redistribución ni uso comercial; las APIs oficiales conservan políticas y scopes propios [@spotifyPolicy; @musixmatchApi; @mtgJamendo]. | Altas para relatos, voz, imagen y datos personales. Consentimiento, minimización, retención limitada y autorización de procesamiento externo son requisitos de diseño; las licencias de datasets no son transferibles entre usos [@crimeDataset; @aviPersonality]. | Medias-altas: revisar licencia y atribución por dataset; acceso público a un video no concede descarga, análisis externo ni redistribución. CC BY 4.0 de SoccerTrack requiere atribución y no elimina la compuerta de acceso [@soccerTrackLicense; @youtubeTerms; @youtubePolicy]. |
+| **Modelos preentrenados** | Alta oferta de embeddings y herramientas MIR; los pesos/datos y la licencia deben validarse para la tarea y el catálogo [@clapPaper; @multilingualE5; @bgeM3; @essentiaModels]. | Alta oferta para ASR, NLP, embeddings y NLI; desempeño para español local, transcripciones ruidosas y etiquetas de entrevista no está validado [@whisperModelCard; @spacyPipelines; @xnli; @sentenceTransformers]. | Alta para detección y seguimiento de objetos, además de modelos de video; un detector o VLM no sustituye calibración, anotación ni tracking válido de partido [@ultralyticsDocs; @bytetrack; @geminiVideo]. |
+| **Madurez tecnológica** | Alta para ranking content-based, embeddings, análisis acústico y APIs; menor para obtener una fuente unificada de letras/audio con derechos adecuados. | Alta para métricas textuales, ASR, NER y grafos; media para extracción de afirmaciones y NLI contextual confiable. | Alta para estadísticas de eventos y visualizaciones; media para comprensión de video; tracking y coordenadas requieren datos sincronizados/calibrados. |
+| **Complejidad algorítmica** | Media en el alcance propuesto: normalización, similitud y ranking híbrido; alta para letras multilingües y extracción fiable de audio a escala. | Media para medidas reproducibles y recuperación; alta para NLI, atribución de acontecimientos y distinción entre diferencia y contradicción. | Media para eventos y redes; alta para visión, calibración, trayectorias y métricas espaciales. |
+| **Complejidad de integración** | Media-alta: catálogo, licencias por modalidad, perfiles separados y exportación con OAuth deben acoplarse sin depender de una plataforma. | Media: transcripción, segmentos, grafo y citas se pueden desacoplar, aunque permisos y trazabilidad requieren controles consistentes. | Alta: alinear partido, reloj, coordenadas, video, eventos y tracking es una condición previa a las métricas multimodales. |
+| **Dependencia de servicios externos** | Baja en demo local; alta si se requiere catálogo licenciado, letras, proveedor LLM, OAuth, reproductor o ranking actual. | Baja en MVP textual local; alta si se incorpora ASR/LLM remoto o contenido audiovisual. | Baja con un archivo autorizado local; alta para inferencia de video en nube, fuentes estadísticas contratadas o ingesta de video externo. |
+| **Costo estimado de implementación** | Bajo a medio en dinero bajo supuestos locales; alto e indeterminado para derechos de letras/audio o servicios comerciales. Trabajo estimado de equipo detallado en la propuesta, sin tarifas inventadas. | Bajo a medio en dinero con datos ficticios y hardware disponible; sube con transcripción, GPU, almacenamiento seguro, revisión y servicios. No hay cotización sin proveedor y volumen. | Bajo a medio con un dataset pequeño de eventos; medio-alto si exige descarga, almacenamiento y procesamiento de video/tracking. No hay cotización de API/inferencia en la propuesta. |
+| **Costo operativo** | Indeterminado para producto real: catálogo/licencias, almacenamiento, inferencia y acuerdos por proveedor son variables. MVP sin API presupone equipo existente. | Indeterminado con datos reales: almacenamiento protegido, cómputo y retención tienen costo; procesamiento local no incluye horas, energía ni hardware. | Indeterminado para video/VLM; crece con duración, resolución, frecuencia de cuadros, almacenamiento y proveedor. Los cálculos de eventos locales no requieren tarifa de inferencia. |
+| **Viabilidad en siete días** | Media: posible con catálogo acotado, características autorizadas y exportación local; no depender de letras/API comercial. | Media-alta: el alcance textual con datos ficticios/consentidos, métricas y citas está delimitado; NLI y audio quedan sujetos a pruebas. | Media: viable con un partido de eventos ya disponible; video/tracking solo si acceso, tamaño y sincronización se resuelven al inicio. |
+| **Facilidad de evaluación experimental** | Media-alta si se anotan juicios de relevancia y existe catálogo suficiente; no ejecutar comparación semántica si faltan letras autorizadas. | Alta para reglas/métricas con transcripciones anotadas; baja para generalizar hallazgos con escenarios simulados y corpus pequeño. | Media: métricas de eventos pueden verificarse determinísticamente; evaluación táctica humana y visión requieren anotaciones y cobertura comparable. |
+| **Riesgo técnico** | Medio: matching de canciones, modalidades faltantes y restricciones de endpoints pueden reducir cobertura. | Medio: errores de transcripción/citas y falsos positivos NLI; se atenúan con trazabilidad y revisión humana. | Alto: coordinación temporal/espacial, oclusiones, calibración y precisión de VLM/tracking. |
+| **Riesgo científico y ético** | Medio: permisos/copyright y perfilamiento contextual; la propuesta excluye inferencias psicológicas sensibles. | Alto: privacidad, sesgos lingüísticos y daño por sobreinterpretar contradicciones; excluye veredictos de engaño, culpabilidad, personalidad o idoneidad laboral. | Medio-alto: sesgo de cobertura, lectura causal injustificada y ranking individual sin contexto; recomendaciones quedan como hipótesis. |
+| **Experiencia de usuario** | Chat, sliders, perfiles histórico/contextual, ranking, playlist y reproductor conceptual ofrecen una demo visible y controlable. | Timeline, filtros, relaciones, citas y chat permiten revisar cómo se apoya cada observación; el valor depende de legibilidad y revisión contextual. | Campo, mapas, eventos y chat hacen visibles patrones tácticos; la interfaz debe indicar qué métricas desaparecen cuando falta una fuente. |
+| **Potencial de escalabilidad** | Alto si se obtienen catálogo y licencias sostenibles; arquitectura separa recomendador, perfil y adaptadores de plataforma. | Alto para nuevos idiomas y repositorios, condicionado a evaluación, privacidad, permisos y auditoría del flujo. | Alto para más partidos y análisis multimodal, sujeto a disponibilidad/licencias y costo de ingestión/tracking. |
+| **Continuidad como producto** | Requiere demostrar valor frente a herramientas de streaming y financiar derechos de música/letras e integraciones. | Puede continuar en investigación cualitativa y documentación de entrevistas; los usos de alto impacto requieren límites y validación estrictos. | Puede crecer a análisis/scouting; necesita acceso estable a datos y validar recomendaciones con especialistas y partidos adicionales. |
+
+## Matriz de decisión interactiva
+
+La función calcula:
+
+<div class="decision-formula" role="math" aria-label="Score del proyecto j es la suma de los pesos por sus puntuaciones, dividida entre la suma de los pesos"><span>Score(j) = [ Σ<sub>i</sub> w<sub>i</sub> × s<sub>ij</sub> ] / [ Σ<sub>i</sub> w<sub>i</sub> ]</span></div>
+
+Cada criterio se puntúa de **1 (menos favorable)** a **5 (más favorable)**. En riesgo, por ejemplo, una puntuación alta significa menor riesgo; en costo, significa un escenario más favorable bajo los supuestos descritos. Los pesos van de 0 a 5 y expresan prioridad relativa. Si todos los pesos son cero, no se muestra ranking.
+
+```{=html}
+<section class="decision-tool" id="decision-tool" aria-labelledby="decision-tool-title" data-decision-matrix>
+  <div class="decision-heading">
+    <div>
+      <p class="decision-kicker">HERRAMIENTA DE APOYO · PUNTUACIONES CUALITATIVAS</p>
+      <h3 id="decision-tool-title">Explora distintos criterios de selección</h3>
+      <p>Los valores preliminares resumen los argumentos de esta página. Modifica pesos y escenario para observar cómo cambian las prioridades.</p>
+    </div>
+    <div class="decision-controls">
+      <label for="decision-scenario">Escenario</label>
+      <select id="decision-scenario" aria-label="Escenario de evaluación">
+        <option value="balanced">Evaluación equilibrada</option>
+        <option value="sevenDays">Prioridad: terminar en siete días</option>
+        <option value="innovation">Prioridad: innovación</option>
+        <option value="rigor">Prioridad: rigor científico</option>
+        <option value="scalability">Prioridad: escalabilidad del producto</option>
+        <option value="custom" disabled hidden>Pesos personalizados</option>
+      </select>
+      <button type="button" id="decision-reset" class="decision-reset">Restablecer pesos</button>
+    </div>
+  </div>
+  <p class="decision-disclaimer"><strong>Lectura responsable:</strong> son estimaciones cualitativas de planificación, no medidas experimentales, pronósticos de éxito ni decisión automática. Un ranking puede cambiar al modificar los supuestos; la elección corresponde al equipo y al curso.</p>
+  <div class="decision-results" id="decision-results" aria-live="polite" aria-label="Ranking ponderado de las propuestas">
+    <p>Activa JavaScript para calcular el ranking local.</p>
+  </div>
+  <div class="decision-table-wrap" tabindex="0" role="region" aria-label="Puntuaciones y razones por criterio; desplazamiento horizontal disponible">
+    <table class="decision-score-table">
+      <thead><tr><th scope="col">Criterio y peso</th><th scope="col">Music DNA</th><th scope="col">MindTrace</th><th scope="col">Tactical IQ</th></tr></thead>
+      <tbody id="decision-score-rows"></tbody>
+    </table>
+  </div>
+  <p class="decision-footnote">Cada nota bajo una puntuación resume un supuesto presente en la propuesta. Antes de decidir, verifica permiso y acceso a datos, hardware del equipo y criterios de evaluación del curso. Las tres propuestas contemplan modo de contingencia.</p>
+</section>
+```
+
+### Cómo leer y ajustar la matriz
+
+El escenario aplica pesos editables; no cambia las puntuaciones de los proyectos. Cada celda conserva una justificación para mostrar qué supuesto sostiene la nota. Las estimaciones pueden y deben cambiar si el equipo obtiene nueva evidencia, acceso a datos o información de costos.
+
+## Comparación de los MVP
+
+| Producto | Entregable previsto al día 7 | Disponible dentro del alcance | Condicionado a una prueba o permiso | Futuras versiones |
+|:--|:--|:--|:--|:--|
+| **Music DNA** | Aplicación web demo con catálogo autorizado y pequeño, ranking reproducible, controles de Discovery Mixer, perfiles separado histórico/contextual, explicaciones por atributos y playlist local. | Consulta de demo, sliders funcionales, recomendaciones content-based y exportación local; backend de producto no forma parte de este sitio. | Extracción de audio si licencia/hardware lo permiten; letras si el corpus autoriza análisis; OAuth/exportación de plataforma tras aprobación y revisión de políticas; reproducción oficial bajo requisitos de cuenta. | Catálogo comercial amplio, integración multiplataforma, voz/móvil, personalización longitudinal y experimentación de escala. |
+| **MindTrace** | API y web para transcripciones ficticias o consentidas con turnos, métricas descriptivas, etiquetas de preguntas basadas en reglas, vínculos/citas, grafo local y chat de recuperación determinista. | Timeline, MATTR/frecuencias, comparación prudente y trazabilidad en escenarios ficticios; interfaz de esta página no implementa API. | Entrevistas reales requieren consentimiento; NLI/embeddings necesitan prueba local y revisión; ASR/diarización dependen de audio, cómputo y anotación autorizados. | Audio/video, análisis multilingüe validado, colaboración y corpus aprobado, auditoría longitudinal con revisión especializada. |
+| **Tactical IQ** | API y web sobre un partido con datos autorizados, resumen y al menos tres métricas reproducibles de eventos, mapa/red de pases, comparación de periodos, chat con citas y abstención si falta fuente. | Eventos de un único encuentro y visualizaciones; puede degradarse a eventos sin video/tracking. | Seleccionar archivo y licencia dentro del primer día; tracking solo con trayectorias sincronizadas/calibradas; VLM solo tras medir acceso, precisión, latencia y costo. | Ingesta de partidos completos, tracking automático, análisis en vivo, perfiles de equipos/jugadores y modelos espaciales avanzados. |
+
+La tabla describe objetivos de implementación, no capacidades ejecutadas. Los prototipos publicados en este sitio continúan siendo **simulaciones locales** sin conexión a APIs, backend ni modelos reales.
+
+## Cronograma comparado de siete días
+
+| Día | Music DNA | MindTrace | Tactical IQ |
+|:--:|:--|:--|:--|
+| **1** | Elegir corpus pequeño; revisar licencia y procedencia; alternativa sin API comercial. | Definir esquema y anotación; preparar transcripciones ficticias o consentidas. | Confirmar permiso, acceso, esquema y tamaño; cambiar a StatsBomb si el gate bloquea. |
+| **2** | Ingestar y normalizar catálogo/metadata; configurar UI y API. | Implementar segmentos, timestamps y métricas deterministas. | Ingerir el mismo partido y normalizar periodo, reloj y orientación. |
+| **3** | Calcular señales autorizadas y similitud de contenido. | Añadir reglas de preguntas, temas y extracción revisable. | Implementar conteos, tasas, periodos y red de pases. |
+| **4** | Conectar ranking, sliders y explicaciones. | Comparar afirmaciones; probar NLI solo si modelo/datos lo permiten. | Añadir medidas espaciales únicamente si tracking calibrado está listo. |
+| **5** | Añadir perfil contextual/histórico y playlist local. | Crear grafo con trazabilidad y chat de recuperación. | Integrar chat determinista, abstención y recomendación como hipótesis. |
+| **6** | Evaluación offline/humana; Dockerfile, Compose, README y `.env.example`. | Evaluación/análisis de errores; contenedores y documentación del curso. | Revisar exactitud, cobertura y evidencia; contenedores/documentación. |
+| **7** | Correcciones, aceptación, presentación y registro de límites. | Prueba end-to-end, correcciones, demo y limitaciones. | Integración y demo; registrar si la entrega final usa solo eventos. |
+
+## Bloqueadores y contingencias
+
+| Proyecto | Bloqueador que puede recortar alcance | Contingencia para terminar el MVP |
+|:--|:--|:--|
+| **Music DNA** | Acceso legal a audio/letras/características; cobertura de catálogo; límites de APIs y condiciones de cuentas; demora de OAuth/exportación. La política de Spotify restringe el análisis de contenido de su servicio para crear perfiles/métricas y su uso en entrenamiento de IA, por lo que no es entrada del recomendador [@spotifyPolicy; @spotifyChanges]. | Usar dataset académico cuyo permiso cubra el análisis planificado y documentar atribución/uso por pista; si no hay audio/letras autorizados, usar metadata/features permitidas o catálogo sintético solo para demostrar UI. Hacer playlist local exportable; no esperar integración comercial. |
+| **MindTrace** | No obtener entrevistas con consentimiento; datos sensibles; transferencia cloud no aprobada; modelos lingüísticos/NLI poco validados para dialecto y contexto; contradicción falsa por transcripción o pregunta inductiva. | Crear dos escenarios ficticios anotados por el equipo y distinguirlos de datos reales. Entregar métricas deterministas y recuperación con citas; eliminar NLI, ASR y LLM si no pasan prueba. Las afirmaciones permanecen como “posibles diferencias” para revisión humana. |
+| **Tactical IQ** | Video y anotaciones pueden estar sujetos a gate, gran tamaño y sincronización; tracking requiere cobertura/calibración; VLM puede fallar en tiempos y conteos. SoccerTrack v2 exige aceptar condiciones de acceso del dataset aunque su licencia sea CC BY 4.0 [@soccerTrackV2; @soccerTrackLicense]. | Gate de selección el día 1. Si no hay acceso a video/tracking, usar eventos de un mismo partido de StatsBomb Open Data, desactivar métricas espaciales y mostrar abstención para distancia/velocidad. No emparejar con otro partido ni usar un video público sin autorización [@statsbombOpenData; @youtubePolicy]. |
+
+## Auditoría de alcance y requisitos del curso
+
+Las tres propuestas definen un MVP de siete días para dos integrantes, distinguen datos ficticios/simulados de evidencia real y no presentan resultados experimentales como ya ejecutados. Las estimaciones de esfuerzo se expresan como jornadas o rangos condicionados; no se fijan costos monetarios de proveedor sin plan, volumen y cotización. La arquitectura propuesta en cada caso contempla **FastAPI**, repositorio público, README, Dockerfile propio, Docker Compose, variables protegidas y `.env.example`; esos elementos corresponden a la implementación posterior del producto. La web de esta fase es estática y no los implementa.
+
+Las contingencias mantienen el foco académico y reducen alcance antes que relajar derechos, consentimiento o validez: catálogo autorizado para música, texto ficticio/consentido para entrevistas y datos de eventos autorizados para fútbol. Las puntuaciones y recomendación generadas por la herramienta son transparentes, editables y no deciden el proyecto por el equipo.
+
+## Preguntas para la selección
+
+- ¿Qué fuente autorizada y un conjunto de evaluación estarán listos en el primer día?
+- ¿Qué capacidades pueden validarse de manera reproducible con dos integrantes en siete días?
+- ¿Qué incertidumbre de acceso, licencia o hardware puede eliminarse antes de comprometer el MVP?

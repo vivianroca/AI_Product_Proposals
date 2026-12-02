@@ -1,0 +1,311 @@
+---
+title: "Tactical IQ"
+subtitle: "AI Football Analyst"
+description: "Propuesta de asistente conversacional para análisis táctico de fútbol con evidencia estadística, espacial y visual."
+product: "tactical"
+---
+
+::: {.product-hero .tactical-hero}
+<p class="eyebrow">FÚTBOL · ANÁLISIS · ESTRATEGIA</p>
+
+# Del juego a preguntas tácticas.
+
+**Tactical IQ** plantea una capa de análisis que permite explorar un partido en lenguaje natural y revisar la evidencia detrás de cada respuesta. Integra capacidades de acuerdo con los datos disponibles: video autorizado, eventos y, cuando existe, tracking sincronizado. Las conclusiones prescriptivas se muestran como hipótesis para revisión del cuerpo técnico, nunca como garantías causales.
+:::
+
+## 1. Resumen ejecutivo
+
+La propuesta combina un explorador de partidos, visualizaciones tácticas y un asistente con herramientas analíticas. Organiza sus respuestas en tres niveles: **descriptivo** (qué registran las fuentes), **diagnóstico** (qué patrones observables pudieron contribuir al desarrollo) y **prescriptivo** (qué ajustes se podrían probar). Una interpretación táctica no demuestra por sí sola causalidad: Tactical IQ debe señalar el dato y el tramo que la motivan, además de incertidumbre y datos ausentes.
+
+El MVP de siete días para dos personas se acota a un solo partido de demostración con datos autorizados ya disponibles. La ruta preferida es examinar un encuentro de SoccerTrack v2, que publica video panorámico y anotaciones sincronizadas de tracking/eventos bajo CC BY 4.0, sujeto a obtener acceso y elegir un subconjunto que quepa en el almacenamiento disponible [@soccerTrackV2; @soccerTrackPaper]. La colección completa ronda 145 GB, de modo que no es un insumo razonable para descargar íntegra durante el sprint. Si no se obtiene acceso al subconjunto, contingencia: un partido del conjunto de eventos abiertos de StatsBomb para demostrar consultas y visualizaciones de eventos; se desactiva análisis de video/tracking y no se juntan datos de partidos distintos [@statsbombOpenData].
+
+## 2. Problema y oportunidad
+
+Los paneles convencionales exponen métricas, pero el analista aún debe vincularlas con secuencias del juego, formaciones, fase, rival y periodo. La revisión manual del video y la lectura de tablas consumen tiempo, mientras que los niveles de acceso a proveedores de datos y video varían entre clubes profesionales, equipos pequeños y analistas independientes. Una métrica aislada —por ejemplo, volumen de pases— no explica si el equipo superó una presión o si esos pases fueron progresivos.
+
+La oportunidad es hacer preguntas sobre un partido y recibir respuestas que permitan saltar a eventos y visualizaciones comprobables. La disponibilidad desigual impone un diseño adaptativo: con video se puede apoyar una revisión cualitativa; eventos estructurados permiten calcular frecuencias y redes; trayectorias calibradas habilitan medidas espaciales. Los modelos de visión y lenguaje pueden omitir objetos, confundir oclusiones y tiempos, y no sustituyen tracking validado ni juicio táctico [@soccerNetData; @geminiVideo; @tacticAI].
+
+## 3. Público objetivo y propuesta de valor
+
+| Usuario | Necesidad | Valor propuesto |
+|---|---|---|
+| Entrenador de equipo amateur o formativo | Revisar un partido y convertir observaciones en preguntas de entrenamiento | Consultas en lenguaje natural con referencias a eventos disponibles y límites explícitos |
+| Analista independiente | Explorar secuencias, redes y diferencias entre periodos | Herramientas reproducibles sobre archivos de eventos/tracking autorizados |
+| Aficionado avanzado o estudiante | Entender una hipótesis táctica y sus datos | Explicaciones graduadas, visualización de campo y reconocimiento de lo que no se sabe |
+
+No se propone decidir alineaciones automáticamente ni clasificar jugadores con una puntuación universal. Las comparaciones individuales requieren posición, rol, minutos, contexto de equipo y definición de cada evento.
+
+## 4. Experiencia del usuario
+
+### Match Explorer y Tactical Dashboard
+
+El usuario elige un partido y ve marcador, alineaciones, formaciones declaradas o inferidas, eventos y secuencias. Los mapas de calor, disparos, progresión y redes de pases solo aparecen si la fuente trae los datos necesarios. El nivel de tracking puede sumar posiciones, compactación, distancia entre líneas y ocupación espacial; estos elementos nunca se estiman a partir de un marcador o de eventos incompletos.
+
+### Player Intelligence
+
+Presenta contribuciones ofensivas y defensivas —pases completados/progresivos, recuperaciones, disparos y creación— con su denominador, periodo, posición y minutos. Si existe tracking validado se pueden mostrar velocidad o distancia; si no, se indica **no disponible**. Menor valor en una métrica aislada no significa menor calidad.
+
+### Tactical Diagnosis, Strategy Advisor y Tactical Chat
+
+El chat enruta preguntas a herramientas como `get_match_summary`, `get_match_events`, `get_team_metrics`, `get_player_metrics`, `get_team_formation`, `analyze_passing_network`, `analyze_spaces`, `compare_periods`, `get_video_evidence` y `propose_tactical_adjustments`. La herramienta calcula o recupera datos; el modelo solo formula una explicación basada en esa salida. Una recomendación enumera evidencia, supuesto y alternativa a validar. Si preguntan “¿quién corrió más?” sin tracking, responde que no se puede determinar y especifica que requiere trayectorias calibradas.
+
+### Tres niveles adaptativos de datos
+
+1. **Video autorizado:** revisión cualitativa, secuencias visibles y referencias temporales con incertidumbre; no garantiza conteos completos ni métricas físicas.
+2. **Video + eventos:** pases, tiros, goles, recuperaciones, alineaciones, coordenadas de acciones y xG únicamente si la fuente lo incluye o el modelo ha sido entrenado y validado con datos adecuados.
+3. **Video + eventos + tracking:** trayectorias y métricas espaciales si las coordenadas están sincronizadas, orientadas y calibradas.
+
+No se completan huecos tomando estadísticas de otro partido. Una URL pública de video tampoco concede por sí misma autorización de descarga o de procesamiento con IA.
+
+## 5. Prototipo interactivo
+
+El prototipo de abajo es una simulación local, autocontenida y ficticia. Los nombres de equipos, marcador, cifras, jugadores y tiempos no representan un partido real ni resultados de modelos. Los controles de fuente muestran qué consultas dejarían de estar disponibles al retirar eventos o tracking.
+
+```{=html}
+<div class="tactical-lab" data-tactical-iq>
+  <header class="tactical-head">
+    <div><p class="eyebrow">MATCH INTELLIGENCE · SIMULACIÓN</p><h3>Puerto Norte <span>1 — 0</span> Deportivo Farallón</h3><p>Partido de demostración · todos los datos son ficticios</p></div>
+    <label class="tactical-match-label">PARTIDO<select id="tiq-match"><option value="demo-a">Puerto Norte vs Deportivo Farallón</option><option value="demo-b">Unión del Valle vs Atlético Bruma</option></select></label>
+  </header>
+  <div class="tactical-sourcebar">
+    <strong>Fuentes del partido</strong>
+    <label><input type="checkbox" data-source="video" checked> Video autorizado</label>
+    <label><input type="checkbox" data-source="events" checked> Eventos</label>
+    <label><input type="checkbox" data-source="tracking" checked> Tracking</label>
+    <span id="tiq-source-status" aria-live="polite">Demo: video + eventos + tracking</span>
+  </div>
+  <div class="tactical-grid">
+    <section class="tiq-panel tiq-main-panel">
+      <div class="tiq-panel-title"><div><span class="tiq-kicker">CAMPO TÁCTICO</span><h4 id="tiq-phase-title">Progresión ofensiva</h4></div><span class="tiq-demo-pill">DATOS FICTICIOS</span></div>
+      <div class="tiq-controls"><label>Fase<select id="tiq-phase"><option value="attack">Ofensiva</option><option value="defense">Defensiva</option><option value="transition">Transición</option></select></label><label>Periodo<select id="tiq-period"><option value="first">1.er tiempo</option><option value="second">2.º tiempo</option></select></label></div>
+      <div class="tiq-pitch-wrap"><svg id="tiq-pitch" viewBox="0 0 700 440" role="img" aria-label="Campo táctico ficticio con posiciones y conexiones de pase"><rect class="pitch" x="12" y="12" width="676" height="416" rx="8"/><g class="pitch-lines"><rect x="48" y="48" width="604" height="344"/><line x1="350" y1="48" x2="350" y2="392"/><circle cx="350" cy="220" r="58"/><circle cx="350" cy="220" r="3"/><rect x="48" y="135" width="92" height="170"/><rect x="560" y="135" width="92" height="170"/><rect x="48" y="178" width="35" height="84"/><rect x="617" y="178" width="35" height="84"/></g><g id="tiq-heat" class="tiq-heat"></g><g id="tiq-links" class="tiq-links"></g><g id="tiq-players" class="tiq-players"></g><g id="tiq-advice" class="tiq-advice"></g></svg></div>
+      <div class="tiq-legend"><span><i class="home-dot"></i> Puerto Norte</span><span><i class="away-dot"></i> Farallón</span><span><i class="heat-dot"></i> zona de acción (demo)</span></div>
+      <div class="tiq-period-summary" id="tiq-period-summary" aria-live="polite"></div>
+    </section>
+    <section class="tiq-panel">
+      <div class="tiq-panel-title"><div><span class="tiq-kicker">LECTURA DEL PARTIDO</span><h4>Indicadores disponibles</h4></div></div>
+      <div class="tiq-metrics" id="tiq-metrics"></div>
+      <div class="tiq-subhead"><label for="tiq-player">Jugador · contribución de ejemplo</label><select id="tiq-player"><option value="pivot">N.º 6 · mediocentro</option><option value="wing">N.º 11 · extremo</option><option value="back">N.º 2 · lateral</option></select></div>
+      <div class="tiq-player-card" id="tiq-player-card" aria-live="polite"></div>
+    </section>
+    <section class="tiq-panel tiq-chat-panel">
+      <div class="tiq-panel-title"><div><span class="tiq-kicker">TACTICAL CHAT</span><h4>Pregunta sobre la demo</h4></div><span class="tiq-demo-pill">RESPUESTAS SIMULADAS</span></div>
+      <div class="tiq-prompts"><button type="button" data-question="¿Qué cambió entre periodos?">¿Qué cambió entre periodos?</button><button type="button" data-question="¿Quién recorrió más distancia?">¿Quién recorrió más distancia?</button><button type="button" data-question="¿Cómo penetrar la defensa?">¿Cómo penetrar la defensa?</button></div>
+      <form id="tiq-chat-form" class="tiq-chat-form"><label class="sr-only" for="tiq-question">Pregunta táctica</label><input id="tiq-question" placeholder="Pregunta táctica…"><button type="submit">Consultar</button></form>
+      <div id="tiq-answer" class="tiq-answer" aria-live="polite">Elige una pregunta. Las respuestas y tiempos son inventados para ilustrar el flujo de evidencia.</div>
+      <div class="tiq-recommendation"><span class="tiq-kicker">AJUSTE ESTRATÉGICO · HIPÓTESIS</span><div class="tiq-recommendation-layout"><div><strong>Crear amplitud y fijar al lateral</strong><p>Probar una circulación hacia banda y una llegada del interior al espacio entre lateral y central.</p><small>Evidencia ficticia: secuencias 18:20 y 33:05 · certeza no evaluada.</small></div><svg viewBox="0 0 240 110" role="img" aria-label="Esquema táctico hipotético"><rect x="2" y="2" width="236" height="106" rx="7"/><path d="M20 55 H220 M112 8 V102 M112 55 m-18 0 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0"/><path class="rec-arrow" d="M73 78 C110 66 137 42 178 26"/><circle class="rec-home" cx="73" cy="78" r="5"/><circle class="rec-home" cx="130" cy="67" r="5"/><circle class="rec-away" cx="167" cy="32" r="5"/></svg></div>
+    </section>
+  </div>
+  <footer class="tactical-foot"><span>Simulación sin backend, credenciales ni llamadas externas.</span><span>Marcas de tiempo y métricas ficticias; no son un análisis experimental.</span></footer>
+</div>
+```
+
+## 6. Estado del arte y productos existentes
+
+| Solución | Tipo y capacidad documentada | Diferencia frente a la propuesta / límite relevante |
+|---|---|---|
+| Hudl StatsBomb / Open Data | Plataforma comercial de análisis y datos de eventos; su repositorio abierto contiene competiciones seleccionadas en JSON, incluidos eventos y algunas temporadas con 360 [@statsbombOpenData; @hudlStatsBomb]. | El repositorio abierto no es video ni tracking continuo. La licencia incluida y atribución deben revisarse antes de redistribuir análisis. |
+| Wyscout | Plataforma comercial de video, scouting, estadísticas y análisis de partidos/jugadores [@wyscoutPlatform]. | Requiere acceso/condiciones comerciales; no se presupone API o derecho a extraer material para IA. |
+| SkillCorner | Proveedor comercial de tracking óptico y datos de eventos para fútbol [@skillcornerTracking]. | Alta profundidad de datos condicionada a producto y derechos; no es una fuente gratuita del MVP. |
+| Metrica Sports | Herramientas comerciales de análisis de video; el repositorio Sample Data publica tracking y eventos de partidos de muestra sincronizados, con coordenadas normalizadas [@metricaPlatform; @metricaSample]. | Los datos de muestra no incluyen video de partido en el repositorio y no se encontró una licencia explícita en la página consultada; no combinar con broadcast ajeno ni asumir redistribución permisiva. |
+| TacticAI | Investigación Google DeepMind–Liverpool para predicción y generación de alternativas en saques de esquina, usando grafos geométricos de jugadores; validada con expertos en ese dominio acotado [@tacticAI; @tacticAIPaper]. | Evidencia de asistencia táctica especializada, no un analista general de partidos completos ni una garantía de que recomendaciones mejoren resultados. |
+| SoccerNet | Benchmark académico con tareas de spotting, calibración, tracking y otras; videos protegidos sujetos a solicitud y NDA [@soccerNetData; @soccerNetPaper]. | Útil para investigación y evaluación por tareas, con condiciones de acceso y no necesariamente tracking completo de un partido. |
+| Roboflow Sports | Comunidad/proyectos de visión deportiva y datasets anotados con licencias por proyecto [@roboflowSports]. | Herramienta y recursos de CV, no una fuente uniforme de video de partidos; verificar licencia, anotaciones y cobertura del proyecto concreto. |
+
+Estas soluciones ya cubren distintas piezas del problema. La diferenciación de Tactical IQ es una **hipótesis de producto**: consultas en lenguaje natural que seleccionan cálculos apropiados para las modalidades presentes, enlazan cada respuesta a eventos/segmentos, y se abstienen con una explicación cuando falta tracking o evidencia.
+
+## 7. Innovación propuesta
+
+La propuesta combina (a) enrutamiento adaptativo por capacidades reales del partido, (b) análisis descriptivo reproducible, (c) referencias temporales y visuales, (d) diagnóstico contextual que declara supuestos y (e) alternativas tácticas presentadas como hipótesis revisables. No se atribuye novedad científica a combinar un LLM con estadísticas. La validación de diferenciación requeriría comparar la experiencia con herramientas existentes y entrevistar entrenadores/analistas.
+
+## 8. Algoritmos y fundamentos científicos
+
+### Visión por computadora
+
+| Método | Entrada → salida | Uso potencial | Límites y viabilidad |
+|---|---|---|---|
+| OpenCV, detección YOLO preentrenada | Fotogramas → cajas/clases/confianza | Detectar jugadores, árbitros y balón en fragmentos autorizados | Detección no equivale a identidad, posición de campo o evento; oclusión, resolución y cámara afectan precisión. MVP: no entrenar desde cero; evaluar un checkpoint y una secuencia corta. [@opencvHomography; @ultralyticsDocs] |
+| ByteTrack / DeepSORT | Detecciones por fotograma → tracklets/IDs temporales | Mantener identidad local de objetos entre cuadros | IDs pueden cambiar tras cortes, oclusión o jugadores similares; tracking de imagen no entrega coordenadas métricas sin calibración. [@bytetrack; @deepsort] |
+| Clasificación de equipos | Recortes de jugadores → etiqueta de equipo probable | Separar dos equipos por color/embeddings | Uniformes, iluminación, porteros, árbitros y cambios de cámara confunden; validar manualmente. |
+| Calibración + homografía | Correspondencias de líneas/puntos de imagen a campo → transformación proyectiva | Aproximar posiciones 2D sobre plano del campo | Válida para plano y cámara adecuadamente modelada; perspectiva, zoom, paneo y distorsión requieren calibración por toma. Un broadcast no muestra todos los jugadores. [@opencvHomography; @soccernetCalibration] |
+
+Para el MVP se priorizan coordenadas y anotaciones existentes frente a reconstruir detección, asociación y calibración desde video crudo. Hugging Face/Roboflow pueden alojar modelos o inferencia, pero el endpoint, derechos de entrada, retención, precio y licencia del checkpoint deben comprobarse por separado; no se envía material de usuario sin permiso.
+
+### Comprensión multimodal de video
+
+La documentación Gemini indica entradas por Files API, Cloud Storage, inline data y URLs públicas de YouTube; describe capacidad de responder sobre el contenido y referir timestamps, con máximos documentados de 20 GB de archivo en plan pagado/2 GB gratuito para Files API, 2 GB por archivo para registro de Cloud Storage y menos de 100 MB para inline [@geminiVideo]. En la documentación consultada, modelos con contexto de 1M tokens admiten hasta tres horas a baja resolución multimedia o una hora a alta; el modo estático usa 1 FPS por defecto y permite configurar muestreo hasta 24 FPS, lo que eleva tokens/costo y no elimina errores de interpretación. La resolución multimedia ajusta el presupuesto de tokens por frame, no es garantía de resolución espacial para medir el campo. El acceso de URLs de YouTube figura como función en preview: compatibilidad técnica no concede permiso de derechos ni garantiza disponibilidad de cada video. Los límites, modelos, regiones y precios cambian; cotizar la página vigente antes de ejecutar. OpenRouter documenta video como modalidad en su catálogo/endpoint multimodal sujeto a modelos compatibles y soporte de URL dependiente del proveedor, por lo que se debe comprobar el modelo exacto, formato y proveedor al momento de la prueba [@openrouterVideoInput; @openrouterModels].
+
+Procesar clips cortos reduce carga y permite contrastar referencias con una anotación temporal autorizada. El muestreo de cuadros puede perder acciones rápidas; un resumen visual no es un contador fiable de todos los pases ni una regla para medir distancia/velocidad. No se asume compatibilidad con toda URL ni con una transmisión en vivo, precisión exacta de timestamps o inferencia de identidades. El enlace de ejemplo `https://www.youtube.com/live/G3zxz-ewBxc` no permitió confirmar metadatos, titularidad, partido ni licencia en la investigación consultada; queda **no confirmado y excluido** como dependencia. Solo se contemplaría el reproductor oficial para visualización bajo sus términos, y procesamiento aparte con permiso explícito [@youtubeTerms; @youtubePolicy].
+
+### Analítica espacial
+
+Sea la posición calibrada del jugador `i` en el instante `t`, `p_i(t)=(x_i(t),y_i(t))`, en metros. Las siguientes métricas solo son válidas si hay coordenadas sincronizadas con escala y resolución temporal conocida.
+
+- **Distancia entre jugadores:** `d_ij(t) = sqrt((x_i(t)-x_j(t))^2 + (y_i(t)-y_j(t))^2)`.
+- **Longitud de trayectoria:** `D_i = Σ_t ||p_i(t+1)-p_i(t)||`; **velocidad media** `v̄_i = D_i / T`. Requiere track completo, frecuencia conocida, tratamiento de sustituciones/oclusiones y datos calibrados; la incertidumbre se acumula al interpolar.
+- **Ancho/profundidad del bloque:** extensión `max(x)-min(x)` y `max(y)-min(y)` del conjunto de jugadores definido en una fase; indicar qué jugadores y cómo se trata al portero. Una estadística de eventos no basta.
+- **Convex hull y área ocupada:** área del polígono convexo de posiciones de equipo; resume envolvente pero incluye espacios vacíos. **Voronoi:** cada punto del campo se asigna al jugador más cercano; describe proximidad geométrica, no posesión real.
+- **Densidad de eventos:** KDE `f_h(z)= (1/(n h²)) Σ_i K((z-z_i)/h)` para coordenadas de eventos `z_i`, kernel `K` y ancho `h` declarados. Es densidad de acciones registradas, no presencia continua.
+- **Superioridad numérica por zona:** `N_A(R,t)-N_B(R,t)` cuenta jugadores de cada equipo dentro de zona `R`; exige posiciones sincronizadas y definición de fase/zona. Pitch control estima probabilidad de que cada equipo llegue/controlaría una posición bajo supuestos de movimiento; no equivale a posesión y requiere parametrización y validación [@pitchControl].
+
+### Analítica de eventos y jugadores
+
+**xG** estima probabilidad de gol de un disparo dadas características como ubicación, ángulo y tipo de asistencia; es una expectativa del modelo, no el valor “real” del tiro. **xT (Expected Threat)** valora el cambio esperado de amenaza asociado a mover el balón entre zonas, condicionado a la definición y entrenamiento del modelo [@xgStatsBomb; @xtFramework]. No se entrenaría un xG/xT con muestra insuficiente en siete días: usar una fuente/documentación que ya lo provea o excluirlo.
+
+Pase progresivo requiere fijar una regla de avance hacia la portería y declarar coordenadas/orientación. Una red de pases puede representar a cada jugador como nodo y a cada pase como arista ponderada por cantidad o valor; grado/centralidad indican participación estructural, no calidad causal ni liderazgo. Para minutos `m`, una cuenta se puede expresar por 90 minutos como `r_90 = r × 90/m` cuando `m>0`, con cautela ante muestras cortas, posición y rol.
+
+### Patrones tácticos y agente
+
+Agrupar posiciones/eventos con clustering puede sugerir zonas o formaciones; la etiqueta depende de fase, posesión, alineación y umbral. Una secuencia temporal permite describir transiciones si eventos están ordenados y etiquetados. Comparar periodos exige normalizar por duración y posesión/contexto cuando exista. GNN como TacticAI es futuro de investigación, no prioridad del MVP. LangChain o tool calling controlado puede enrutar consultas, pero las herramientas computan métricas con código versionado; el LLM no inventa estadísticas ni referencias [@langchainAgents].
+
+## 9. Fuentes de datos, APIs y licencias
+
+| Fuente | Modalidad/cobertura | Acceso y licencia | Restricciones/costo | Viabilidad para el MVP |
+|---|---|---|---|---|
+| SoccerTrack v2 | 10 partidos universitarios amateur (aprox. 934 min); video panorámico por mitades, GSR con posiciones/IDs de jugadores, eventos BAS de 12 clases y subconjunto MOT; anotaciones sincronizadas [@soccerTrackV2; @soccerTrackPaper] | GitHub/Hugging Face; dataset declara CC BY 4.0; el repositorio de Hugging Face está gated: para descargar hay que iniciar sesión, aceptar las condiciones y compartir datos de contacto [@soccerTrackLicense] | CC BY 4.0 permite usos sujetos a atribución, pero no elimina la compuerta de acceso. Colección aprox. 145 GB; un subconjunto requiere aprobación, almacenamiento y revisión de archivos. Tracking del balón interpolado entre anclas; no equivale a medición continua completa. | **Principal**, si el acceso y los archivos de un partido se verifican al inicio; de lo contrario, contingencia de eventos StatsBomb. |
+| StatsBomb Open Data | Eventos JSON, alineaciones, competiciones seleccionadas y algunas temporadas con 360 | Repositorio oficial Hudl [@statsbombOpenData] | La licencia PDF del repo y requisito de atribución deben revisarse para el uso concreto; no hay video/tracking continuo garantizado. No asumir libre uso comercial. | Contingencia de eventos para un partido; sin análisis visual/tracking. |
+| Metrica Sports Sample Data | Eventos y tracking sincronizados, coordenadas normalizadas para juegos muestra | Repositorio público de proveedor [@metricaSample] | No se encontró licencia explícita en la página consultada; README solicita reconocimiento en resultados; el repositorio no ofrece el video de esos partidos. No asumir redistribución ni emparejar con otro video. | Buena referencia técnica; MVP solo si se confirma permiso aplicable y se trabaja con tracks/eventos. |
+| SoccerNet | Videos, features y etiquetas para spotting, calibración, tracking y tareas académicas | Descarga por Hugging Face; contenido protegido requiere cuenta, solicitud y NDA [@soccerNetData] | Acceso condicionado, derechos no equivalen a redistribución; tareas no garantizan un partido con todas las modalidades alineadas. | Alternativa de investigación si el acceso queda aprobado a tiempo. |
+| Roboflow Universe / Sports | Imágenes/video etiquetado para tareas de detección | Cada proyecto define acceso y licencia [@roboflowSports] | Licencia y uso comercial/derivados cambian por dataset; no es por sí solo un conjunto de partidos sincronizados. | Probar detector, no fuente principal del encuentro. |
+| API-Football / proveedores estadísticos | Marcadores, alineaciones y estadísticas según competición/plan | API comercial con autenticación y cuotas según plan [@apiFootballDocs] | La página consultada publica plan Free de 100 solicitudes/día y Pro de US$19/mes por 7.500 solicitudes/día; pueden cambiar, y la cobertura temporal/competición y derechos de uso se revisan aparte [@apiFootballPricing]. | No depender del proveedor durante sprint; solo evaluar tras prueba de cobertura. |
+| YouTube | Reproductor de video público; la API sirve metadatos/operaciones permitidas | Player/API oficiales, según sus términos [@youtubeTerms; @youtubePolicy] | Acceso público no autoriza descarga, extracción, almacenamiento ni inferencia externa; el video enlazado del ejemplo no se pudo verificar. Cuotas de Data API dependen de endpoint y proyecto. | Excluido como fuente obligatoria y no descargar. |
+
+**Estrategia recomendada:** un match de SoccerTrack v2 con sus archivos sincronizados, limitando la descarga al mínimo permitido. **Contingencia:** un match de StatsBomb Open Data para cálculos de eventos; conservar el análisis como event-only y declarar inaccesibles las preguntas visuales/espaciales. Cualquier archivo enviado a un proveedor multimodal exige derechos para procesarlo, revisar retención/región y confirmar los términos del proveedor. Acceso técnico, licencia de datos, consentimiento de participantes, inferencia y redistribución son permisos distintos.
+
+Hugging Face es un canal de alojamiento, no una licencia uniforme: cada dataset debe evaluarse individualmente por licencia de medios, cobertura, anotaciones, gating/consentimiento y uso en inferencia; solo el conjunto específico que supera esos controles puede entrar al registro de capacidades del partido.
+
+## 10. Arquitectura tecnológica
+
+El MVP propuesto usa React para el cliente, FastAPI para API local, Pandas/NumPy/SciPy para cálculos, NetworkX para grafos, SQLite para metadatos y OpenRouter opcional para lenguaje. OpenCV/modelos CV y proveedores de video quedan en adaptadores opcionales. Qdrant y MLflow no se incorporan por defecto: el primero no aporta a un catálogo de un único partido con consultas deterministas; MLflow se añade solo si el experimento necesita registrar variantes y métricas repetibles. Docker Compose coordina cliente/API y evita credenciales en el repositorio; el archivo `.env.example` contiene nombres de variables sin secretos [@fastapiDocs; @langchainAgents; @networkxDocs; @dockerComposeDocs].
+
+### Arquitectura general
+
+```{mermaid}
+flowchart LR
+  U[Entrenador / analista] --> UI[React: chat y visualizaciones]
+  UI --> API[FastAPI: control de acceso y API]
+  API --> CAP[Registro de capacidades por partido]
+  CAP --> CALC[Motor NumPy / Pandas / SciPy]
+  CALC --> GRAPH[NetworkX: red de pases]
+  API --> AG[Enrutador LLM opcional]
+  AG --> TOOLS[Herramientas tipadas y cálculo verificable]
+  TOOLS --> DATA[(SQLite: metadatos y resultados)]
+  DATA --> API
+  VIDEO[Adaptador de video autorizado] -. sólo con permiso .-> API
+  TRACK[Archivos de eventos / tracking autorizados] --> CALC
+```
+
+### Integración adaptativa de fuentes
+
+```{mermaid}
+flowchart TD
+  SRC[Registro del partido] --> V{Video autorizado?}
+  V -->|sí| VCAP[Habilitar revisión cualitativa y segmentos disponibles]
+  V -->|no| NV[No ofrecer evidencia de video]
+  VCAP --> E{Eventos estructurados?}
+  NV --> E
+  E -->|sí| ECAP[Habilitar estadísticas, secuencias y redes]
+  E -->|no| NE[Deshabilitar métricas de evento]
+  ECAP --> T{Tracking calibrado y sincronizado?}
+  NE --> T
+  T -->|sí| TCAP[Habilitar trayectorias y métricas espaciales]
+  T -->|no| NT[Declarar distancia, velocidad y compactación no disponibles]
+```
+
+### Motor de cálculo de métricas
+
+```{mermaid}
+flowchart LR
+  F[Archivo versionado] --> VAL[Validación de esquema, IDs y unidades]
+  VAL --> TIME[Unificar periodo, tiempo y orientación]
+  TIME --> EVENT[Eventos: conteos, xG fuente, pases, redes]
+  TIME --> TRACK[Tracking: filtros y métricas espaciales]
+  EVENT --> OUT[Resultado tipado + procedencia + cobertura]
+  TRACK --> OUT
+  OUT --> CACHE[(SQLite / artefactos locales)]
+  OUT --> VIZ[Plotly / mplsoccer: figura y tablas]
+```
+
+### Flujo del agente y de recomendaciones
+
+```{mermaid}
+sequenceDiagram
+  actor Usuario
+  participant Chat
+  participant Router as LLM / selector de herramientas
+  participant Calc as Herramienta analítica
+  participant Evidence as Eventos / tracking / video autorizado
+  Usuario->>Chat: pregunta táctica
+  Chat->>Router: pregunta + capacidades del partido
+  Router->>Calc: herramienta tipada y parámetros
+  Calc->>Evidence: consulta fuente del mismo encuentro
+  Evidence-->>Calc: datos + tiempo + procedencia
+  Calc-->>Router: resultado calculado + limitaciones
+  Router-->>Chat: explicación, evidencia y nivel de incertidumbre
+  Chat-->>Usuario: Respuesta con evidencia o abstencion cuando faltan datos
+```
+
+```{mermaid}
+flowchart LR
+  O[Observación medible] --> E[Referencias a eventos / tracking]
+  E --> I[Interpretación táctica con supuestos]
+  I --> H[Hipótesis de ajuste]
+  H --> R[Revisión de entrenador]
+  R --> P[Prueba en entrenamiento o evaluación posterior]
+  P -. evidencia futura; no causalidad automática .-> I
+```
+
+## 11. Viabilidad, complejidad y costos
+
+| Capacidad | Complejidad | Dependencia principal | Riesgo/licencia | Tiempo relativo | Prioridad |
+|---|---|---|---|---|---|
+| Carga de un partido y resumen | Baja | Dataset local autorizado | Esquema y atribución | 0.5–1 día | MVP |
+| Métricas de eventos y comparación de periodos | Media | Eventos con reloj/IDs | Definiciones y datos incompletos | 1–2 días | MVP |
+| Red de pases y mapa de eventos | Media | Coordenadas/eventos | Interpretación contextual | 1 día | MVP |
+| Tracking y compactación | Media-alta | Tracking sincronizado y coordenadas calibradas | Filtrado y huecos | 1–2 días si dataset listo | MVP condicional |
+| Chat con herramientas deterministas | Media | FastAPI, modelo con tool calling o reglas de demo | Alucinación, costo y privacidad | 1–2 días | MVP acotado |
+| Preguntas sobre video con VLM | Alta | Video autorizado, proveedor compatible, preprocesamiento | Error temporal, derechos, transferencia y costo variable | POC separada | Futuro/condicional |
+| Tracking automático de partido completo | Muy alta | Detección, asociación, calibración, re-ID | Precisión, cómputo y derechos del video | Semanas/meses | Roadmap |
+
+No se fija un precio inventado para APIs ni inferencia. Costos computacionales deterministas pueden ejecutarse localmente; cualquier LLM/video se presupuesta según modelo, tokens/cuadros, duración, almacenamiento, proveedor y plan vigentes antes de cada prueba. Limitar el piloto a fragmentos autorizados disminuye carga frente a partidos completos, pero no elimina los costos variables. Si no hay presupuesto aprobado, usar reglas y respuestas predefinidas para el demo, dejando el LLM deshabilitado.
+
+Como orden de magnitud de **consumo**, la documentación de Gemini estima aproximadamente 100 tokens/segundo a baja resolución multimedia y 300 tokens/segundo a alta en modo estático: un clip de 30 segundos equivaldría a unos 3.000/9.000 tokens y un partido de 90 minutos a unos 540.000/1,62 millones, antes de prompt/respuesta y sujeto al muestreo/configuración. No es una cotización: el costo monetario depende de tarifa vigente, modalidad, modelo, retención/almacenamiento y puede variar con el modo agentic [@geminiVideo]. Para un MVP, comparar un fragmento anotado de 30–60 segundos con un único partido solo después de medir latencia, precisión, token usage y permisos; no comprometerse a procesar partidos completos.
+
+## 12. Riesgos y limitaciones
+
+- **Cobertura y sesgo de fuente:** muestras amateur o de competiciones concretas no generalizan a todo el fútbol; presentar liga, periodo, definición y cobertura.
+- **Tracking imperfecto:** oclusión, identidad intercambiada, frame drop y calibración cambian distancias y compactación. Mostrar cobertura, unidades y supuestos; no rellenar huecos con otro partido.
+- **Datos de evento incompletos:** presión, intención, estructura fuera de balón y calidad de decisión no siempre están codificadas.
+- **Sobreinterpretación causal:** diferencias de métricas no prueban que un ajuste causó el marcador. Recomendaciones requieren revisión humana y prueba posterior.
+- **Multimodalidad y timestamps:** modelos pueden omitir eventos, perder precisión temporal o alucinar nombres/acciones; cotejar con anotación/fuente.
+- **Derechos y privacidad:** usar solo material cuyo uso, procesamiento y redistribución estén autorizados; cumplir términos de API, atribución y restricciones de conservación.
+- **Ranking de jugadores:** comparar rol/minutos/contexto; no convertir una métrica en evaluación universal.
+
+## 13. MVP y cronograma de siete días
+
+| Día | Integrante A · datos/métricas | Integrante B · producto/chat | Entregable verificable |
+|---|---|---|---|
+| 1 | Confirmar permiso, disponibilidad y un match; validar esquema y tamaño | Definir preguntas, API y estructura del repositorio | Acta de fuente/permiso, dataset elegido y plan de contingencia |
+| 2 | Ingesta reproducible de eventos y tracking; normalizar tiempo/orientación | FastAPI, carga de partido y registro de capacidades | Endpoint de resumen y capacidades; sin secretos versionados |
+| 3 | Implementar conteos, tasas por 90, comparaciones y red de pases | UI de campo, periodos, jugador y visualizaciones | Métricas trazables a datos fuente |
+| 4 | Métricas espaciales si tracking válido; tests manuales de casos conocidos | Chat que llama herramientas y se abstiene ante dato faltante | Preguntas factuales contestadas con fuente/tiempo |
+| 5 | Revisar resultados, definir conjunto pequeño de evaluación | Strategy Advisor con hipótesis y evidencia; Dockerfile/Compose | Flujo extremo a extremo y contenedor reproducible |
+| 6 | Evaluar exactitud/cobertura y errores | README, `.env.example`, logs de procedencia y revisión UX | Repositorio público preparado (publicación solo según curso y decisión del grupo) |
+| 7 | Corregir, documentar resultados/limitaciones | Integración final, demo y guía reproducible | Criterios de aceptación y presentación |
+
+**Aceptación mínima:** (1) un partido y su procedencia/licencia documentados; (2) resumen, periodo y al menos tres métricas deterministas reproducibles desde eventos; (3) comparación de periodos enlazada a segmentos/eventos; (4) si hay tracking calibrado, distancia/compactación con unidades y tratamiento de huecos; si no, respuesta de abstención probada; (5) chat responde solo con valores de herramientas y cita IDs/tiempos disponibles; (6) recomendación declara evidencia y es presentada como hipótesis; (7) ejecución reproducible con README, FastAPI, Dockerfile propio, Docker Compose, variables protegidas y `.env.example`; repositorio público requerido por el curso.
+
+**Contingencia temporal:** si SoccerTrack no habilita acceso o el tamaño/localización bloquea el primer día, seleccionar un encuentro de StatsBomb Open Data y reducir alcance a eventos. No utilizar el video YouTube como reemplazo sin autorización verificada. Si tracking no viene calibrado, eliminar métricas de distancia y control espacial; conservar mapas de eventos.
+
+## 14. Evaluación experimental y roadmap
+
+Comparar, con el mismo conjunto pequeño de preguntas y partidos, cuatro condiciones: **LLM sin herramientas**, **LLM multimodal**, **agente con herramientas estadísticas**, **agente híbrido con evidencia visual y cuantitativa**. Medir exactitud factual con anotación de referencia, exactitud de métricas frente a cálculo determinista, fidelidad temporal (referencia apunta al segmento correcto), tasa de afirmaciones no sustentadas, reconocimiento de datos ausentes, latencia y costo observado. Evaluación táctica cualitativa: revisión ciega por al menos dos personas con rúbrica para relevancia, claridad, evidencia e incertidumbre; no declarar superioridad estadística con muestra reducida.
+
+Para detección, mAP evalúa detecciones por umbral IoU; para tracking considerar HOTA e IDF1 con anotaciones de referencia [@hota; @motMetrics]. Solo se calculan si dataset y formato contienen verdad de terreno comparable. No se reportan resultados experimentales en esta propuesta.
+
+**Roadmap:** (1) más partidos y validación por competición; (2) perfiles tácticos de equipo y evolución de jugador contextualizada; (3) scouting y comparación de adversarios con fuentes licenciadas; (4) calibración y tracking automático auditados; (5) grafos de interacción y modelos temporales/GNN; (6) herramienta para entrenadores amateur con flujos colaborativos; (7) consultas de fragmentos multimodales y análisis en vivo solo tras pruebas de precisión, derechos, costo y latencia.
+
+## 15. Referencias
+
+Las fuentes comerciales describen funcionalidades según material público del proveedor; disponibilidad, planes y licencias deben verificarse antes de uso. Las referencias de datasets registran tanto modalidad como restricciones conocidas. No se verificó licencia ni metadatos del video de YouTube aportado. SoccerTrack v2 ofrece la combinación más alineada para esta propuesta, pero el gating, el tamaño y la aptitud de un match concreto son bloqueadores que deben resolverse el día 1. Consulta de documentación web registrada al **1 de diciembre de 2026** cuando figura `urldate` en la bibliografía.
+
